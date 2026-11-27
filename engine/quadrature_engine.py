@@ -36,31 +36,48 @@ class QuadratureEngine:
         return math.exp(t * math.log(t))
 
     @classmethod
+    def _gl16_panel(cls, a: float, b: float) -> float:
+        half_length = (b - a) / 2.0
+        mid_point = (b + a) / 2.0
+        segment_sum = 0.0
+        for i in range(16):
+            t = half_length * cls.GAUSS_NODES_16[i] + mid_point
+            segment_sum += cls.GAUSS_WEIGHTS_16[i] * cls.self_exp(t)
+        return half_length * segment_sum
+
+    @classmethod
     def gauss_legendre_16(cls, x: float) -> float:
         """
-        Segmented 16-point Gauss-Legendre quadrature for \int_{0}^{x} t^t \, \mathrm{d}t.
+        Geometric-graded 16-point Gauss-Legendre quadrature for \int_{0}^{x} t^t \, \mathrm{d}t.
+        Clusters 18 panels geometrically (r = 0.15) near the t = 0^+ ln(t) singularity,
+        and uses uniform panels (width <= 0.5) above 1.0.
         """
         if x <= 0.0:
             return 0.0
-        if abs(x - 1.0) < 1e-12:
-            return cls.SOPHOMORE_CONSTANT
-            
-        cuts = [0.0, 0.05 * x, 0.25 * x, 0.6 * x, x]
+
+        upper = min(x, 1.0)
+        cuts = [0.0]
+        for k in range(17, 0, -1):
+            cuts.append(upper * (0.15 ** k))
+        cuts.append(upper)
+
+        if x > 1.0:
+            n_unif = max(1, math.ceil((x - 1.0) / 0.5))
+            step = (x - 1.0) / n_unif
+            for j in range(1, n_unif):
+                cuts.append(1.0 + j * step)
+            cuts.append(x)
+
         total = 0.0
         for c in range(len(cuts) - 1):
             a = cuts[c]
             b = cuts[c + 1]
-            half_length = (b - a) / 2.0
-            mid_point = (b + a) / 2.0
-            segment_sum = 0.0
-            for i in range(16):
-                t = half_length * cls.GAUSS_NODES_16[i] + mid_point
-                segment_sum += cls.GAUSS_WEIGHTS_16[i] * cls.self_exp(t)
-            total += half_length * segment_sum
+            if b > a:
+                total += cls._gl16_panel(a, b)
         return total
 
     @classmethod
-    def tanh_sinh_quadrature(cls, x: float, h: float = 0.1, max_k: int = 40) -> float:
+    def tanh_sinh_quadrature(cls, x: float, h: float = 0.05, max_k: int = 80) -> float:
         """
         Tanh-Sinh (Double Exponential) Quadrature for singular / boundary integration.
         Transformed over interval [0, x]: u in (-infty, +infty), t = x/2 * (1 + tanh(pi/2 * sinh(u)))
@@ -100,7 +117,7 @@ class QuadratureEngine:
         """Compares Gauss-Legendre vs Tanh-Sinh quadrature vs Analytical Constant"""
         gl_val = cls.gauss_legendre_16(x)
         ts_val = cls.tanh_sinh_quadrature(x)
-        expected = cls.SOPHOMORE_CONSTANT if abs(x - 1.0) < 1e-9 else gl_val
+        expected = cls.SOPHOMORE_CONSTANT if abs(x - 1.0) < 1e-12 else ts_val
         
         return {
             "x": x,

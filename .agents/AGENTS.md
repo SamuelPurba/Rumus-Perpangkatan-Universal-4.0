@@ -58,9 +58,9 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
 4. **Complete 5-Asset Physical Download Matrix**:
    - **Asset 1**: `Rumus Perpangkatan Universal 4.0.pdf` — *Research Manuscript Camera-Ready Two-Column PDF (238.55 KB)*.
    - **Asset 2**: `Rumus Perpangkatan Universal 4.0.docx` — *Authentic Original Mathematical Manuscript DOCX (15.20 KB)*.
-   - **Asset 3**: `SamuelAI.exe` — *Bare-Metal Windows Multi-Port Server Host & Gateway (1.81 MB)*.
-   - **Asset 4**: `ExponentialEnergy.exe` — *Dedicated Industrial Smart Grid & Power Divergence Engine (1.81 MB)*.
-   - **Asset 5**: `SamuelAI.app` / `SamuelAI-macOS.zip` — *Universal Apple macOS Application Bundle & Desktop Gateway (895.88 KB)*.
+   - **Asset 3**: `SamuelAI.exe` — *Bare-Metal Windows Multi-Port Server Host & Gateway (1.82 MB)*.
+   - **Asset 4**: `ExponentialEnergy.exe` — *Dedicated Industrial Smart Grid & Power Divergence Engine (1.82 MB)*.
+   - **Asset 5**: `SamuelAI.app` / `SamuelAI-macOS.zip` — *Universal Apple macOS Application Bundle & Desktop Gateway (900.04 KB)*.
 
 5. **Kebijakan Anti-Sitasi Fiktif (No Unpublished BibTeX) & Atribusi Riset Terbuka**:
    - **DILARANG** menyertakan blok BibTeX fiktif yang mengklaim nomor volume, nomor terbitan, atau rentang halaman dari jurnal berkala komersial yang belum terbit secara sah.
@@ -182,7 +182,7 @@ Whenever refining, perfecting, or publishing production-ready standalone builds 
 
 5. **Exhaustive Zero-Regression Certification**:
    - Before publication approval, the build must pass 100% of:
-     - Live host server suite (`verify_samuelai_server.js` - 16/16 endpoints)
+     - Live host server suite (`verify_samuelai_server.js` - 24/24 endpoints)
      - Core mathematical primitives (`test_all_features.js` - 40/40 assertions)
      - 11-Pillar comprehensive benchmark (`test_suite.js` - 73/73 assertions)
      - 4-Tier opaque-box E2E suite (`test_e2e_full.js` - 95/95 assertions)

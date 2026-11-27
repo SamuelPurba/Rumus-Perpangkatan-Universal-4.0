@@ -33,9 +33,41 @@ namespace SamuelAI
             0.124628971255534, 0.095158511682493, 0.062253523938648, 0.027152459411754
         };
 
+        public static string GetStartupRoute()
+        {
+            try
+            {
+                string exeName = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
+                if (!string.IsNullOrEmpty(exeName) && exeName.IndexOf("energy", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return "/#energy-dashboard";
+                }
+            }
+            catch { }
+            return "/";
+        }
+
         public static void Main(string[] args)
         {
             _startTime = DateTime.UtcNow;
+
+            bool noBrowser = false;
+            if (args != null)
+            {
+                foreach (string a in args)
+                {
+                    if (string.Equals(a, "--no-browser", StringComparison.OrdinalIgnoreCase))
+                    {
+                        noBrowser = true;
+                        break;
+                    }
+                }
+            }
+            string envNoBrowser = Environment.GetEnvironmentVariable("SAMUELAI_NO_BROWSER");
+            if (!string.IsNullOrEmpty(envNoBrowser) && (envNoBrowser == "1" || envNoBrowser.Equals("true", StringComparison.OrdinalIgnoreCase)))
+            {
+                noBrowser = true;
+            }
 
             // Handle clean shutdown on Ctrl+C
             Console.CancelKeyPress += delegate(object sender, ConsoleCancelEventArgs e)
@@ -94,16 +126,15 @@ namespace SamuelAI
             PrintBanner();
 
             // Auto-launch browser with executable identity route dispatching
-            string url = "http://localhost:" + _port + "/";
-            try {
-                string exeName = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
-                if (exeName.IndexOf("energy", StringComparison.OrdinalIgnoreCase) >= 0) url += "#energy-dashboard";
-            } catch {}
-            ThreadPool.QueueUserWorkItem(delegate
+            string url = "http://localhost:" + _port + GetStartupRoute();
+            if (!noBrowser)
             {
-                Thread.Sleep(800);
-                LaunchBrowser(url);
-            });
+                ThreadPool.QueueUserWorkItem(delegate
+                {
+                    Thread.Sleep(800);
+                    LaunchBrowser(url);
+                });
+            }
 
             // Interactive Console REPL loop
             RunConsoleREPL();
@@ -185,8 +216,9 @@ namespace SamuelAI
                 }
                 else if (cmd == "open" || cmd == "browser")
                 {
-                    Console.WriteLine("Membuka peramban di http://localhost:" + _port + "/ ...");
-                    string openUrl = "http://localhost:" + _port + "/"; try { string eName = Path.GetFileName(Assembly.GetExecutingAssembly().Location); if (eName.IndexOf("energy", StringComparison.OrdinalIgnoreCase) >= 0) openUrl += "#energy-dashboard"; } catch {} LaunchBrowser(openUrl);
+                    string openUrl = "http://localhost:" + _port + GetStartupRoute();
+                    Console.WriteLine("Membuka peramban di " + openUrl + " ...");
+                    LaunchBrowser(openUrl);
                 }
                 else if (cmd == "cls" || cmd == "clear")
                 {
@@ -388,23 +420,31 @@ namespace SamuelAI
                     return;
                 }
 
-                // Static File Serving: Disk first, then Embedded Resource fallback
+                // Static File Serving: Canonicalized Disk-first lookup, then Embedded Resource fallback
+                if (!IsSafeRelativeStaticPath(path))
+                {
+                    response.StatusCode = 403;
+                    byte[] forbidden = Encoding.UTF8.GetBytes("{\"error\": \"Forbidden invalid path: " + EscapeJsonString(path) + "\"}");
+                    response.ContentType = "application/json; charset=utf-8";
+                    response.ContentLength64 = forbidden.Length;
+                    if (!string.Equals(request.HttpMethod, "HEAD", StringComparison.OrdinalIgnoreCase))
+                    {
+                        response.OutputStream.Write(forbidden, 0, forbidden.Length);
+                    }
+                    return;
+                }
+
                 byte[] contentBytes = null;
                 string contentType = GetMimeType(path);
 
-                string appDir = AppDomain.CurrentDomain.BaseDirectory;
-                string localPath = Path.Combine(appDir, path);
-                string cwdPath = Path.Combine(Environment.CurrentDirectory, path);
+                string localPath = ResolveSafeFileInBase(AppDomain.CurrentDomain.BaseDirectory, path);
+                string cwdPath = ResolveSafeFileInBase(Environment.CurrentDirectory, path);
 
-                if (File.Exists(path))
-                {
-                    contentBytes = File.ReadAllBytes(path);
-                }
-                else if (File.Exists(localPath))
+                if (localPath != null && File.Exists(localPath))
                 {
                     contentBytes = File.ReadAllBytes(localPath);
                 }
-                else if (File.Exists(cwdPath))
+                else if (cwdPath != null && File.Exists(cwdPath))
                 {
                     contentBytes = File.ReadAllBytes(cwdPath);
                 }
@@ -428,7 +468,7 @@ namespace SamuelAI
                 else
                 {
                     response.StatusCode = 404;
-                    byte[] notFound = Encoding.UTF8.GetBytes("{\"error\": \"File or endpoint not found: " + path + "\"}");
+                    byte[] notFound = Encoding.UTF8.GetBytes("{\"error\": \"File or endpoint not found: " + EscapeJsonString(path) + "\"}");
                     response.ContentType = "application/json; charset=utf-8";
                     response.ContentLength64 = notFound.Length;
                     if (!string.Equals(request.HttpMethod, "HEAD", StringComparison.OrdinalIgnoreCase))
@@ -467,6 +507,7 @@ namespace SamuelAI
                 "  \"ieee_membership\": \"Member, IEEE (S'26)\",\n" +
                 "  \"orcid\": \"0009-0003-8271-9214\",\n" +
                 "  \"port\": " + _port + ",\n" +
+                "  \"startup_route\": \"" + EscapeJsonString(GetStartupRoute()) + "\",\n" +
                 "  \"uptime_seconds\": " + uptime.TotalSeconds.ToString("F1", CultureInfo.InvariantCulture) + ",\n" +
                 "  \"precision\": \"IEEE 754 High-Precision Core\",\n" +
                 "  \"verified_theorems\": 5,\n" +
@@ -605,13 +646,10 @@ namespace SamuelAI
             }
         }
 
-        public static double GaussLegendre16(double x)
+        private static double GaussLegendre16Panel(double a, double b)
         {
-            if (x <= 0) return 0;
-            if (Math.Abs(x - 1.0) < 1e-9) return 0.783430510712134;
-
-            double halfLength = x / 2.0;
-            double midPoint = x / 2.0;
+            double halfLength = (b - a) / 2.0;
+            double midPoint = (b + a) / 2.0;
             double total = 0;
 
             for (int i = 0; i < 16; i++)
@@ -623,9 +661,58 @@ namespace SamuelAI
             return halfLength * total;
         }
 
+        public static double GaussLegendre16(double x)
+        {
+            if (x <= 0) return 0;
+
+            double upper = Math.Min(x, 1.0);
+            List<double> cuts = new List<double>();
+            cuts.Add(0.0);
+            for (int k = 17; k >= 1; k--)
+            {
+                cuts.Add(upper * Math.Pow(0.15, k));
+            }
+            cuts.Add(upper);
+
+            if (x > 1.0)
+            {
+                int nUnif = Math.Max(1, (int)Math.Ceiling((x - 1.0) / 0.5));
+                double step = (x - 1.0) / nUnif;
+                for (int j = 1; j < nUnif; j++)
+                {
+                    cuts.Add(1.0 + j * step);
+                }
+                cuts.Add(x);
+            }
+
+            double total = 0;
+            for (int c = 0; c < cuts.Count - 1; c++)
+            {
+                if (cuts[c + 1] > cuts[c])
+                {
+                    total += GaussLegendre16Panel(cuts[c], cuts[c + 1]);
+                }
+            }
+            return total;
+        }
+
         public static double ComputeNewtonBinomial(double x, double y, int n)
         {
+            if (double.IsNaN(x) || double.IsNaN(y)) return double.NaN;
             if (n == 0) return 1.0;
+            if (x == y) return n > 0 ? 0.0 : double.PositiveInfinity;
+            if (double.IsInfinity(x) || double.IsInfinity(y)) return Math.Pow(x - y, n);
+            if (n < 0) return 1.0 / ComputeNewtonBinomial(x, y, -n);
+
+            double absSum = Math.Abs(x) + Math.Abs(y);
+            double diff = Math.Abs(x - y);
+            bool floatSafe = Math.Pow(absSum, n) <= 9e15 && (n + 1) * Math.Pow(absSum / diff, n) <= 1e3;
+
+            if (!floatSafe)
+            {
+                return Math.Pow(x - y, n);
+            }
+
             double sum = 0;
             for (int k = 0; k <= n; k++)
             {
@@ -739,18 +826,124 @@ namespace SamuelAI
             }
         }
 
+        private static bool IsSafeRelativeStaticPath(string relPath)
+        {
+            if (string.IsNullOrWhiteSpace(relPath)) return false;
+            if (relPath.IndexOf('\0') >= 0) return false;
+            if (relPath.Contains("\\") || relPath.Contains(":")) return false;
+            if (Path.IsPathRooted(relPath)) return false;
+            string[] segments = relPath.Split(new char[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length == 0) return false;
+            foreach (string seg in segments)
+            {
+                if (seg == "." || seg == "..") return false;
+            }
+            return true;
+        }
+
+        private static string ResolveSafeFileInBase(string baseDir, string relPath)
+        {
+            if (string.IsNullOrEmpty(baseDir) || !IsSafeRelativeStaticPath(relPath)) return null;
+            try
+            {
+                string fullBase = Path.GetFullPath(baseDir);
+                if (!fullBase.EndsWith(Path.DirectorySeparatorChar.ToString()))
+                {
+                    fullBase += Path.DirectorySeparatorChar;
+                }
+                string combined = Path.Combine(fullBase, relPath.Replace('/', Path.DirectorySeparatorChar));
+                string fullCandidate = Path.GetFullPath(combined);
+                if (!fullCandidate.StartsWith(fullBase, StringComparison.OrdinalIgnoreCase))
+                {
+                    return null;
+                }
+                return fullCandidate;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static string EscapeJsonString(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            StringBuilder sb = new StringBuilder(s.Length);
+            foreach (char ch in s)
+            {
+                switch (ch)
+                {
+                    case '\\': sb.Append("\\\\"); break;
+                    case '"': sb.Append("\\\""); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\n': sb.Append("\\n"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    default:
+                        if (ch < ' ')
+                        {
+                            sb.Append("\\u" + ((int)ch).ToString("x4", CultureInfo.InvariantCulture));
+                        }
+                        else
+                        {
+                            sb.Append(ch);
+                        }
+                        break;
+                }
+            }
+            return sb.ToString();
+        }
+
+        private static int FindJsonKeyValueStart(string json, string key)
+        {
+            if (string.IsNullOrEmpty(json) || string.IsNullOrEmpty(key)) return -1;
+            int i = 0;
+            while (i < json.Length)
+            {
+                char c = json[i];
+                if (c == '"')
+                {
+                    i++;
+                    StringBuilder tok = new StringBuilder();
+                    while (i < json.Length)
+                    {
+                        char sc = json[i];
+                        if (sc == '\\' && i + 1 < json.Length)
+                        {
+                            tok.Append(json[i + 1]);
+                            i += 2;
+                            continue;
+                        }
+                        if (sc == '"')
+                        {
+                            i++;
+                            break;
+                        }
+                        tok.Append(sc);
+                        i++;
+                    }
+                    int j = i;
+                    while (j < json.Length && (json[j] == ' ' || json[j] == '\t' || json[j] == '\r' || json[j] == '\n')) j++;
+                    if (j < json.Length && json[j] == ':' && string.Equals(tok.ToString(), key, StringComparison.OrdinalIgnoreCase))
+                    {
+                        j++;
+                        while (j < json.Length && (json[j] == ' ' || json[j] == '\t' || json[j] == '\r' || json[j] == '\n')) j++;
+                        return j;
+                    }
+                    continue;
+                }
+                i++;
+            }
+            return -1;
+        }
+
         private static bool ExtractJsonDouble(string json, string key, out double val)
         {
             val = 0;
-            string search = "\"" + key + "\"";
-            int idx = json.IndexOf(search, StringComparison.OrdinalIgnoreCase);
-            if (idx == -1) return false;
-            int colon = json.IndexOf(':', idx + search.Length);
-            if (colon == -1) return false;
-            int start = colon + 1;
-            while (start < json.Length && (json[start] == ' ' || json[start] == '\t')) start++;
+            int start = FindJsonKeyValueStart(json, key);
+            if (start == -1 || start >= json.Length) return false;
             int end = start;
             while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '.' || json[end] == '-' || json[end] == '+' || json[end] == 'e' || json[end] == 'E')) end++;
+            if (end == start) return false;
             string numStr = json.Substring(start, end - start);
             return double.TryParse(numStr, NumberStyles.Any, CultureInfo.InvariantCulture, out val);
         }
@@ -758,15 +951,11 @@ namespace SamuelAI
         private static bool ExtractJsonInt(string json, string key, out int val)
         {
             val = 0;
-            string search = "\"" + key + "\"";
-            int idx = json.IndexOf(search, StringComparison.OrdinalIgnoreCase);
-            if (idx == -1) return false;
-            int colon = json.IndexOf(':', idx + search.Length);
-            if (colon == -1) return false;
-            int start = colon + 1;
-            while (start < json.Length && (json[start] == ' ' || json[start] == '\t')) start++;
+            int start = FindJsonKeyValueStart(json, key);
+            if (start == -1 || start >= json.Length) return false;
             int end = start;
             while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-')) end++;
+            if (end == start) return false;
             string numStr = json.Substring(start, end - start);
             return int.TryParse(numStr, NumberStyles.Any, CultureInfo.InvariantCulture, out val);
         }

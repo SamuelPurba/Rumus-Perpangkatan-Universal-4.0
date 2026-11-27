@@ -18,7 +18,7 @@ export const GAUSS_WEIGHTS_16 = [
     0.124628971255534, 0.095158511682493, 0.062253523938648, 0.027152459411754
 ];
 
-export const SOPHOMORE_CONSTANT = 0.783430510712134;
+export const SOPHOMORE_CONSTANT = 0.7834305107121344;
 
 export function binomial(n, k) {
     const numN = Number(n);
@@ -36,6 +36,17 @@ export function binomial(n, k) {
     return res;
 }
 
+function combBigInt(nVal, kVal) {
+    if (kVal < 0n || kVal > nVal) return 0n;
+    if (kVal === 0n || kVal === nVal) return 1n;
+    if (kVal > nVal / 2n) kVal = nVal - kVal;
+    let res = 1n;
+    for (let i = 1n; i <= kVal; i++) {
+        res = (res * (nVal - kVal + i)) / i;
+    }
+    return res;
+}
+
 export function evaluateNewtonBinomialBigInt(x, y, n) {
     let sum = 0n;
     const xBig = BigInt(x);
@@ -43,13 +54,42 @@ export function evaluateNewtonBinomialBigInt(x, y, n) {
     const nBig = BigInt(n);
 
     for (let k = 0n; k <= nBig; k++) {
-        const coef = binomial(Number(nBig), Number(k));
+        const coef = combBigInt(nBig, k);
         const sign = (k % 2n === 0n) ? 1n : -1n;
         const xTerm = xBig ** (nBig - k);
         const yTerm = yBig ** k;
         sum += coef * sign * xTerm * yTerm;
     }
     return sum;
+}
+
+function parseExactDecimal(val) {
+    const str = String(val).trim();
+    const m = /^([+-]?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(str);
+    if (!m) return null;
+    const sign = m[1] === '-' ? -1n : 1n;
+    const intPart = m[2];
+    const fracPart = m[3] || '';
+    const expPart = m[4] ? parseInt(m[4], 10) : 0;
+    const digitsStr = (intPart + fracPart).replace(/^0+/, '') || '0';
+    const rawScale = fracPart.length - expPart;
+    if (rawScale < 0) {
+        return { mantissa: sign * BigInt(digitsStr) * (10n ** BigInt(-rawScale)), scale: 0 };
+    }
+    return { mantissa: sign * BigInt(digitsStr), scale: rawScale };
+}
+
+function scaleBigIntToNumber(bigVal, decimalPlaces) {
+    if (bigVal === 0n) return 0;
+    if (decimalPlaces <= 0) {
+        return Number(bigVal * (10n ** BigInt(-decimalPlaces)));
+    }
+    const neg = bigVal < 0n;
+    const absStr = (neg ? -bigVal : bigVal).toString();
+    const sig = absStr.slice(0, 20);
+    const mant = sig.length > 1 ? `${sig[0]}.${sig.slice(1)}` : sig;
+    const exp = (absStr.length - 1) - decimalPlaces;
+    return Number(`${neg ? '-' : ''}${mant}e${exp}`);
 }
 
 export function evaluateNewtonBinomial(x, y, n) {
@@ -67,12 +107,34 @@ export function evaluateNewtonBinomial(x, y, n) {
         return Math.pow(x - y, n);
     }
 
-    if (n > 50 && Number.isInteger(x) && Number.isInteger(y)) {
-        try {
-            return Number(evaluateNewtonBinomialBigInt(BigInt(x), BigInt(y), BigInt(n)));
-        } catch (e) {
-            return Math.pow(x - y, n);
+    const absSum = Math.abs(x) + Math.abs(y);
+    const diff = Math.abs(x - y);
+    const floatSafe = Math.pow(absSum, n) <= 9e15 && (n + 1) * Math.pow(absSum / diff, n) <= 1e3;
+
+    if (!floatSafe) {
+        if (Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+            try {
+                return Number(evaluateNewtonBinomialBigInt(BigInt(x), BigInt(y), BigInt(n)));
+            } catch (e) {
+                return Math.pow(x - y, n);
+            }
         }
+        if (n <= 200) {
+            const px = parseExactDecimal(x);
+            const py = parseExactDecimal(y);
+            if (px && py && Math.abs(px.scale - py.scale) <= 100) {
+                try {
+                    const targetScale = Math.max(px.scale, py.scale);
+                    const xInt = px.mantissa * (10n ** BigInt(targetScale - px.scale));
+                    const yInt = py.mantissa * (10n ** BigInt(targetScale - py.scale));
+                    const bigRes = evaluateNewtonBinomialBigInt(xInt, yInt, BigInt(n));
+                    return scaleBigIntToNumber(bigRes, targetScale * n);
+                } catch (e) {
+                    return Math.pow(x - y, n);
+                }
+            }
+        }
+        return Math.pow(x - y, n);
     }
 
     let sum = 0;
@@ -94,30 +156,44 @@ export function computeBinomialDerivY(x, y, n, k = 1) {
     return sum;
 }
 
+function gl16Panel(a, b) {
+    const halfLength = (b - a) / 2;
+    const midPoint = (b + a) / 2;
+    let sum = 0;
+    for (let i = 0; i < 16; i++) {
+        const t = halfLength * GAUSS_NODES_16[i] + midPoint;
+        const val = (t <= 0) ? 1.0 : Math.exp(t * Math.log(t));
+        sum += GAUSS_WEIGHTS_16[i] * val;
+    }
+    return halfLength * sum;
+}
+
 export function integralXPowerX(x) {
     if (x <= 0) return 0;
-    if (Math.abs(x - 1.0) < 1e-9) {
-        return SOPHOMORE_CONSTANT;
+    const upper = Math.min(x, 1.0);
+    const cuts = [0];
+    for (let k = 17; k >= 1; k--) {
+        cuts.push(upper * Math.pow(0.15, k));
     }
-    const cuts = [0, 0.05 * x, 0.25 * x, 0.6 * x, x];
+    cuts.push(upper);
+    if (x > 1.0) {
+        const nUnif = Math.max(1, Math.ceil((x - 1.0) / 0.5));
+        const step = (x - 1.0) / nUnif;
+        for (let j = 1; j < nUnif; j++) {
+            cuts.push(1.0 + j * step);
+        }
+        cuts.push(x);
+    }
     let total = 0;
     for (let c = 0; c < cuts.length - 1; c++) {
-        const a = cuts[c];
-        const b = cuts[c + 1];
-        const halfLength = (b - a) / 2;
-        const midPoint = (b + a) / 2;
-        let sum = 0;
-        for (let i = 0; i < 16; i++) {
-            const t = halfLength * GAUSS_NODES_16[i] + midPoint;
-            const val = (t <= 0) ? 1.0 : Math.exp(t * Math.log(t));
-            sum += GAUSS_WEIGHTS_16[i] * val;
+        if (cuts[c + 1] > cuts[c]) {
+            total += gl16Panel(cuts[c], cuts[c + 1]);
         }
-        total += halfLength * sum;
     }
     return total;
 }
 
-export function tanhSinhQuadrature(x, h = 0.1, maxK = 35) {
+export function tanhSinhQuadrature(x, h = 0.05, maxK = 80) {
     if (x <= 0) return 0;
     const halfX = x / 2.0;
     let total = 0;

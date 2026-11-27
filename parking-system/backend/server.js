@@ -43,7 +43,7 @@ class KeyedAsyncMutex {
         });
 
         // Chain the queue promise
-        this.queues.set(key, currentPromise.then(() => releaseLock));
+        this.queues.set(key, nextPromise);
         await currentPromise;
 
         return () => {

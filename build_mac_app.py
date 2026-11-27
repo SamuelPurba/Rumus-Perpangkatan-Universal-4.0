@@ -99,13 +99,27 @@ elif command -v node >/dev/null 2>&1; then
       '.png': 'image/png', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       '.json': 'application/json'
     };
+    const baseDir = path.resolve('$RESOURCES');
     http.createServer((req, res) => {
-      let f = path.join('$RESOURCES', req.url === '/' ? 'index.html' : req.url.split('?')[0]);
-      if (fs.existsSync(f) && fs.statSync(f).isFile()) {
-        res.writeHead(200, {'Content-Type': mime[path.extname(f)] || 'application/octet-stream', 'Access-Control-Allow-Origin': '*'});
-        fs.createReadStream(f).pipe(res);
-      } else {
-        res.writeHead(404); res.end('Not Found');
+      try {
+        const rawUrl = (req.url || '/').split('?')[0];
+        let rel = decodeURIComponent(rawUrl).replace(/^\\/+/, '');
+        if (!rel) rel = 'index.html';
+        if (rel.includes('\\\\') || rel.includes('\\0')) {
+          res.writeHead(403); res.end('Forbidden'); return;
+        }
+        const f = path.resolve(baseDir, rel);
+        if (f !== baseDir && !f.startsWith(baseDir + path.sep)) {
+          res.writeHead(403); res.end('Forbidden'); return;
+        }
+        if (fs.existsSync(f) && fs.statSync(f).isFile()) {
+          res.writeHead(200, {'Content-Type': mime[path.extname(f)] || 'application/octet-stream', 'Access-Control-Allow-Origin': '*'});
+          fs.createReadStream(f).pipe(res);
+        } else {
+          res.writeHead(404); res.end('Not Found');
+        }
+      } catch (e) {
+        res.writeHead(400); res.end('Bad Request');
       }
     }).listen($PORT, '127.0.0.1');
     " >/dev/null 2>&1 &
@@ -197,6 +211,7 @@ def build_mac_app():
                 dir_path = os.path.join(root, d)
                 arcname = os.path.relpath(dir_path, ".")
                 zinfo = zipfile.ZipInfo(arcname + "/")
+                zinfo.create_system = 3
                 zinfo.external_attr = 0o755 << 16
                 zipf.writestr(zinfo, "")
 
@@ -204,6 +219,7 @@ def build_mac_app():
                 file_path = os.path.join(root, f)
                 arcname = os.path.relpath(file_path, ".")
                 zinfo = zipfile.ZipInfo(arcname)
+                zinfo.create_system = 3
                 # If executable launcher, set 0o755 permissions
                 if arcname.endswith("MacOS/SamuelAI") or arcname.endswith("MacOS\\SamuelAI"):
                     zinfo.external_attr = 0o755 << 16

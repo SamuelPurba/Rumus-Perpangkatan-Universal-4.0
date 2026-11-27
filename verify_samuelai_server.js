@@ -1,11 +1,11 @@
 const { spawn } = require('child_process');
 const http = require('http');
 
-async function testEndpoint(path, method = 'GET', postData = null) {
+async function testEndpoint(port, path, method = 'GET', postData = null) {
   return new Promise((resolve, reject) => {
     const options = {
       hostname: 'localhost',
-      port: 3000,
+      port: port,
       path: path,
       method: method,
       headers: postData ? {
@@ -14,10 +14,16 @@ async function testEndpoint(path, method = 'GET', postData = null) {
       } : {}
     };
     const req = http.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => { data += chunk; });
+      const chunks = [];
+      res.on('data', chunk => chunks.push(chunk));
       res.on('end', () => {
-        resolve({ statusCode: res.statusCode, headers: res.headers, body: data });
+        const buffer = Buffer.concat(chunks);
+        resolve({
+          statusCode: res.statusCode,
+          headers: res.headers,
+          body: buffer.toString('utf8'),
+          buffer: buffer
+        });
       });
     });
     req.on('error', (err) => reject(err));
@@ -26,16 +32,53 @@ async function testEndpoint(path, method = 'GET', postData = null) {
   });
 }
 
+async function startHost(exeName) {
+  console.log(`🚀 Launching ${exeName} process (headless --no-browser)...`);
+  const child = spawn(exeName, ['--no-browser'], {
+    stdio: ['pipe', 'pipe', 'pipe'],
+    env: { ...process.env, SAMUELAI_NO_BROWSER: '1' }
+  });
+
+  let boundPort = 3000;
+  let resolvedReady = false;
+  let readyResolve;
+  const readyPromise = new Promise((r) => { readyResolve = r; });
+
+  child.stdout.on('data', (d) => {
+    const text = d.toString();
+    process.stdout.write(`[${exeName}] ` + text);
+    const m = text.match(/http:\/\/localhost:(\d+)\//);
+    if (m) {
+      boundPort = parseInt(m[1], 10);
+      if (!resolvedReady) {
+        resolvedReady = true;
+        setTimeout(readyResolve, 300);
+      }
+    }
+  });
+  child.stderr.on('data', (d) => process.stderr.write(`[${exeName} STDERR] ` + d.toString()));
+
+  // Fallback wait 2s if banner regex wasn't seen yet
+  await Promise.race([readyPromise, new Promise(r => setTimeout(r, 2000))]);
+  return { child, port: boundPort };
+}
+
+async function stopHost(child, exeName) {
+  console.log(`Sending shutdown signal to ${exeName}...`);
+  try { child.stdin.write('q\n'); } catch {}
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      try { child.kill(); } catch {}
+      resolve();
+    }, 1500);
+    child.once('exit', () => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
 async function run() {
-  console.log('🚀 Launching SamuelAI.exe process...');
-  const child = spawn('SamuelAI.exe', [], { stdio: ['pipe', 'pipe', 'pipe'] });
-  
-  child.stdout.on('data', (d) => process.stdout.write('[HOST] ' + d.toString()));
-  child.stderr.on('data', (d) => process.stderr.write('[STDERR] ' + d.toString()));
-
-  // Wait 1.5s for port binding
-  await new Promise(r => setTimeout(r, 1500));
-
   let passed = 0;
   let total = 0;
   let hasError = false;
@@ -50,67 +93,129 @@ async function run() {
     }
   }
 
+  let samHost = null;
+  let energyHost = null;
+
   try {
-    console.log('\n--- VERIFYING LIVE SAMUELAI.EXE GOD-MODE ENDPOINTS ---');
-    
+    samHost = await startHost('SamuelAI.exe');
+    const port = samHost.port;
+
+    console.log(`\n--- VERIFYING LIVE SAMUELAI.EXE GOD-MODE ENDPOINTS (port ${port}) ---`);
+
     // 1. Health
-    const health = await testEndpoint('/health');
-    assertTest('GET /health returns 200 OK & ONLINE status', health.statusCode === 200 && health.body.includes('ONLINE'));
-    
+    const health = await testEndpoint(port, '/health');
+    const healthJson = JSON.parse(health.body);
+    assertTest('GET /health returns 200 OK & ONLINE status & startup_route "/"',
+      health.statusCode === 200 && healthJson.status === 'ONLINE' && healthJson.startup_route === '/');
+
     // 2. Index HTML
-    const html = await testEndpoint('/');
+    const html = await testEndpoint(port, '/');
     assertTest('GET / returns 200 OK & Samuel.A.I index.html', html.statusCode === 200 && html.body.includes('Samuel.A.I'));
     assertTest('GET / enforces X-Content-Type-Options: nosniff', html.headers['x-content-type-options'] === 'nosniff');
     assertTest('GET / enforces X-Frame-Options: SAMEORIGIN', html.headers['x-frame-options'] === 'SAMEORIGIN');
 
     // 3. app.js
-    const js = await testEndpoint('/app.js');
+    const js = await testEndpoint(port, '/app.js');
     assertTest('GET /app.js returns 200 OK & JavaScript content', js.statusCode === 200 && js.headers['content-type'].includes('application/javascript'));
 
     // 4. style.css
-    const css = await testEndpoint('/style.css');
+    const css = await testEndpoint(port, '/style.css');
     assertTest('GET /style.css returns 200 OK & CSS content', css.statusCode === 200 && css.headers['content-type'].includes('text/css'));
 
     // 5. Evaluate GET
-    const evalGet = await testEndpoint('/api/evaluate?x=7&y=2&n=3');
+    const evalGet = await testEndpoint(port, '/api/evaluate?x=7&y=2&n=3');
     assertTest('GET /api/evaluate?x=7&y=2&n=3 returns result 125', evalGet.statusCode === 200 && evalGet.body.includes('"result": 125'));
 
-    // 6. Evaluate POST
-    const evalPost = await testEndpoint('/api/evaluate', 'POST', JSON.stringify({ x: 10, y: 4, n: 4 }));
+    // 6. Evaluate POST (compact & multiline with embedded key-like string)
+    const evalPost = await testEndpoint(port, '/api/evaluate', 'POST', JSON.stringify({ x: 10, y: 4, n: 4 }));
     assertTest('POST /api/evaluate returns result 1296', evalPost.statusCode === 200 && evalPost.body.includes('"result": 1296'));
 
-    // 7. Quadrature
-    const quad = await testEndpoint('/api/quadrature?x=1.0');
+    const evalPostTricky = await testEndpoint(
+      port,
+      '/api/evaluate',
+      'POST',
+      '{\n  "note": "\\"x\\":99",\n  "x": 10,\n  "y": 4,\n  "n": 4\n}'
+    );
+    assertTest('POST /api/evaluate handles multiline JSON & ignores embedded string keys',
+      evalPostTricky.statusCode === 200 && evalPostTricky.body.includes('"result": 1296'));
+
+    // 7. Quadrature (unit & near-unit unshortcutted)
+    const quad = await testEndpoint(port, '/api/quadrature?x=1.0');
     const quadJson = JSON.parse(quad.body);
-    assertTest('GET /api/quadrature returns Sophomore constant 0.783430510712134', quad.statusCode === 200 && Math.abs(quadJson.integral_value - 0.783430510712134) < 1e-12);
+    assertTest('GET /api/quadrature returns Sophomore constant 0.7834305107121344',
+      quad.statusCode === 200 && Math.abs(quadJson.integral_value - 0.7834305107121344) < 1e-14);
+
+    const quadNear = await testEndpoint(port, '/api/quadrature?x=0.9999999');
+    const quadNearJson = JSON.parse(quadNear.body);
+    assertTest('GET /api/quadrature?x=0.9999999 achieves < 1e-13 accuracy',
+      quadNear.statusCode === 200 && Math.abs(quadNearJson.integral_value - 0.7834304107121344) < 1e-13);
 
     // 8. Audit
-    const audit = await testEndpoint('/api/audit');
+    const audit = await testEndpoint(port, '/api/audit');
     assertTest('GET /api/audit returns AUDIT_VERIFIED_100', audit.statusCode === 200 && audit.body.includes('AUDIT_VERIFIED_100'));
 
     // 9. Telemetry
-    const telem = await testEndpoint('/api/telemetry');
+    const telem = await testEndpoint(port, '/api/telemetry');
     assertTest('GET /api/telemetry returns edge node telemetry', telem.statusCode === 200 && telem.body.includes('samuel-edge-node-01'));
 
     // 10. PDF Asset
-    const pdf = await testEndpoint('/Rumus%20Perpangkatan%20Universal%204.0.pdf');
+    const pdf = await testEndpoint(port, '/Rumus%20Perpangkatan%20Universal%204.0.pdf');
     assertTest('GET PDF Asset returns application/pdf & 200 OK', pdf.statusCode === 200 && pdf.headers['content-type'] === 'application/pdf');
 
-    // 11. Avatar PNG Asset
-    const avatar = await testEndpoint('/avatar_profile.png');
+    // 11. DOCX Asset
+    const docx = await testEndpoint(port, '/Rumus%20Perpangkatan%20Universal%204.0.docx');
+    const isPkDocx = docx.buffer.length > 4 && docx.buffer[0] === 0x50 && docx.buffer[1] === 0x4B;
+    assertTest('GET DOCX Asset returns OOXML MIME, 200 OK & PK magic bytes',
+      docx.statusCode === 200 &&
+      docx.headers['content-type'] === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' &&
+      isPkDocx);
+
+    // 12. Avatar PNG Asset
+    const avatar = await testEndpoint(port, '/avatar_profile.png');
     assertTest('GET avatar_profile.png returns image/png & 200 OK', avatar.statusCode === 200 && avatar.headers['content-type'] === 'image/png');
 
-    // 12. PWA Manifest
-    const manifest = await testEndpoint('/manifest.json');
+    // 13. PWA Manifest
+    const manifest = await testEndpoint(port, '/manifest.json');
     assertTest('GET /manifest.json returns 200 OK & manifest content', manifest.statusCode === 200 && manifest.headers['content-type'].includes('json') && manifest.body.includes('standalone'));
 
-    // 13. PWA Service Worker
-    const sw = await testEndpoint('/sw.js');
+    // 14. PWA Service Worker
+    const sw = await testEndpoint(port, '/sw.js');
     assertTest('GET /sw.js returns 200 OK & Service-Worker-Allowed header', sw.statusCode === 200 && sw.headers['content-type'].includes('javascript') && sw.headers['service-worker-allowed'] === '/');
 
-    // 14. macOS Application Bundle ZIP Asset
-    const macZip = await testEndpoint('/SamuelAI-macOS.zip');
+    // 15. macOS Application Bundle ZIP Asset
+    const macZip = await testEndpoint(port, '/SamuelAI-macOS.zip');
     assertTest('GET /SamuelAI-macOS.zip returns application/zip & 200 OK', macZip.statusCode === 200 && macZip.headers['content-type'] === 'application/zip');
+
+    // 16. Path Traversal Rejection
+    const trav1 = await testEndpoint(port, '/%2e%2e%5cWindows%5cwin.ini');
+    assertTest('Path traversal /%2e%2e%5cWindows%5cwin.ini rejected with 403/404',
+      trav1.statusCode === 403 || trav1.statusCode === 404);
+
+    const trav2 = await testEndpoint(port, '/C:/Windows/win.ini');
+    assertTest('Rooted Windows path /C:/Windows/win.ini rejected with 403/404',
+      trav2.statusCode === 403 || trav2.statusCode === 404);
+
+    await stopHost(samHost.child, 'SamuelAI.exe');
+    samHost = null;
+
+    // 17. ExponentialEnergy.exe Sequential Verification
+    energyHost = await startHost('ExponentialEnergy.exe');
+    const ePort = energyHost.port;
+    console.log(`\n--- VERIFYING LIVE EXPONENTIALENERGY.EXE ENDPOINTS (port ${ePort}) ---`);
+
+    const eHealth = await testEndpoint(ePort, '/health');
+    const eHealthJson = JSON.parse(eHealth.body);
+    assertTest('ExponentialEnergy.exe GET /health returns startup_route "/#energy-dashboard"',
+      eHealth.statusCode === 200 && eHealthJson.status === 'ONLINE' && eHealthJson.startup_route === '/#energy-dashboard');
+
+    const eHtml = await testEndpoint(ePort, '/');
+    assertTest('ExponentialEnergy.exe GET / returns 200 OK & Samuel.A.I index.html',
+      eHtml.statusCode === 200 && eHtml.body.includes('Samuel.A.I'));
+
+    const eDocx = await testEndpoint(ePort, '/Rumus%20Perpangkatan%20Universal%204.0.docx');
+    const eIsPkDocx = eDocx.buffer.length > 4 && eDocx.buffer[0] === 0x50 && eDocx.buffer[1] === 0x4B;
+    assertTest('ExponentialEnergy.exe GET DOCX Asset returns 200 OK & PK magic bytes',
+      eDocx.statusCode === 200 && eIsPkDocx);
 
     console.log(`\n=========================================================================`);
     console.log(` 📊 LIVE HOST GOD-MODE VERIFICATION: ${passed}/${total} PASSED (${((passed/total)*100).toFixed(1)}%)`);
@@ -120,12 +225,9 @@ async function run() {
     hasError = true;
     console.error('Test execution error:', err);
   } finally {
-    console.log('Sending shutdown signal to SamuelAI.exe...');
-    child.stdin.write('q\n');
-    setTimeout(() => {
-      child.kill();
-      process.exit(!hasError && passed === total ? 0 : 1);
-    }, 800);
+    if (samHost) await stopHost(samHost.child, 'SamuelAI.exe');
+    if (energyHost) await stopHost(energyHost.child, 'ExponentialEnergy.exe');
+    process.exit(!hasError && passed === total ? 0 : 1);
   }
 }
 

@@ -706,37 +706,7 @@ function initSamuelAIApp() {
     // High-speed Map cache for numerical integration
     const integralCache = new Map();
 
-    // Ultra-fast 16-point Gauss-Legendre Quadrature of t^t from 0.0001 to x
-    function integralXPowerX(x) {
-        if (x <= 0.0001) return 0;
-        
-        // Cache key with 5 decimal precision for O(1) instantaneous lookup
-        const cacheKey = Math.round(x * 100000);
-        if (integralCache.has(cacheKey)) {
-            return integralCache.get(cacheKey);
-        }
-
-        const start = 0.0001;
-        const halfLength = (x - start) / 2;
-        const midPoint = (x + start) / 2;
-        
-        let sum = 0;
-        for (let i = 0; i < 16; i++) {
-            const t = halfLength * GAUSS_NODES[i] + midPoint;
-            // Native exp(t * ln(t)) for maximum numerical speed
-            const val = Math.exp(t * Math.log(t));
-            sum += GAUSS_WEIGHTS[i] * val;
-        }
-
-        const result = halfLength * sum;
-        integralCache.set(cacheKey, result);
-        return result;
-    }
-
-    function gaussLegendre16(a = 0, b = 1) {
-        if (a === 0 && b === 1) {
-            return 0.783430510712134; // Sophomore's Dream constant
-        }
+    function gl16Panel(a, b) {
         const halfLength = (b - a) / 2;
         const midPoint = (b + a) / 2;
         let sum = 0;
@@ -746,6 +716,86 @@ function initSamuelAIApp() {
             sum += GAUSS_WEIGHTS[i] * val;
         }
         return halfLength * sum;
+    }
+
+    function gl16Graded(a, b) {
+        if (a === b) return 0;
+        if (a > b) return -gl16Graded(b, a);
+        const cuts = [a];
+        if (a < 1.0) {
+            const upper = Math.min(b, 1.0);
+            for (let k = 17; k >= 1; k--) {
+                const pt = upper * Math.pow(0.15, k);
+                if (pt > a && pt < upper) {
+                    cuts.push(pt);
+                }
+            }
+            cuts.push(upper);
+        }
+        if (b > 1.0) {
+            const startUnif = Math.max(a, 1.0);
+            const nUnif = Math.max(1, Math.ceil((b - startUnif) / 0.5));
+            const step = (b - startUnif) / nUnif;
+            for (let j = 1; j < nUnif; j++) {
+                cuts.push(startUnif + j * step);
+            }
+            cuts.push(b);
+        }
+        let total = 0;
+        for (let c = 0; c < cuts.length - 1; c++) {
+            if (cuts[c + 1] > cuts[c]) {
+                total += gl16Panel(cuts[c], cuts[c + 1]);
+            }
+        }
+        return total;
+    }
+
+    // Geometric-graded 16-point Gauss-Legendre Quadrature of t^t from 0.0001 to x
+    function integralXPowerX(x) {
+        if (x <= 0.0001) return 0;
+
+        // Cache key with 5 decimal precision for O(1) instantaneous lookup
+        const cacheKey = Math.round(x * 100000);
+        if (integralCache.has(cacheKey)) {
+            return integralCache.get(cacheKey);
+        }
+
+        const result = gl16Graded(0.0001, x);
+        integralCache.set(cacheKey, result);
+        return result;
+    }
+
+    function gaussLegendre16(a = 0, b = 1) {
+        return gl16Graded(a, b);
+    }
+
+    function parseExactDecimal(val) {
+        const str = String(val).trim();
+        const m = /^([+-]?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(str);
+        if (!m) return null;
+        const sign = m[1] === '-' ? -1n : 1n;
+        const intPart = m[2];
+        const fracPart = m[3] || '';
+        const expPart = m[4] ? parseInt(m[4], 10) : 0;
+        const digitsStr = (intPart + fracPart).replace(/^0+/, '') || '0';
+        const rawScale = fracPart.length - expPart;
+        if (rawScale < 0) {
+            return { mantissa: sign * BigInt(digitsStr) * (10n ** BigInt(-rawScale)), scale: 0 };
+        }
+        return { mantissa: sign * BigInt(digitsStr), scale: rawScale };
+    }
+
+    function scaleBigIntToNumber(bigVal, decimalPlaces) {
+        if (bigVal === 0n) return 0;
+        if (decimalPlaces <= 0) {
+            return Number(bigVal * (10n ** BigInt(-decimalPlaces)));
+        }
+        const neg = bigVal < 0n;
+        const absStr = (neg ? -bigVal : bigVal).toString();
+        const sig = absStr.slice(0, 20);
+        const mant = sig.length > 1 ? `${sig[0]}.${sig.slice(1)}` : sig;
+        const exp = (absStr.length - 1) - decimalPlaces;
+        return Number(`${neg ? '-' : ''}${mant}e${exp}`);
     }
 
     function evaluateNewtonBinomial(x, y, n) {
@@ -765,13 +815,35 @@ function initSamuelAIApp() {
             return Math.pow(x - y, n);
         }
 
-        // High degree integer: use BigInt to avoid catastrophic floating-point cancellation
-        if (n > 50 && Number.isInteger(x) && Number.isInteger(y)) {
-            try {
-                return Number(evaluateNewtonBinomialBigInt(BigInt(x), BigInt(y), BigInt(n)));
-            } catch (e) {
-                return Math.pow(x - y, n);
+        // Float64 cancellation & overflow safety guard
+        const absSum = Math.abs(x) + Math.abs(y);
+        const diff = Math.abs(x - y);
+        const floatSafe = Math.pow(absSum, n) <= 9e15 && (n + 1) * Math.pow(absSum / diff, n) <= 1e3;
+
+        if (!floatSafe) {
+            if (Number.isSafeInteger(x) && Number.isSafeInteger(y)) {
+                try {
+                    return Number(evaluateNewtonBinomialBigInt(BigInt(x), BigInt(y), BigInt(n)));
+                } catch (e) {
+                    return Math.pow(x - y, n);
+                }
             }
+            if (n <= 200) {
+                const px = parseExactDecimal(x);
+                const py = parseExactDecimal(y);
+                if (px && py && Math.abs(px.scale - py.scale) <= 100) {
+                    try {
+                        const targetScale = Math.max(px.scale, py.scale);
+                        const xInt = px.mantissa * (10n ** BigInt(targetScale - px.scale));
+                        const yInt = py.mantissa * (10n ** BigInt(targetScale - py.scale));
+                        const bigRes = evaluateNewtonBinomialBigInt(xInt, yInt, BigInt(n));
+                        return scaleBigIntToNumber(bigRes, targetScale * n);
+                    } catch (e) {
+                        return Math.pow(x - y, n);
+                    }
+                }
+            }
+            return Math.pow(x - y, n);
         }
 
         let sum = 0;
@@ -990,7 +1062,9 @@ function initSamuelAIApp() {
         }
 
         // Update reference formula description
-        if (!fixDerivVal || derivVar === 't') {
+        if (fixDerivVal && fixIndexVal && fixIntegralVal) {
+            simFormulaRef.innerHTML = 'Koreksi Penuh: $(x - y)^n = \\sum_{k=0}^n \\binom{n}{k} x^{n-k} (-1)^k y^k$';
+        } else if (!fixDerivVal || derivVar === 't') {
             simFormulaRef.innerHTML = 'Menggunakan $\\frac{\\partial}{\\partial t}$ (Turunan terhadap $t$ = 0)';
         } else if (fixIntegralVal) {
             if (fixIndexVal) {
@@ -1036,9 +1110,9 @@ function initSamuelAIApp() {
         let stepDerivText = '';
         let stepFinalText = '';
 
-        if (fixIntegralVal) {
+        if (fixIntegralVal && !samResult.error) {
             stepDerivText = 'Dieliminasi (Turunan tidak diperlukan karena integral dihilangkan)';
-            stepFinalText = samResult.error ? "❌ " + samResult.error : samResult.value.toLocaleString('id-ID', { maximumFractionDigits: 4 });
+            stepFinalText = samResult.value.toLocaleString('id-ID', { maximumFractionDigits: 4 });
         } else {
             if (!fixDerivVal || derivVar === 't') {
                 stepDerivText = 'Turunan pembilang (\\partial/\\partial t) = 0 | Turunan penyebut (\\partial/\\partial t) = 0 (\\partial S/\\partial t \\equiv 0)';
@@ -3626,6 +3700,21 @@ function initSamuelAIApp() {
     refreshCAD();
     refreshQRIS();
     refreshEnergyDashboard();
+
+    // Hash-based tab routing (e.g., ExponentialEnergy.exe -> /#energy-dashboard)
+    function applyHashRoute() {
+        if (typeof window === 'undefined' || !window.location || !window.location.hash) return;
+        const hashId = window.location.hash.replace(/^#/, '').trim();
+        if (!hashId) return;
+        const targetTab = document.getElementById(hashId);
+        if (targetTab && targetTab.classList && targetTab.classList.contains('tab-content')) {
+            switchTab(hashId);
+        }
+    }
+    applyHashRoute();
+    if (typeof window !== 'undefined') {
+        window.addEventListener('hashchange', applyHashRoute);
+    }
 
     // Export SamuelToshAIEngine and SamuelExponentialEnergyEngine for Node.js test runner if applicable
     if (typeof module !== 'undefined' && module.exports) {

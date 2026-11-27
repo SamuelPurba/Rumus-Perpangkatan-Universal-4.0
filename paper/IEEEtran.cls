@@ -14,3 +14,4 @@
 \newcommand{\markboth}[2]{}
 \newcommand{\IEEEPARstart}[2]{\textbf{#1}#2}
 \newenvironment{IEEEkeywords}{\textbf{Index Terms}---}{\vspace{1em}}
+\newenvironment{IEEEbiography}[2][]{\par\vspace{1em}\noindent\begingroup\setlength{\parindent}{0pt}#1\par\textbf{#2}\ }{\endgroup\par}
