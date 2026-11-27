@@ -1,0 +1,7 @@
+{
+  "TEST_CAR_01": {
+    "name": "Test Driver",
+    "vehicleType": "CAR",
+    "isInside": false
+  }
+}

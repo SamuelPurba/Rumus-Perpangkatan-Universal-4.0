@@ -1,0 +1,19 @@
+{
+  "name": "Samuel.A.I - Rumus Perpangkatan Universal 4.0",
+  "short_name": "Samuel.AI",
+  "description": "High-Precision Analytical Engine & Formal Calculus Audit by Samuel Hasiholan Omega Purba, S. Tr. T.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0d14",
+  "theme_color": "#4f46e5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/avatar_profile.png",
+      "sizes": "288x288",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

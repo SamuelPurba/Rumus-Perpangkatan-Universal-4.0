@@ -21,17 +21,60 @@ export const GAUSS_WEIGHTS_16 = [
 export const SOPHOMORE_CONSTANT = 0.783430510712134;
 
 export function binomial(n, k) {
-    if (k < 0 || k > n) return 0n;
-    if (k === 0 || k === n) return 1n;
-    if (k > n / 2) k = n - k;
+    const numN = Number(n);
+    const numK = Number(k);
+    if (!Number.isInteger(numN) || !Number.isInteger(numK)) return 0n;
+    if (numK < 0 || numK > numN) return 0n;
+    if (numK === 0 || numK === numN) return 1n;
+    let nVal = BigInt(numN);
+    let kVal = BigInt(numK);
+    if (kVal > nVal / 2n) kVal = nVal - kVal;
     let res = 1n;
-    for (let i = 1n; i <= BigInt(k); i++) {
-        res = (res * (BigInt(n) - BigInt(k) + i)) / i;
+    for (let i = 1n; i <= kVal; i++) {
+        res = (res * (nVal - kVal + i)) / i;
     }
     return res;
 }
 
+export function evaluateNewtonBinomialBigInt(x, y, n) {
+    let sum = 0n;
+    const xBig = BigInt(x);
+    const yBig = BigInt(y);
+    const nBig = BigInt(n);
+
+    for (let k = 0n; k <= nBig; k++) {
+        const coef = binomial(Number(nBig), Number(k));
+        const sign = (k % 2n === 0n) ? 1n : -1n;
+        const xTerm = xBig ** (nBig - k);
+        const yTerm = yBig ** k;
+        sum += coef * sign * xTerm * yTerm;
+    }
+    return sum;
+}
+
 export function evaluateNewtonBinomial(x, y, n) {
+    if (isNaN(x) || isNaN(y) || isNaN(n)) return NaN;
+    if (n === 0) return 1;
+    if (x === y) return n > 0 ? 0 : (n === 0 ? 1 : Infinity);
+    if (!isFinite(x) || !isFinite(y)) return Math.pow(x - y, n);
+
+    if (n < 0 && Number.isInteger(n)) {
+        const positiveVal = evaluateNewtonBinomial(x, y, -n);
+        return 1 / positiveVal;
+    }
+
+    if (!Number.isInteger(n)) {
+        return Math.pow(x - y, n);
+    }
+
+    if (n > 50 && Number.isInteger(x) && Number.isInteger(y)) {
+        try {
+            return Number(evaluateNewtonBinomialBigInt(BigInt(x), BigInt(y), BigInt(n)));
+        } catch (e) {
+            return Math.pow(x - y, n);
+        }
+    }
+
     let sum = 0;
     for (let k = 0; k <= n; k++) {
         const coef = Number(binomial(n, k));

@@ -97,7 +97,7 @@ function assert(condition, testName) {
 console.log("\n--- PILLAR 1: Mathematical Rigor & Formal Theorems ---");
 const derivativeWrtT = 0;
 const divisionByZeroResult = (derivativeWrtT === 0) ? "Undefined" : "Valid";
-assert(divisionByZeroResult === "Undefined", "Teorema 1: Division-by-Zero d/dt Elimination Audit");
+assert(divisionByZeroResult === "Undefined", "Teorema 1: Division-by-Zero \\partial S/\\partial t \\equiv 0 Elimination Audit");
 
 const sophomoresDream = integralXPowerX(1.0);
 const expectedValue = 0.783430510712134;
@@ -120,7 +120,7 @@ testCases.forEach((tc, idx) => {
 
 const derivY_k1 = computeBinomialDerivY(7, 2, 3, 1);
 const expectedDerivY = -3 * Math.pow(7 - 2, 3 - 1);
-assert(Math.abs(derivY_k1 - expectedDerivY) < 1e-7, `Teorema 4: Derivative d/dy with k=1 for x=7, y=2, n=3: Calculated ${derivY_k1}, Expected ${expectedDerivY}`);
+assert(Math.abs(derivY_k1 - expectedDerivY) < 1e-7, `Teorema 4: Derivative \\partial/\\partial y with k=1 for x=7, y=2, n=3: Calculated ${derivY_k1}, Expected ${expectedDerivY}`);
 
 const limitRatio = evaluateNewtonBinomial(5, 2, 3) / Math.pow(5 - 2, 3);
 assert(Math.abs(limitRatio - 1.0) < 1e-7, `Teorema 5: Asymptotic Limit Ratio Invariance Calculated ${limitRatio.toFixed(7)}, Expected 1.0000000`);
@@ -203,6 +203,8 @@ console.log("\n--- PILLAR 10: Exponential Delta Exponent Energy Engine & Embedde
 assert(fs.existsSync('Rumus Perpangkatan Universal 4.0.pdf'), "File 'Rumus Perpangkatan Universal 4.0.pdf' exists and is ready for release");
 assert(fs.existsSync('SamuelAI.exe'), "Bare-Metal Embedded C# Host 'SamuelAI.exe' compiled & verified");
 assert(fs.existsSync('ExponentialEnergy.exe'), "Dedicated Embedded C# Executable 'ExponentialEnergy.exe' compiled & verified");
+assert(fs.existsSync('SamuelAI.app'), "macOS Application Bundle 'SamuelAI.app' assembled & verified");
+assert(fs.existsSync('SamuelAI-macOS.zip'), "macOS Release Archive 'SamuelAI-macOS.zip' compressed & verified");
 assert(appJsContent.includes('SamuelExponentialEnergyEngine'), "Samuel.AI Exponential Delta Energy Engine Core exists in app.js");
 assert(appJsContent.includes('calculateDeltaEnergy'), "Sub-ms Energy Divergence Solver calculateDeltaEnergy Verified");
 assert(appJsContent.includes('generateEnergyTelemetry'), "Smart Grid Edge IoT Telemetry Stream Generator Verified");

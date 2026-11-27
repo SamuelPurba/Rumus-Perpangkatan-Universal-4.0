@@ -1,0 +1,16 @@
+{
+  "name": "samuel-ai-parking-backend",
+  "version": "4.0.0",
+  "description": "Smart Hybrid Parking System 1 In - 1 Out High-Concurrency Anti-Passback WebSocket Engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_apb.js"
+  },
+  "author": "Samuel Hasiholan Omega Purba, S. Tr. T. (Politeknik Negeri Batam / BeruangLaut.ID)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

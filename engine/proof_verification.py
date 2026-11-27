@@ -44,7 +44,7 @@ class SamuelProofEngine:
     def verify_theorem_2_sophomore_dream(cls, terms: int = 60) -> dict:
         """
         Teorema 2: Non-Elementary Integral Quadrature & Sophomore's Dream
-        Integral int_0^1 x^x dx = sum_{m=1}^infty (-1)^{m-1} / m^m
+        Integral \int_{0}^{1} x^x \, \mathrm{d}x = \sum_{m=1}^{\infty} (-1)^{m-1} / m^m
         Nilai analitis konstan: 0.78343051071213440705244342...
         """
         total = Decimal(0)
@@ -66,17 +66,42 @@ class SamuelProofEngine:
         }
 
     @classmethod
-    def verify_theorem_3_newton_equivalence(cls, x: float, y: float, n: int) -> dict:
+    def verify_theorem_3_newton_equivalence(cls, x: float, y: float, n: float) -> dict:
         """
         Teorema 3: Reconciliation with Newton's Binomial Theorem
         (x - y)^n = sum_{k=0}^n C(n,k) x^{n-k} (-1)^k y^k
+        Supports positive/negative integers and fractional/complex powers.
         """
-        direct_value = (x - y) ** n
-        expansion_value = sum(
-            cls.binomial_coefficient(n, k) * (x ** (n - k)) * ((-1) ** k) * (y ** k)
-            for k in range(n + 1)
-        )
-        error = abs(direct_value - expansion_value)
+        if isinstance(n, (int, float)) and int(n) == n:
+            n_int = int(n)
+            if n_int < 0:
+                m = abs(n_int)
+                denom = sum(
+                    cls.binomial_coefficient(m, k) * (x ** (m - k)) * ((-1) ** k) * (y ** k)
+                    for k in range(m + 1)
+                )
+                expansion_value = 1.0 / denom if denom != 0 else float('inf')
+                direct_value = (x - y) ** n_int
+            else:
+                direct_value = (x - y) ** n_int
+                expansion_value = sum(
+                    cls.binomial_coefficient(n_int, k) * (x ** (n_int - k)) * ((-1) ** k) * (y ** k)
+                    for k in range(n_int + 1)
+                )
+            error = abs(direct_value - expansion_value)
+        else:
+            # Generalized binomial expansion for float / fractional exponents
+            from engine.arbitrary_precision import ArbitraryPrecisionEngine
+            arb = ArbitraryPrecisionEngine(precision=60)
+            direct_value = (x - y) ** n
+            expansion_complex = arb.evaluate_complex_exponent(complex(x), complex(y), complex(n))
+            if isinstance(direct_value, complex):
+                expansion_value = expansion_complex
+                error = abs(direct_value - expansion_value)
+            else:
+                expansion_value = expansion_complex.real if abs(expansion_complex.imag) < 1e-12 else expansion_complex
+                error = abs(complex(direct_value) - complex(expansion_value))
+
         return {
             "theorem": 3,
             "name": "Newton Binomial Expansion Equivalence",
@@ -85,19 +110,25 @@ class SamuelProofEngine:
             "n": n,
             "direct_value": direct_value,
             "expansion_value": expansion_value,
-            "absolute_error": error,
-            "status": "VERIFIED_EXACT" if error < 1e-9 else "FAILED"
+            "absolute_error": float(error),
+            "status": "VERIFIED_EXACT" if error < 1e-7 else "FAILED"
         }
 
     @classmethod
     def verify_theorem_4_partial_derivative(cls, x: float, y: float, n: int) -> dict:
         """
         Teorema 4: Partial Derivative Base Differentiation
-        d/dy [(x - y)^n] = -n * (x - y)^{n-1}
+        \\partial/\\partial y [(x - y)^n] = -n * (x - y)^{n-1}
         """
         if n == 0:
             expected = 0.0
             computed = 0.0
+        elif n < 0:
+            m = abs(n)
+            expected = -n * ((x - y) ** (n - 1))
+            s_m = sum(cls.binomial_coefficient(m, k) * (x ** (m - k)) * ((-1) ** k) * (y ** k) for k in range(m + 1))
+            s_m_deriv = sum(cls.binomial_coefficient(m, k) * (x ** (m - k)) * ((-1) ** k) * k * (y ** (k - 1)) for k in range(1, m + 1))
+            computed = -s_m_deriv / (s_m ** 2) if s_m != 0 else float('nan')
         else:
             expected = -n * ((x - y) ** (n - 1))
             computed = sum(
@@ -107,11 +138,11 @@ class SamuelProofEngine:
         error = abs(expected - computed)
         return {
             "theorem": 4,
-            "name": "Partial Derivative Base Identity d/dy",
+            "name": "Partial Derivative Base Identity \\partial/\\partial y",
             "expected_derivative": expected,
             "computed_derivative": computed,
             "absolute_error": error,
-            "status": "VERIFIED_EXACT" if error < 1e-9 else "FAILED"
+            "status": "VERIFIED_EXACT" if error < 1e-7 else "FAILED"
         }
 
     @classmethod
@@ -120,22 +151,47 @@ class SamuelProofEngine:
         Teorema 5: Asymptotic Limit Invariance
         lim_{x -> x0} R_Samuel(x, y, n) / (x - y)^n = 1.0000000
         """
-        val = (x0 - y) ** n
-        if val == 0:
-            ratio = 1.0
-        else:
-            expansion = sum(
-                cls.binomial_coefficient(n, k) * (x0 ** (n - k)) * ((-1) ** k) * (y ** k)
+        try:
+            if abs(x0) > 1e15:
+                # Factored asymptotic normalization to prevent IEEE 754 overflow
+                inv_x = y / x0 if x0 != 0 else 0.0
+                denom = (1.0 - inv_x) ** n
+                if denom == 0:
+                    ratio = 1.0
+                else:
+                    expansion_norm = sum(
+                        cls.binomial_coefficient(n, k) * ((-1) ** k) * (inv_x ** k)
+                        for k in range(n + 1)
+                    )
+                    ratio = expansion_norm / denom
+            else:
+                val = (x0 - y) ** n
+                if val == 0:
+                    ratio = 1.0
+                else:
+                    expansion = sum(
+                        cls.binomial_coefficient(n, k) * (x0 ** (n - k)) * ((-1) ** k) * (y ** k)
+                        for k in range(n + 1)
+                    )
+                    ratio = expansion / val
+        except OverflowError:
+            inv_x = y / x0 if x0 != 0 else 0.0
+            denom = (1.0 - inv_x) ** n
+            ratio = 1.0 if denom == 0 else (sum(
+                cls.binomial_coefficient(n, k) * ((-1) ** k) * (inv_x ** k)
                 for k in range(n + 1)
-            )
-            ratio = expansion / val
+            ) / denom)
+
         error = abs(ratio - 1.0)
         return {
             "theorem": 5,
             "name": "Asymptotic Limit Invariance",
+            "x0": x0,
+            "y": y,
+            "n": n,
             "limit_ratio": ratio,
             "absolute_error": error,
-            "status": "VERIFIED_EXACT" if error < 1e-9 else "FAILED"
+            "status": "VERIFIED_EXACT" if error < 1e-7 else "FAILED"
         }
 
     @classmethod

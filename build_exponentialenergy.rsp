@@ -1,0 +1,14 @@
+/target:exe
+/optimize+
+/platform:anycpu
+/out:ExponentialEnergy.exe
+/resource:index.html,SamuelAI.index.html
+/resource:app.js,SamuelAI.app.js
+/resource:style.css,SamuelAI.style.css
+/resource:avatar_profile.png,SamuelAI.avatar_profile.png
+/resource:manifest.json,SamuelAI.manifest.json
+/resource:sw.js,SamuelAI.sw.js
+/resource:"Rumus Perpangkatan Universal 4.0.pdf",SamuelAI.Rumus_Perpangkatan_Universal_4.0.pdf
+/resource:"Rumus Perpangkatan Universal 4.0.docx",SamuelAI.Rumus_Perpangkatan_Universal_4.0.docx
+/resource:SamuelAI-macOS.zip,SamuelAI.SamuelAI-macOS.zip
+Program.cs

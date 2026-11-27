@@ -38,7 +38,7 @@ class QuadratureEngine:
     @classmethod
     def gauss_legendre_16(cls, x: float) -> float:
         """
-        Segmented 16-point Gauss-Legendre quadrature for int_0^x t^t dt.
+        Segmented 16-point Gauss-Legendre quadrature for \int_{0}^{x} t^t \, \mathrm{d}t.
         """
         if x <= 0.0:
             return 0.0
