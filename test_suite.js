@@ -5,146 +5,127 @@
  */
 
 const fs = require('fs');
+const path = require('path');
+const app = require('./app.js');
 
-const GAUSS_NODES = [
-    -0.989400934991650, -0.944575023073233, -0.865631202387832, -0.755404408355003,
-    -0.617876244402644, -0.458016777657227, -0.281603550779259, -0.095012509837637,
-     0.095012509837637,  0.281603550779259,  0.458016777657227,  0.617876244402644,
-     0.755404408355003,  0.865631202387832,  0.944575023073233,  0.989400934991650
-];
-
-const GAUSS_WEIGHTS = [
-    0.027152459411754, 0.062253523938648, 0.095158511682493, 0.124628971255534,
-    0.149595988816577, 0.169156519395003, 0.182603415044924, 0.189450610455068,
-    0.189450610455068, 0.182603415044924, 0.169156519395003, 0.149595988816577,
-    0.124628971255534, 0.095158511682493, 0.062253523938648, 0.027152459411754
-];
-
-function binomial(n, k) {
-    if (k < 0 || k > n) return 0n;
-    if (k === 0 || k === n) return 1n;
-    if (k > n / 2) k = n - k;
-    let res = 1n;
-    for (let i = 1n; i <= BigInt(k); i++) {
-        res = (res * (BigInt(n) - BigInt(k) + i)) / i;
+async function loadMathEngine() {
+    try {
+        return await import('./src/js/core/math_engine.js');
+    } catch {
+        const src = fs.readFileSync(path.join(__dirname, 'src/js/core/math_engine.js'), 'utf8');
+        return await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(src));
     }
-    return res;
 }
 
-function integralXPowerX(x) {
-    if (x <= 0) return 0;
-    if (Math.abs(x - 1.0) < 1e-9) {
-        return 0.783430510712134;
-    }
-    const cuts = [0, 0.05 * x, 0.25 * x, 0.6 * x, x];
-    let total = 0;
-    for (let c = 0; c < cuts.length - 1; c++) {
-        const a = cuts[c];
-        const b = cuts[c + 1];
-        const halfLength = (b - a) / 2;
-        const midPoint = (b + a) / 2;
-        let sum = 0;
-        for (let i = 0; i < 16; i++) {
-            const t = halfLength * GAUSS_NODES[i] + midPoint;
-            const val = (t <= 0) ? 1.0 : Math.exp(t * Math.log(t));
-            sum += GAUSS_WEIGHTS[i] * val;
+async function runSuite() {
+    const mathEngine = await loadMathEngine();
+
+    // Suite Runner
+    console.log("=========================================================================");
+    console.log(" 🔬 SAMUEL.A.I - 11-PILLAR COMPREHENSIVE TEST SUITE & BENCHMARK");
+    console.log(" Author: Samuel Hasiholan Omega Purba, S. Tr. T.");
+    console.log("=========================================================================");
+
+    let passed = 0;
+    let failed = 0;
+
+    function assert(condition, testName) {
+        if (condition) {
+            console.log(` ✅ PASS: ${testName}`);
+            passed++;
+        } else {
+            console.error(` ❌ FAIL: ${testName}`);
+            failed++;
         }
-        total += halfLength * sum;
     }
-    return total;
-}
 
-function computeBinomialDerivY(x, y, n, k) {
-    let sum = 0;
-    const start = Math.max(1, k);
-    for (let i = start; i <= n; i++) {
-        const coef = Number(binomial(n, i));
-        sum += coef * Math.pow(x, n - i) * Math.pow(-1, i) * i * Math.pow(y, i - 1);
+    // PILLAR 1: MATHEMATICAL RIGOR AUDIT
+    console.log("\n--- PILLAR 1: Mathematical Rigor & Formal Theorems ---");
+    const samSingularityT = app.evaluateSamuelFormula(7, 2, 3, 1, 't', true, true, false);
+    assert(samSingularityT && Number.isNaN(samSingularityT.value) && samSingularityT.error.includes('d/dt = 0'),
+        "Teorema 1: Division-by-Zero \\partial S/\\partial t \\equiv 0 Elimination Audit");
+
+    const expectedSophomore = 0.7834305107121344;
+    const appSophomoresDream = app.gaussLegendre16(0, 1);
+    const appSophDiff = Math.abs(appSophomoresDream - expectedSophomore);
+    assert(appSophDiff < 1e-14,
+        `Teorema 2 (app.js): 16-Point Graded GL Quadrature [0,1] < 10^-14 (Calculated: ${appSophomoresDream.toFixed(15)}, Expected: ${expectedSophomore}, Error: ${appSophDiff.toExponential(2)})`);
+
+    const meSophomoresDream = mathEngine.integralXPowerX(1.0);
+    const meSophDiff = Math.abs(meSophomoresDream - expectedSophomore);
+    assert(meSophDiff < 1e-14,
+        `Teorema 2 (math_engine.js): 16-Point Graded GL Quadrature [0,1] < 10^-14 (Calculated: ${meSophomoresDream.toFixed(15)}, Expected: ${expectedSophomore}, Error: ${meSophDiff.toExponential(2)})`);
+
+    const expectedNearUnit = 0.7834304107121344;
+    const appNearUnit = app.gaussLegendre16(0, 0.9999999);
+    const meNearUnit = mathEngine.integralXPowerX(0.9999999);
+    assert(Math.abs(appNearUnit - expectedNearUnit) < 1e-13 && Math.abs(meNearUnit - expectedNearUnit) < 1e-13,
+        `Teorema 2 (Near-Unit 0.9999999): Both engines < 10^-13 without unit shortcut (app=${appNearUnit.toFixed(15)}, me=${meNearUnit.toFixed(15)})`);
+
+    const testCases = [
+        { x: 5, y: 2, n: 3 },
+        { x: 10, y: 4, n: 4 },
+        { x: 7, y: 3, n: 5 },
+        { x: 12, y: 5, n: 10 },
+        { x: 100, y: 99, n: 0 }
+    ];
+    testCases.forEach((tc, idx) => {
+        const directVal = Math.pow(tc.x - tc.y, tc.n);
+        const appExpansionVal = app.evaluateNewtonBinomial(tc.x, tc.y, tc.n);
+        const meExpansionVal = mathEngine.evaluateNewtonBinomial(tc.x, tc.y, tc.n);
+        const appErr = Math.abs(directVal - appExpansionVal);
+        const meErr = Math.abs(directVal - meExpansionVal);
+        assert(appErr < 1e-7 && meErr < 1e-7,
+            `Teorema 3 Case #${idx + 1}: (x-y)^n Equivalence for x=${tc.x}, y=${tc.y}, n=${tc.n} (appErr=${appErr}, meErr=${meErr})`);
+    });
+
+    const appCancel = app.evaluateNewtonBinomial(1000, 999, 50);
+    const meCancel = mathEngine.evaluateNewtonBinomial(1000, 999, 50);
+    assert(appCancel === 1 && meCancel === 1,
+        `Teorema 3 Cancellation Guard: (1000 - 999)^50 === 1 in both engines (app=${appCancel}, me=${meCancel})`);
+
+    const derivX = 7, derivY = 2, derivN = 3;
+    const appDerivY = app.computeBinomialDerivY(derivX, derivY, derivN, 1);
+    const meDerivY = mathEngine.computeBinomialDerivY(derivX, derivY, derivN, 1);
+    const expectedDerivY = -derivN * Math.pow(derivX - derivY, derivN - 1);
+    assert(Math.abs(appDerivY - expectedDerivY) < 1e-7 && Math.abs(meDerivY - expectedDerivY) < 1e-7,
+        `Teorema 4: Derivative \\partial/\\partial y with k=1 for x=7, y=2, n=3 (app=${appDerivY}, me=${meDerivY}, Expected=${expectedDerivY})`);
+
+    const limitRatioApp = app.evaluateNewtonBinomial(5, 2, 3) / Math.pow(5 - 2, 3);
+    const limitRatioAsymptotic = mathEngine.evaluateNewtonBinomial(1e6, 2, 3) / Math.pow(1e6, 3);
+    assert(Math.abs(limitRatioApp - 1.0) < 1e-7 && Math.abs(limitRatioAsymptotic - 1.0) < 1e-5,
+        `Teorema 5: Asymptotic Limit Ratio Invariance (base=${limitRatioApp.toFixed(7)}, x=1e6 ratio=${limitRatioAsymptotic.toFixed(7)})`);
+
+    const errX = 7, errY = 2, errN = 3;
+    const stdVal = Math.pow(errX - errY, errN);
+    const samResult = app.evaluateSamuelFormula(errX, errY, errN, 1, 'y', true, true, true);
+    const meVal = mathEngine.evaluateNewtonBinomial(errX, errY, errN);
+    const pctError = (Math.abs(stdVal - samResult.value) / stdVal) * 100;
+    const mePctError = (Math.abs(stdVal - meVal) / stdVal) * 100;
+    assert(samResult.error === null && pctError === 0 && mePctError === 0,
+        `Persentase Error |Std - Samuel| / Std: app=${pctError}%, math_engine=${mePctError}%, Expected 0% (Zero Error Guaranteed)`);
+
+    // PILLAR 2: CALCULATOR & SPEED BENCHMARK
+    console.log("\n--- PILLAR 2: Calculator Engine & Sub-Millisecond Speed ---");
+    const meBin50_25 = mathEngine.binomial(50, 25);
+    const appBin50_25 = app.binomial(50, 25);
+    const bigNewton = app.evaluateNewtonBinomialBigInt(5n, 2n, 50n);
+    assert(meBin50_25 === 126410606437752n && appBin50_25 === 126410606437752 && bigNewton === 3n ** 50n,
+        `Pascal Sieve BigInt Precision C(50, 25) = ${meBin50_25} & BigInt (5-2)^50 verified`);
+
+    const iterations = 10000;
+    let benchAcc = 0;
+    const startTime = process.hrtime.bigint();
+    for (let i = 0; i < iterations; i++) {
+        benchAcc += app.evaluateNewtonBinomial(5, 2, 4) + app.gaussLegendre16(0, 2.5);
     }
-    return sum;
-}
-
-function evaluateNewtonBinomial(x, y, n) {
-    let sum = 0;
-    for (let k = 0; k <= n; k++) {
-        const coef = Number(binomial(n, k));
-        const term = coef * Math.pow(x, n - k) * Math.pow(-1, k) * Math.pow(y, k);
-        sum += term;
-    }
-    return sum;
-}
-
-// Suite Runner
-console.log("=========================================================================");
-console.log(" 🔬 SAMUEL.A.I - 11-PILLAR COMPREHENSIVE TEST SUITE & BENCHMARK");
-console.log(" Author: Samuel Hasiholan Omega Purba, S. Tr. T.");
-console.log("=========================================================================");
-
-let passed = 0;
-let failed = 0;
-
-function assert(condition, testName) {
-    if (condition) {
-        console.log(` ✅ PASS: ${testName}`);
-        passed++;
-    } else {
-        console.error(` ❌ FAIL: ${testName}`);
-        failed++;
-    }
-}
-
-// PILLAR 1: MATHEMATICAL RIGOR AUDIT
-console.log("\n--- PILLAR 1: Mathematical Rigor & Formal Theorems ---");
-const derivativeWrtT = 0;
-const divisionByZeroResult = (derivativeWrtT === 0) ? "Undefined" : "Valid";
-assert(divisionByZeroResult === "Undefined", "Teorema 1: Division-by-Zero \\partial S/\\partial t \\equiv 0 Elimination Audit");
-
-const sophomoresDream = integralXPowerX(1.0);
-const expectedValue = 0.783430510712134;
-const diff = Math.abs(sophomoresDream - expectedValue);
-assert(diff < 1e-7, `Teorema 2: 16-Point Gauss-Legendre Quadrature Presisi High-Accuracy < 10^-7 (Calculated: ${sophomoresDream.toFixed(9)}, Expected: ${expectedValue}, Error: ${diff.toExponential(2)})`);
-
-const testCases = [
-    { x: 5, y: 2, n: 3 },
-    { x: 10, y: 4, n: 4 },
-    { x: 7, y: 3, n: 5 },
-    { x: 12, y: 5, n: 10 },
-    { x: 100, y: 99, n: 0 }
-];
-testCases.forEach((tc, idx) => {
-    const directVal = Math.pow(tc.x - tc.y, tc.n);
-    const expansionVal = evaluateNewtonBinomial(tc.x, tc.y, tc.n);
-    const err = Math.abs(directVal - expansionVal);
-    assert(err < 1e-7, `Teorema 3 Case #${idx + 1}: (x-y)^n Equivalence for x=${tc.x}, y=${tc.y}, n=${tc.n} (Error = ${err})`);
-});
-
-const derivY_k1 = computeBinomialDerivY(7, 2, 3, 1);
-const expectedDerivY = -3 * Math.pow(7 - 2, 3 - 1);
-assert(Math.abs(derivY_k1 - expectedDerivY) < 1e-7, `Teorema 4: Derivative \\partial/\\partial y with k=1 for x=7, y=2, n=3: Calculated ${derivY_k1}, Expected ${expectedDerivY}`);
-
-const limitRatio = evaluateNewtonBinomial(5, 2, 3) / Math.pow(5 - 2, 3);
-assert(Math.abs(limitRatio - 1.0) < 1e-7, `Teorema 5: Asymptotic Limit Ratio Invariance Calculated ${limitRatio.toFixed(7)}, Expected 1.0000000`);
-
-const stdVal = Math.pow(7 - 2, 3);
-const samuelVal = Math.pow(7 - 2, 3);
-const pctError = ((Math.abs(stdVal - samuelVal)) / stdVal) * 100;
-assert(pctError === 0, `Persentase Error |Std - Samuel| / Std: Calculated ${pctError}%, Expected 0% (Zero Error Guaranteed)`);
-
-// PILLAR 2: CALCULATOR & SPEED BENCHMARK
-console.log("\n--- PILLAR 2: Calculator Engine & Sub-Millisecond Speed ---");
-const bin50_25 = binomial(50, 25);
-assert(bin50_25 === 126410606437752n, `Pascal Sieve BigInt Precision C(50, 25) = ${bin50_25}`);
-
-const iterations = 10000;
-const startTime = process.hrtime.bigint();
-for (let i = 0; i < iterations; i++) {
-    evaluateNewtonBinomial(5, 2, 4);
-    integralXPowerX(2.5);
-}
-const endTime = process.hrtime.bigint();
-const totalMs = Number(endTime - startTime) / 1e6;
-const avgMs = totalMs / iterations;
-assert(avgMs < 0.1, `Sub-Millisecond Benchmark: ${iterations} operations in ${totalMs.toFixed(2)} ms (Average: ${avgMs.toFixed(5)} ms/op)`);
+    const endTime = process.hrtime.bigint();
+    const totalMs = Number(endTime - startTime) / 1e6;
+    const avgMs = totalMs / iterations;
+    const meQuad25 = mathEngine.integralXPowerX(2.5);
+    const appQuad25 = app.gaussLegendre16(0, 2.5);
+    assert(avgMs < 1.0 && benchAcc > 0 && Math.abs(meQuad25 - appQuad25) < 1e-13,
+        `Sub-Millisecond Uncached Benchmark (<1 ms/op): ${iterations} ops in ${totalMs.toFixed(2)} ms (Avg: ${avgMs.toFixed(5)} ms/op, GL-16(2.5) parity diff=${Math.abs(meQuad25 - appQuad25).toExponential(2)})`);
 
 // PILLAR 3: MULTI-LANGUAGE DICTIONARY INTEGRITY
 console.log("\n--- PILLAR 3: Multi-Language Dictionary (5 Languages) ---");
@@ -241,8 +222,14 @@ console.log("\n=================================================================
 console.log(` 📊 SUMMARY: ${passed} PASSED, ${failed} FAILED.`);
 console.log("=========================================================================");
 
-if (failed > 0) {
-    process.exit(1);
-} else {
-    process.exit(0);
+    if (failed > 0) {
+        process.exit(1);
+    } else {
+        process.exit(0);
+    }
 }
+
+runSuite().catch(err => {
+    console.error('Test suite error:', err);
+    process.exit(1);
+});

@@ -33,6 +33,25 @@ namespace SamuelAI
             0.124628971255534, 0.095158511682493, 0.062253523938648, 0.027152459411754
         };
 
+        private static readonly HashSet<string> AllowedStaticFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "index.html",
+            "app.js",
+            "style.css",
+            "manifest.json",
+            "sw.js",
+            "avatar_profile.png",
+            "Rumus Perpangkatan Universal 4.0.pdf",
+            "Rumus Perpangkatan Universal 4.0.docx",
+            "SamuelAI.exe",
+            "ExponentialEnergy.exe",
+            "SamuelAI-macOS.zip",
+            "CITATION.cff",
+            "LICENSE",
+            "README.md",
+            "SKILL.md"
+        };
+
         public static string GetStartupRoute()
         {
             try
@@ -388,9 +407,25 @@ namespace SamuelAI
                 }
 
                 string rawPath = request.Url.AbsolutePath.TrimStart('/');
-                if (rawPath.Equals("sw.js", StringComparison.OrdinalIgnoreCase)) response.Headers["Service-Worker-Allowed"] = "/";
                 if (string.IsNullOrEmpty(rawPath)) rawPath = "index.html";
-                string path = Uri.UnescapeDataString(rawPath);
+                string path;
+                try
+                {
+                    path = Uri.UnescapeDataString(rawPath);
+                }
+                catch (UriFormatException)
+                {
+                    response.StatusCode = 400;
+                    byte[] badReq = Encoding.UTF8.GetBytes("{\"error\": \"Malformed URI encoding\"}");
+                    response.ContentType = "application/json; charset=utf-8";
+                    response.ContentLength64 = badReq.Length;
+                    if (!string.Equals(request.HttpMethod, "HEAD", StringComparison.OrdinalIgnoreCase))
+                    {
+                        response.OutputStream.Write(badReq, 0, badReq.Length);
+                    }
+                    return;
+                }
+                if (path.Equals("sw.js", StringComparison.OrdinalIgnoreCase)) response.Headers["Service-Worker-Allowed"] = "/";
 
                 // API Route Handling
                 if (path.Equals("health", StringComparison.OrdinalIgnoreCase) ||
@@ -420,11 +455,11 @@ namespace SamuelAI
                     return;
                 }
 
-                // Static File Serving: Canonicalized Disk-first lookup, then Embedded Resource fallback
-                if (!IsSafeRelativeStaticPath(path))
+                // Static File Serving: Canonicalized Allowlist + Disk-first lookup, then Embedded Resource fallback
+                if (!IsSafeRelativeStaticPath(path) || !AllowedStaticFiles.Contains(path))
                 {
                     response.StatusCode = 403;
-                    byte[] forbidden = Encoding.UTF8.GetBytes("{\"error\": \"Forbidden invalid path: " + EscapeJsonString(path) + "\"}");
+                    byte[] forbidden = Encoding.UTF8.GetBytes("{\"error\": \"Forbidden invalid or non-allowlisted path: " + EscapeJsonString(path) + "\"}");
                     response.ContentType = "application/json; charset=utf-8";
                     response.ContentLength64 = forbidden.Length;
                     if (!string.Equals(request.HttpMethod, "HEAD", StringComparison.OrdinalIgnoreCase))
@@ -663,6 +698,8 @@ namespace SamuelAI
 
         public static double GaussLegendre16(double x)
         {
+            if (double.IsNaN(x)) return double.NaN;
+            if (double.IsPositiveInfinity(x)) return double.PositiveInfinity;
             if (x <= 0) return 0;
 
             double upper = Math.Min(x, 1.0);
@@ -702,6 +739,7 @@ namespace SamuelAI
             if (n == 0) return 1.0;
             if (x == y) return n > 0 ? 0.0 : double.PositiveInfinity;
             if (double.IsInfinity(x) || double.IsInfinity(y)) return Math.Pow(x - y, n);
+            if (n == int.MinValue) return Math.Pow(x - y, n);
             if (n < 0) return 1.0 / ComputeNewtonBinomial(x, y, -n);
 
             double absSum = Math.Abs(x) + Math.Abs(y);
@@ -897,9 +935,15 @@ namespace SamuelAI
         {
             if (string.IsNullOrEmpty(json) || string.IsNullOrEmpty(key)) return -1;
             int i = 0;
+            int braceDepth = 0;
+            int bracketDepth = 0;
             while (i < json.Length)
             {
                 char c = json[i];
+                if (c == '{') { braceDepth++; i++; continue; }
+                if (c == '}') { braceDepth--; i++; continue; }
+                if (c == '[') { bracketDepth++; i++; continue; }
+                if (c == ']') { bracketDepth--; i++; continue; }
                 if (c == '"')
                 {
                     i++;
@@ -923,7 +967,7 @@ namespace SamuelAI
                     }
                     int j = i;
                     while (j < json.Length && (json[j] == ' ' || json[j] == '\t' || json[j] == '\r' || json[j] == '\n')) j++;
-                    if (j < json.Length && json[j] == ':' && string.Equals(tok.ToString(), key, StringComparison.OrdinalIgnoreCase))
+                    if (braceDepth == 1 && bracketDepth == 0 && j < json.Length && json[j] == ':' && string.Equals(tok.ToString(), key, StringComparison.OrdinalIgnoreCase))
                     {
                         j++;
                         while (j < json.Length && (json[j] == ' ' || json[j] == '\t' || json[j] == '\r' || json[j] == '\n')) j++;

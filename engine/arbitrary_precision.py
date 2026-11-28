@@ -131,6 +131,7 @@ class ArbitraryPrecisionEngine:
         direct = (x - y) ** alpha
         series = self.evaluate_complex_exponent(x, y, alpha)
         error = abs(direct - series)
+        rel_error = error / abs(direct) if abs(direct) > 0 else error
         return {
             "x": str(x),
             "y": str(y),
@@ -138,6 +139,6 @@ class ArbitraryPrecisionEngine:
             "direct_value": str(direct),
             "series_value": str(series),
             "absolute_error": error,
-            "relative_error": error / abs(direct) if abs(direct) > 0 else error,
-            "status": "CONVERGED" if error < 1e-7 else "APPROXIMATE"
+            "relative_error": rel_error,
+            "status": "CONVERGED" if rel_error < 1e-10 else "APPROXIMATE"
         }

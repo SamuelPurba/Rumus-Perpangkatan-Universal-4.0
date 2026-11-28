@@ -970,7 +970,7 @@ function initSamuelAIApp() {
             if (x === y && n < 0) {
                 return { value: NaN, error: 'Singularitas: Pembagian dengan Nol (0 pangkat negatif)' };
             }
-            return { value: Math.pow(x - y, n), error: null };
+            return { value: evaluateNewtonBinomial(x, y, n), error: null };
         }
 
         // 2. Derivative Check: \partial S/\partial t is always 0
@@ -998,7 +998,7 @@ function initSamuelAIApp() {
         // 5. Integral Elimination Check:
         if (fixIntegralVal) {
             if (fixIndexVal) {
-                return { value: Math.pow(x - y, n), error: null };
+                return { value: evaluateNewtonBinomial(x, y, n), error: null };
             } else {
                 return { value: computeBinomialSum(x, y, n, startIndex), error: null };
             }
@@ -1007,8 +1007,8 @@ function initSamuelAIApp() {
         // 6. Integral Retained (Raw Simulation):
         const evalX = Math.max(0.0001, x);
         const I = integralXPowerX(evalX);
-        const samuelVal = (I * D - I) / D;
-        return { value: samuelVal, error: null };
+        const rawSimVal = (I * D - I) / D;
+        return { value: rawSimVal, error: null };
     }
 
     function updateCalculator() {
@@ -1048,10 +1048,10 @@ function initSamuelAIApp() {
                 resErrorVal.textContent = "N/A (Pembagian dengan Nol)";
                 resErrorVal.parentElement.classList.remove('zero-error');
             } else {
-                const diff = Math.abs(stdVal - samResult.value);
+                const diff = (stdVal === samResult.value) ? 0 : Math.abs(stdVal - samResult.value);
                 const pctError = stdVal !== 0 ? (diff / Math.abs(stdVal)) * 100 : diff * 100;
                 
-                if (pctError < 1e-7 || (fixDerivVal && fixIndexVal && fixIntegralVal)) {
+                if (pctError < 1e-7) {
                     resErrorVal.textContent = "0%";
                     resErrorVal.parentElement.classList.add('zero-error');
                 } else {
@@ -1906,7 +1906,7 @@ function initSamuelAIApp() {
         }
 
         proveEquivalence(x = 7, y = 2, n = 3) {
-            const val = Math.pow(x - y, n);
+            const val = evaluateNewtonBinomial(x, y, n);
             return {
                 title: `📜 Pembuktian Ekuivalensi Teorema Samuel Purba`,
                 theorem: `\\lim_{x \\to x_0} \\frac{\\mathcal{R}(x,y,n)}{(x-y)^n} = 1`,
@@ -2070,7 +2070,7 @@ function initSamuelAIApp() {
         }
 
         generateSensorPayload(x = 7, y = 2, n = 3) {
-            const computedPower = Math.pow(x - y, n);
+            const computedPower = evaluateNewtonBinomial(x, y, n);
             const gaussVal = gaussLegendre16(0, 1);
             return {
                 device_id: this.deviceId,
@@ -2466,13 +2466,13 @@ function initSamuelAIApp() {
         }
 
         predictiveMaintenanceModel(x = 7, y = 2, n = 3) {
-            const powerVal = Math.pow(x - y, n);
+            const powerVal = evaluateNewtonBinomial(x, y, n);
             const gaussVal = gaussLegendre16(0, 1);
             return parseFloat((powerVal + gaussVal).toFixed(7));
         }
 
         calculateROI(x = 10, y = 4, n = 3, currency = "IDR") {
-            const powerBase = Math.pow(x - y, n); // (10-4)^3 = 216
+            const powerBase = evaluateNewtonBinomial(x, y, n); // (10-4)^3 = 216
             const rawSavingsIDR = powerBase * 10000000; // Rp 2.16 Billion base savings
             const symbol = this.currencySymbols[currency] || "Rp ";
             const rate = this.rates[currency] || 1;
@@ -2930,7 +2930,7 @@ function initSamuelAIApp() {
         }
 
         calculateDeltaEnergy(x = 7, y = 2, n = 3, t = 10, alpha = 0.05) {
-            const powerBase = Math.pow(x - y, n); // (7-2)^3 = 125
+            const powerBase = evaluateNewtonBinomial(x, y, n); // (7-2)^3 = 125
             const expTerm = Math.abs(alpha) < 1e-12 ? t : (1 - Math.exp(-alpha * t)) / alpha;
             const sophConstant = gaussLegendre16(0, 1); // 0.783430510712134
             

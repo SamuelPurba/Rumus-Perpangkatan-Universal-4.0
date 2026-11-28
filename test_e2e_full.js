@@ -354,12 +354,12 @@ function runAllTiers() {
     
     // For x = 10^6, y = 2, n = 3: (1 - 2/10^6)^3 ≈ 1 - 6/10^6 = 0.999994
     const xLarge1 = 1e6;
-    const ratio1 = Math.pow(xLarge1 - 2, 3) / Math.pow(xLarge1, 3);
+    const ratio1 = app.evaluateNewtonBinomial(xLarge1, 2, 3) / Math.pow(xLarge1, 3);
     assert(Math.abs(ratio1 - 1.0) < 1e-5, "T2.24", "Asymptotic limit ratio for x = 10^6, y = 2, n = 3 is within 10^-5 of 1", "< 1e-5 error from 1.0", String(ratio1));
 
     // For x = 10^9, y = 2, n = 3: (1 - 2/10^9)^3 is within 10^-7 of 1
     const xLarge2 = 1e9;
-    const ratio2 = Math.pow(xLarge2 - 2, 3) / Math.pow(xLarge2, 3);
+    const ratio2 = app.evaluateNewtonBinomial(xLarge2, 2, 3) / Math.pow(xLarge2, 3);
     assert(Math.abs(ratio2 - 1.0) < 1e-7, "T2.25", "Asymptotic limit ratio for x = 10^9, y = 2, n = 3 is within 10^-7 of 1", "< 1e-7 error from 1.0", String(ratio2));
 
     // Group 2.7: Singularity Elimination Audits

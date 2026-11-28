@@ -139,6 +139,16 @@ async function run() {
     assertTest('POST /api/evaluate handles multiline JSON & ignores embedded string keys',
       evalPostTricky.statusCode === 200 && evalPostTricky.body.includes('"result": 1296'));
 
+    const evalPostNested = await testEndpoint(
+      port,
+      '/api/evaluate',
+      'POST',
+      '{"meta":{"x":999},"x":10,"y":4,"n":4}'
+    );
+    const evalPostNestedJson = JSON.parse(evalPostNested.body);
+    assertTest('POST /api/evaluate ignores nested object keys and evaluates top-level x=10, y=4, n=4 -> 1296',
+      evalPostNested.statusCode === 200 && evalPostNestedJson.result === 1296);
+
     // 7. Quadrature (unit & near-unit unshortcutted)
     const quad = await testEndpoint(port, '/api/quadrature?x=1.0');
     const quadJson = JSON.parse(quad.body);
@@ -194,6 +204,14 @@ async function run() {
     const trav2 = await testEndpoint(port, '/C:/Windows/win.ini');
     assertTest('Rooted Windows path /C:/Windows/win.ini rejected with 403/404',
       trav2.statusCode === 403 || trav2.statusCode === 404);
+
+    const badUri = await testEndpoint(port, '/%ZZ');
+    assertTest('Malformed URI percent-encoding /%ZZ rejected with 400 Bad Request',
+      badUri.statusCode === 400);
+
+    const nonAllowlisted = await testEndpoint(port, '/Program.cs');
+    assertTest('Non-allowlisted source path /Program.cs rejected with 403/404',
+      nonAllowlisted.statusCode === 403 || nonAllowlisted.statusCode === 404);
 
     await stopHost(samHost.child, 'SamuelAI.exe');
     samHost = null;

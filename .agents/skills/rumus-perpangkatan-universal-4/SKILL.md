@@ -88,9 +88,9 @@ Untuk mengompilasi dan menerbitkan binary mandiri `SamuelAI.exe` (Primary Gatewa
 ## V. 8-SUITE ZERO-REGRESSION CERTIFICATION MATRIX
 
 Sebelum menyatakan publikasi berstatus Sempurna, jalankan seluruh rangkaian verifikasi:
-1. `node verify_samuelai_server.js` (24/24 Endpoint Host, Dual-PE, Path Traversal, PWA, Security Headers, Assets)
+1. `node verify_samuelai_server.js` (27/27 Endpoint Host, Dual-PE, Path Traversal, Malformed URI, Allowlist, PWA, Security Headers, Assets)
 2. `node test_all_features.js` (40/40 Core Primitives & 7 Feature Groups)
-3. `node test_suite.js` (73/73 11-Pillar Benchmark & Pascal Sieve)
+3. `node test_suite.js` (76/76 11-Pillar Benchmark & Pascal Sieve)
 4. `node test_e2e_full.js` (95/95 Opaque-Box E2E Scenarios)
 5. `python -B engine/proof_verification.py` (5/5 Formal Calculus Proofs)
 6. `python -B -m unittest discover -v tests` (7/7 Python Unit Tests)
