@@ -1,7 +1,15 @@
 const { spawn } = require('child_process');
 const http = require('http');
 
-async function testEndpoint(port, path, method = 'GET', postData = null) {
+function tryParseJson(str) {
+  try {
+    return JSON.parse(str);
+  } catch {
+    return null;
+  }
+}
+
+async function testEndpoint(port, path, method = 'GET', postData = null, timeoutMs = 5000) {
   return new Promise((resolve, reject) => {
     const options = {
       hostname: 'localhost',
@@ -26,44 +34,77 @@ async function testEndpoint(port, path, method = 'GET', postData = null) {
         });
       });
     });
+    req.setTimeout(timeoutMs, () => {
+      req.destroy(new Error(`Request timeout after ${timeoutMs}ms for ${method} ${path}`));
+    });
     req.on('error', (err) => reject(err));
     if (postData) req.write(postData);
     req.end();
   });
 }
 
-async function startHost(exeName) {
+async function startHost(exeName, timeoutMs = 12000) {
   console.log(`🚀 Launching ${exeName} process (headless --no-browser)...`);
   const child = spawn(exeName, ['--no-browser'], {
     stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, SAMUELAI_NO_BROWSER: '1' }
   });
 
-  let boundPort = 3000;
-  let resolvedReady = false;
-  let readyResolve;
-  const readyPromise = new Promise((r) => { readyResolve = r; });
+  let stdoutBuf = '';
+  let boundPort = null;
+  let exited = false;
+  let exitDetail = '';
+  let spawnError = null;
+
+  child.once('error', (err) => { spawnError = err; });
+  child.once('exit', (code, signal) => {
+    exited = true;
+    exitDetail = `code=${code}, signal=${signal}`;
+  });
 
   child.stdout.on('data', (d) => {
     const text = d.toString();
     process.stdout.write(`[${exeName}] ` + text);
-    const m = text.match(/http:\/\/localhost:(\d+)\//);
-    if (m) {
-      boundPort = parseInt(m[1], 10);
-      if (!resolvedReady) {
-        resolvedReady = true;
-        setTimeout(readyResolve, 300);
-      }
-    }
+    stdoutBuf += text;
+    const m = stdoutBuf.match(/http:\/\/localhost:(\d+)\//);
+    if (m) boundPort = parseInt(m[1], 10);
   });
   child.stderr.on('data', (d) => process.stderr.write(`[${exeName} STDERR] ` + d.toString()));
 
-  // Fallback wait 2s if banner regex wasn't seen yet
-  await Promise.race([readyPromise, new Promise(r => setTimeout(r, 2000))]);
-  return { child, port: boundPort };
+  const startMs = Date.now();
+  const deadline = startMs + timeoutMs;
+  let lastErr = 'banner not emitted yet';
+
+  while (Date.now() < deadline) {
+    if (spawnError) {
+      try { child.kill(); } catch {}
+      throw new Error(`Failed to spawn ${exeName}: ${spawnError.message}`);
+    }
+    if (exited) {
+      throw new Error(`${exeName} exited prematurely before becoming ready (${exitDetail})`);
+    }
+    const probePort = boundPort !== null ? boundPort : (Date.now() - startMs >= 3000 ? 3000 : null);
+    if (probePort !== null) {
+      try {
+        const res = await testEndpoint(probePort, '/health', 'GET', null, 500);
+        const json = tryParseJson(res.body);
+        if (res.statusCode === 200 && json && json.status === 'ONLINE' && json.application === 'Samuel.A.I') {
+          return { child, port: probePort };
+        }
+        lastErr = `HTTP ${res.statusCode}`;
+      } catch (err) {
+        lastErr = err.message || String(err);
+      }
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+
+  try { child.kill(); } catch {}
+  throw new Error(`${exeName} did not become ready on /health within ${timeoutMs}ms (boundPort=${boundPort}, lastErr=${lastErr})`);
 }
 
 async function stopHost(child, exeName) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
   console.log(`Sending shutdown signal to ${exeName}...`);
   try { child.stdin.write('q\n'); } catch {}
   await new Promise((resolve) => {
@@ -75,6 +116,10 @@ async function stopHost(child, exeName) {
       clearTimeout(timer);
       resolve();
     });
+    if (child.exitCode !== null || child.signalCode !== null) {
+      clearTimeout(timer);
+      resolve();
+    }
   });
 }
 
@@ -212,6 +257,37 @@ async function run() {
     const nonAllowlisted = await testEndpoint(port, '/Program.cs');
     assertTest('Non-allowlisted source path /Program.cs rejected with 403/404',
       nonAllowlisted.statusCode === 403 || nonAllowlisted.statusCode === 404);
+
+    // 16b. Non-Finite / Singular API Edge Cases (Valid 400 JSON, zero raw Infinity/NaN)
+    const evalZeroNeg = await testEndpoint(port, '/api/evaluate?x=0&y=0&n=-1');
+    const evalZeroNegJson = tryParseJson(evalZeroNeg.body);
+    assertTest('GET /api/evaluate?x=0&y=0&n=-1 returns 400 valid JSON with status ERROR',
+      evalZeroNeg.statusCode === 400 && evalZeroNegJson !== null && evalZeroNegJson.status === 'ERROR');
+
+    const evalPostZeroNeg = await testEndpoint(port, '/api/evaluate', 'POST', JSON.stringify({ x: 0, y: 0, n: -1 }));
+    const evalPostZeroNegJson = tryParseJson(evalPostZeroNeg.body);
+    assertTest('POST /api/evaluate {x:0,y:0,n:-1} returns 400 valid JSON with status ERROR',
+      evalPostZeroNeg.statusCode === 400 && evalPostZeroNegJson !== null && evalPostZeroNegJson.status === 'ERROR');
+
+    const evalInf = await testEndpoint(port, '/api/evaluate?x=Infinity&y=1&n=2');
+    const evalInfJson = tryParseJson(evalInf.body);
+    assertTest('GET /api/evaluate?x=Infinity&y=1&n=2 returns 400 valid JSON with status ERROR',
+      evalInf.statusCode === 400 && evalInfJson !== null && evalInfJson.status === 'ERROR');
+
+    const evalNaN = await testEndpoint(port, '/api/evaluate?x=NaN&y=1&n=2');
+    const evalNaNJson = tryParseJson(evalNaN.body);
+    assertTest('GET /api/evaluate?x=NaN&y=1&n=2 returns 400 valid JSON with status ERROR',
+      evalNaN.statusCode === 400 && evalNaNJson !== null && evalNaNJson.status === 'ERROR');
+
+    const quadInf = await testEndpoint(port, '/api/quadrature?x=Infinity');
+    const quadInfJson = tryParseJson(quadInf.body);
+    assertTest('GET /api/quadrature?x=Infinity returns 400 valid JSON with status ERROR',
+      quadInf.statusCode === 400 && quadInfJson !== null && quadInfJson.status === 'ERROR');
+
+    const quadNaN = await testEndpoint(port, '/api/quadrature?x=NaN');
+    const quadNaNJson = tryParseJson(quadNaN.body);
+    assertTest('GET /api/quadrature?x=NaN returns 400 valid JSON with status ERROR',
+      quadNaN.statusCode === 400 && quadNaNJson !== null && quadNaNJson.status === 'ERROR');
 
     await stopHost(samHost.child, 'SamuelAI.exe');
     samHost = null;

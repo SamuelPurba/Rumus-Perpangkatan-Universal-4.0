@@ -72,13 +72,30 @@ namespace SamuelAI
                     return Results.BadRequest(new { error = "Invalid JSON payload" });
                 }
 
-                if (req == null) return Results.BadRequest(new { error = "Invalid payload" });
+                if (req == null) return Results.BadRequest(new { status = "ERROR", error = "Invalid payload" });
+
+                if (!double.IsFinite(req.X) || !double.IsFinite(req.Y))
+                {
+                    return Results.BadRequest(new { status = "ERROR", error = "Input parameters x and y must be finite numbers." });
+                }
 
                 var sw = Stopwatch.StartNew();
                 double result = Math.Pow(req.X - req.Y, req.N);
                 double newton = ComputeNewtonBinomial(req.X, req.Y, req.N);
                 double absoluteError = Math.Abs(result - newton);
                 sw.Stop();
+
+                if (!double.IsFinite(result) || !double.IsFinite(newton) || !double.IsFinite(absoluteError))
+                {
+                    return Results.BadRequest(new
+                    {
+                        status = "ERROR",
+                        error = "Non-finite IEEE 754 result (division by zero or overflow) for (x - y)^n.",
+                        x = req.X,
+                        y = req.Y,
+                        n = req.N
+                    });
+                }
 
                 return Results.Ok(new
                 {
@@ -98,12 +115,22 @@ namespace SamuelAI
             {
                 if (!double.IsFinite(x))
                 {
-                    return Results.BadRequest(new { error = "x must be a finite number" });
+                    return Results.BadRequest(new { status = "ERROR", error = "Parameter x must be a finite number." });
                 }
 
                 var sw = Stopwatch.StartNew();
                 double val = GaussLegendre16(x);
                 sw.Stop();
+
+                if (!double.IsFinite(val))
+                {
+                    return Results.BadRequest(new
+                    {
+                        status = "ERROR",
+                        error = "Non-finite IEEE 754 quadrature result (overflow) for upper limit x.",
+                        x = x
+                    });
+                }
 
                 return Results.Ok(new
                 {
@@ -151,6 +178,7 @@ namespace SamuelAI
             if (double.IsNaN(x)) return double.NaN;
             if (double.IsPositiveInfinity(x)) return double.PositiveInfinity;
             if (x <= 0) return 0;
+            if (x > 200.0) return double.PositiveInfinity;
 
             double upper = Math.Min(x, 1.0);
             List<double> cuts = new List<double>();

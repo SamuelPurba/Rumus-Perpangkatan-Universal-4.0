@@ -552,15 +552,41 @@ namespace SamuelAI
             SendJsonResponse(response, json, request.HttpMethod);
         }
 
+        private static bool IsNonFinite(double value)
+        {
+            return double.IsNaN(value) || double.IsInfinity(value);
+        }
+
         private static void ServeApiEvaluate(HttpListenerRequest request, HttpListenerResponse response)
         {
             double x = 7;
             double y = 2;
             int n = 3;
 
-            if (request.QueryString["x"] != null) double.TryParse(request.QueryString["x"], NumberStyles.Any, CultureInfo.InvariantCulture, out x);
-            if (request.QueryString["y"] != null) double.TryParse(request.QueryString["y"], NumberStyles.Any, CultureInfo.InvariantCulture, out y);
-            if (request.QueryString["n"] != null) int.TryParse(request.QueryString["n"], NumberStyles.Any, CultureInfo.InvariantCulture, out n);
+            if (request.QueryString["x"] != null)
+            {
+                if (!double.TryParse(request.QueryString["x"], NumberStyles.Any, CultureInfo.InvariantCulture, out x))
+                {
+                    SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Invalid numeric parameter x.\"}", request.HttpMethod, 400);
+                    return;
+                }
+            }
+            if (request.QueryString["y"] != null)
+            {
+                if (!double.TryParse(request.QueryString["y"], NumberStyles.Any, CultureInfo.InvariantCulture, out y))
+                {
+                    SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Invalid numeric parameter y.\"}", request.HttpMethod, 400);
+                    return;
+                }
+            }
+            if (request.QueryString["n"] != null)
+            {
+                if (!int.TryParse(request.QueryString["n"], NumberStyles.Any, CultureInfo.InvariantCulture, out n))
+                {
+                    SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Invalid integer parameter n.\"}", request.HttpMethod, 400);
+                    return;
+                }
+            }
 
             if (request.HttpMethod == "POST" && request.HasEntityBody)
             {
@@ -579,11 +605,31 @@ namespace SamuelAI
                 catch { }
             }
 
+            if (IsNonFinite(x) || IsNonFinite(y))
+            {
+                SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Input parameters x and y must be finite numbers.\"}", request.HttpMethod, 400);
+                return;
+            }
+
             Stopwatch sw = Stopwatch.StartNew();
             double result = Math.Pow(x - y, n);
             double newton = ComputeNewtonBinomial(x, y, n);
             double error = Math.Abs(result - newton);
             sw.Stop();
+
+            if (IsNonFinite(result) || IsNonFinite(newton) || IsNonFinite(error))
+            {
+                string errJson = "{\n" +
+                    "  \"status\": \"ERROR\",\n" +
+                    "  \"error\": \"Non-finite IEEE 754 result (division by zero or overflow) for (x - y)^n.\",\n" +
+                    "  \"x\": " + x.ToString(CultureInfo.InvariantCulture) + ",\n" +
+                    "  \"y\": " + y.ToString(CultureInfo.InvariantCulture) + ",\n" +
+                    "  \"n\": " + n + ",\n" +
+                    "  \"singularity_eliminated\": false\n" +
+                    "}";
+                SendJsonResponse(response, errJson, request.HttpMethod, 400);
+                return;
+            }
 
             string json = "{\n" +
                 "  \"status\": \"SUCCESS\",\n" +
@@ -606,7 +652,17 @@ namespace SamuelAI
             double x = 1.0;
             if (request.QueryString["x"] != null)
             {
-                double.TryParse(request.QueryString["x"], NumberStyles.Any, CultureInfo.InvariantCulture, out x);
+                if (!double.TryParse(request.QueryString["x"], NumberStyles.Any, CultureInfo.InvariantCulture, out x))
+                {
+                    SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Invalid numeric parameter x.\"}", request.HttpMethod, 400);
+                    return;
+                }
+            }
+
+            if (IsNonFinite(x))
+            {
+                SendJsonResponse(response, "{\"status\": \"ERROR\", \"error\": \"Parameter x must be a finite number.\"}", request.HttpMethod, 400);
+                return;
             }
 
             Stopwatch sw = Stopwatch.StartNew();
@@ -615,6 +671,17 @@ namespace SamuelAI
 
             double sophomore = 0.783430510712134;
             double error = Math.Abs(val - sophomore);
+
+            if (IsNonFinite(val) || IsNonFinite(error))
+            {
+                string errJson = "{\n" +
+                    "  \"status\": \"ERROR\",\n" +
+                    "  \"error\": \"Non-finite IEEE 754 quadrature result (overflow) for upper limit x.\",\n" +
+                    "  \"upper_limit_x\": " + x.ToString(CultureInfo.InvariantCulture) + "\n" +
+                    "}";
+                SendJsonResponse(response, errJson, request.HttpMethod, 400);
+                return;
+            }
 
             string json = "{\n" +
                 "  \"status\": \"SUCCESS\",\n" +
@@ -668,10 +735,10 @@ namespace SamuelAI
             SendJsonResponse(response, json, request.HttpMethod);
         }
 
-        private static void SendJsonResponse(HttpListenerResponse response, string json, string httpMethod = "GET")
+        private static void SendJsonResponse(HttpListenerResponse response, string json, string httpMethod = "GET", int statusCode = 200)
         {
             byte[] buffer = Encoding.UTF8.GetBytes(json);
-            response.StatusCode = 200;
+            response.StatusCode = statusCode;
             response.ContentType = "application/json; charset=utf-8";
             response.ContentLength64 = buffer.Length;
             response.Headers["Cache-Control"] = "no-cache";
@@ -701,6 +768,7 @@ namespace SamuelAI
             if (double.IsNaN(x)) return double.NaN;
             if (double.IsPositiveInfinity(x)) return double.PositiveInfinity;
             if (x <= 0) return 0;
+            if (x > 200.0) return double.PositiveInfinity;
 
             double upper = Math.Min(x, 1.0);
             List<double> cuts = new List<double>();
