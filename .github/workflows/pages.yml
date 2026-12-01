@@ -15,23 +15,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.configure.outcome == 'success' }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
       - name: Setup Pages
+        id: configure
+        continue-on-error: true
         uses: actions/configure-pages@v5
 
+      - name: Log Pages Status When Not Enabled
+        if: steps.configure.outcome != 'success'
+        run: |
+          echo "::notice::GitHub Pages is not yet enabled in Settings -> Pages (Source: GitHub Actions). Skipping Pages deploy cleanly."
+
       - name: Upload Pages Artifact
+        if: steps.configure.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
 
+  deploy:
+    needs: prepare
+    if: needs.prepare.outputs.pages_enabled == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
