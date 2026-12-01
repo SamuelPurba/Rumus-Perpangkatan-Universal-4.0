@@ -80,39 +80,57 @@ Berikut adalah transkripsi penuh seluruh **9 persamaan** pada Halaman 1–3 [`Ru
 
 - **Halaman 1 — Persamaan 1 (DOCX `P7`):** Ekspansi awal $(x - y)^n$ dengan kuosien integral-diferensial $\int (x^x)$ tanpa batas integral maupun diferensial eksplisit serta indeks sumasi $\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k$ di bawah limit $x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left((x-y)^n\right) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right) \tag{1}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left((x-y)^n\right) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right) \tag{1}
+$$
 
 - **Halaman 1 — Persamaan 2 (DOCX `P10`):** Transisi ruas kiri ke $x^n$ dan pembentukan kuosien bersarang. *Catatan cetak PDF Halaman 1:* tata letak `Microsoft: Print To PDF` memotong token ujung kanan pembilang baris pertama (`y^k ) }`) tepat setelah `(-1)^k` pada margin kanan dan merender tanda `+` tunggal sebelum $\frac{\left\{\frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right)\right\}}{(x^x)}$, sedangkan OMML sumber pada DOCX (`P10`) memuat penutup lengkap `y^k))}` dan simpul teks ganda `" + + "`:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \frac{\left\{ \left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right) \times \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) \right\}}{\left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right)} + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{2}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \frac{\left\{ \left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right) \times \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) \right\}}{\left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right)} + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{2}
+$$
 
 - **Halaman 2 — Persamaan 3 (DOCX `P12`):** Penyederhanaan kuosien bersarang menjadi penjumlahan suku turunan sumasi dan suku $\frac{\left\{\frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right)\right\}}{(x^x)}$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{3}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{3}
+$$
 
 - **Halaman 2 — Persamaan 4 (DOCX `P14`):** Reduksi suku pertama menjadi $\frac{\mathrm{d}}{\mathrm{d}t}(x^n)$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}(x^n) \right) + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{4}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}(x^n) \right) + \frac{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(x^{(x+2)}\right) \right\}}{(x^x)} \right) \tag{4}
+$$
 
 - **Halaman 2 — Persamaan 5 (DOCX `P16`):** Substitusi suku kedua dengan faktor perkalian pangkat $(x^x \times x^a)$ dan batas $a = (2 - x)$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)}^{(a = (2 - x))} (x^x \times x^a) \right\} \right) \right) \tag{5}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)}^{(a = (2 - x))} (x^x \times x^a) \right\} \right) \right) \tag{5}
+$$
 
 - **Halaman 2 — Persamaan 6 (DOCX `P18`):** Penggabungan eksponen $(x^x \times x^a)$ menjadi $x^{(x+a)}$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a = (2 - x))} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{6}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a = (2 - x))} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{6}
+$$
 
 - **Halaman 3 — Persamaan 7 (DOCX `P20`):** Transformasi batas atas ke bentuk $a + \{1 \to (1 - x)\}$ dengan batas bawah $x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)}^{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{7}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)}^{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{7}
+$$
 
 - **Halaman 3 — Persamaan 8 (DOCX `P22`):** Pemadatan indeks bawah pada sumasi kedua menjadi $(a + \{1 \to (1 - x)\})$:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{8}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{8}
+$$
 
 - **Halaman 3 — Persamaan 9 (DOCX `P24`):** Peralihan notasi batas fungsi Zeta Riemann dari $\frac{-1}{12}$ menjadi $-\left(12^{(-1)}\right)$ pada operator limit dan sumasi terluar:
 
-$$\sum_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{9}$$
+$$
+\sum_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} (x^n) = \sum_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left( \left( \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right) + \left( \frac{\mathrm{d}}{\mathrm{d}t}\left\{ \sum_{(a + \{1 \to (1 - x)\})} \left(x^{(x+a)}\right) \right\} \right) \right) \tag{9}
+$$
 
 ### *C. Matriks 5 Aset Rilis Fisik dan Biner Mandiri*
 
@@ -134,19 +152,23 @@ Seluruh aset distribusi pada direktori akar repositori diukur langsung dari berk
 
 Landasan teoretis **Rumus Perpangkatan Universal 4.0** memformalkan transisi dari sembilan persamaan eksplorasi pada PDF 3 halaman menuju bentuk tertutup yang bebas singularitas. Seluruh pembuktian di bawah ini diverifikasi secara simbolis maupun numeris presisi arbitrer di dalam [`engine/proof_verification.py`](engine/proof_verification.py), [`engine/quadrature_engine.py`](engine/quadrature_engine.py), [`engine/arbitrary_precision.py`](engine/arbitrary_precision.py), [`tests/test_mathematical_proofs.py`](tests/test_mathematical_proofs.py), [`paper/paper.tex`](paper/paper.tex), [`app.js`](app.js), dan [`Program.cs`](Program.cs).
 
-### *A. Theorem 1 — Elimination of Division-by-Zero Singularity ($\frac{\partial S}{\partial t} \equiv 0$)*
+### **A. Theorem 1 — Elimination of Division-by-Zero Singularity ($\frac{\partial S}{\partial t} \equiv 0$)**
 
 **Pernyataan Formal:**  
 Misalkan $S(x, y, n) = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k$ adalah deret binomial multivariabel diskret dengan domain $(x, y, n) \in \mathbb{R} \times \mathbb{R} \times \mathbb{N}_0$. Untuk setiap parameter waktu eksternal $t \notin \mathrm{vars}(S) = \{x, y, n, k\}$, turunan parsial $S$ terhadap $t$ bernilai nol secara identik:
 
-$$\frac{\partial S}{\partial t} \equiv 0 \tag{10}$$
+$$
+\frac{\partial S}{\partial t} \equiv 0 \tag{10}
+$$
 
-Oleh sebab itu, bentuk rasional kuosien operator $\frac{\left( \int x^x \, \mathrm{d}x \cdot \frac{\partial S}{\partial t} \right) - \int x^x \, \mathrm{d}x}{\frac{\partial S}{\partial t}}$ pada Persamaan $\text{(1)}$–$\text{(2)}$ membentuk *removable singularity* aljabar yang tereduksi melalui pembatalan faktor pada domain kontinu menjadi identitas polinomial tertutup $(x - y)^n$ dengan galat pembagian nol tepat **0.0%**.
+Oleh sebab itu, bentuk rasional kuosien operator $\frac{\left( \int x^x \, \mathrm{d}x \cdot \frac{\partial S}{\partial t} \right) - \int x^x \, \mathrm{d}x}{\frac{\partial S}{\partial t}}$ pada Persamaan $\text{(1)}$ – $\text{(2)}$ membentuk *removable singularity* aljabar yang tereduksi melalui pembatalan faktor pada domain kontinu menjadi identitas polinomial tertutup $(x - y)^n$ dengan galat pembagian nol tepat **0.0%**.
 
 **Pembuktian Deduktif:**  
 Berdasarkan definisi limit turunan parsial terhadap $t$ dengan mempertahankan $x, y, n$ konstan:
 
-$$\frac{\partial S}{\partial t} = \lim_{\Delta t \to 0} \frac{S(x, y, n; t + \Delta t) - S(x, y, n; t)}{\Delta t} = \lim_{\Delta t \to 0} \frac{0}{\Delta t} = 0 \tag{11}$$
+$$
+\frac{\partial S}{\partial t} = \lim_{\Delta t \to 0} \frac{S(x, y, n; t + \Delta t) - S(x, y, n; t)}{\Delta t} = \lim_{\Delta t \to 0} \frac{0}{\Delta t} = 0 \tag{11}
+$$
 
 Substitusi langsung $\frac{\partial S}{\partial t} = 0$ sebagai penyebut memicu bentuk tak tentu dan pengecualian perangkat keras. Melalui dekupel operator $t$ yang tak berasosiasi, sinkronisasi indeks sumasi $i \mapsto k \in \{0, \dots, n\}$, serta peralihan diferensiasi ke parameter basis aktif $y$ ($\frac{\partial}{\partial y}$) atau $x$ ($\frac{\partial}{\partial x}$), singularitas tereliminasi sebelum evaluasi *runtime* berlangsung. $\blacksquare$
 
