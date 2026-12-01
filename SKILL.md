@@ -113,3 +113,14 @@ Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `bui
    - Centered uppercase Roman-numeral table titles (`**TABLE I**`, `**TABLE II**`, ...) with symmetrically aligned Markdown columns.
    - IEEE Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
 3. **Verify Exact Disk & Line-Range Parity**: Cross-check all 5 physical release asset byte sizes/SHA-256 hashes and every cited code line range (`app.js`, `style.css`, `Program.cs`, `engine/*.py`) against disk, then pass all 8 QA suites (`Exit Code 0`).
+
+---
+
+## VII. GITHUB SYNCHRONIZATION & CLEAN PUSH CHECKLIST
+
+Before pushing updates to `https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0.git` (`origin/main`):
+
+1. **Fetch & Inspect Remote Drift**: Run `git fetch origin` and `git rev-list --left-right --count origin/main...HEAD` to detect any remote commits (such as direct PDF/DOCX uploads).
+2. **Clean Test Fixture Noise**: Revert whitespace-only test side effects (`git checkout -- parking-system/backend/members.json`) and verify Microsoft Word lock files (`~$*`) are untracked/ignored.
+3. **Commit & Reconcile Cleanly**: Stage verified files, commit under author `Samuel Hasiholan Omega, S. Tr. T.`, and merge `origin/main` (`git merge -s ort -X ours origin/main` when local verified deliverables supersede older remote binaries) until `git status` is clean and `BEHIND=0`.
+4. **Sanctioned Push via Git Credential Manager**: Run `git push -u origin main`. If no cached GitHub token exists and Git Credential Manager requires interactive OAuth sign-in, prompt the user to complete sign-in in the Windows GCM dialog or run `git push -u origin main` in an interactive terminal.
