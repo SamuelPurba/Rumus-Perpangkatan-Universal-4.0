@@ -134,7 +134,7 @@ Seluruh aset distribusi pada direktori akar repositori diukur langsung dari berk
 
 Landasan teoretis **Rumus Perpangkatan Universal 4.0** memformalkan transisi dari sembilan persamaan eksplorasi pada PDF 3 halaman menuju bentuk tertutup yang bebas singularitas. Seluruh pembuktian di bawah ini diverifikasi secara simbolis maupun numeris presisi arbitrer di dalam [`engine/proof_verification.py`](engine/proof_verification.py), [`engine/quadrature_engine.py`](engine/quadrature_engine.py), [`engine/arbitrary_precision.py`](engine/arbitrary_precision.py), [`tests/test_mathematical_proofs.py`](tests/test_mathematical_proofs.py), [`paper/paper.tex`](paper/paper.tex), [`app.js`](app.js), dan [`Program.cs`](Program.cs).
 
-### *A. Theorem 1 — Elimination of Division-by-Zero Singularity ($\frac{\partial S}{\partial t} \equiv 0$)*
+### **A. Theorem 1 — Elimination of Division-by-Zero Singularity ($\frac{\partial S}{\partial t} \equiv 0$)**
 
 **Pernyataan Formal:**  
 Misalkan $S(x, y, n) = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k$ adalah deret binomial multivariabel diskret dengan domain $(x, y, n) \in \mathbb{R} \times \mathbb{R} \times \mathbb{N}_0$. Untuk setiap parameter waktu eksternal $t \notin \mathrm{vars}(S) = \{x, y, n, k\}$, turunan parsial $S$ terhadap $t$ bernilai nol secara identik:
