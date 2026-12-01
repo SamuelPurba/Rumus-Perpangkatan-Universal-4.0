@@ -6,6 +6,7 @@
 2. **Standard Typography**:
    - Inline Math: Use single dollar signs `$ ... $` for variables, short expressions, and inline relations.
    - Display / Block Math: Use double dollar signs `$$ ... $$` or `align*` environments for standalone formulas, multi-line equations, and proofs.
+   - GitHub `README.md` exception: if math contains `\,` `\{` `\}`, use `` $`...`$ `` / ```` ```math ```` (details in SKILL.md §VII).
    - Fractions: Use `\frac{a}{b}` for standard equations, or `\dfrac{a}{b}` when visual clarity in complex fractions is needed.
    - Functions & Operators: Always use standard LaTeX commands with backslashes (e.g., `\sin`, `\cos`, `\ln`, `\log`, `\det`, `\max`, `\lim_{x \to 0}`) instead of italicized text like $sin(x)$.
    - Differentials & Integrals: Use proper spacing and upright differential symbols, e.g., `\int f(x) \, \mathrm{d}x` or `\int f(x) \, dx`.
