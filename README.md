@@ -2,6 +2,8 @@
 
 # SAMUEL.A.I — Rumus Perpangkatan Universal 4.0: High-Precision Analytical Engine and Formal Calculus Audit
 
+<img src="avatar_profile.png" alt="Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S&#39;26)" title="Samuel Hasiholan Omega Purba, S. Tr. T." width="144" height="144" />
+
 **Samuel Hasiholan Omega Purba, S. Tr. T., *Member, IEEE (S'26)***
 
 *Sarjana Teknik Terapan Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro*  
