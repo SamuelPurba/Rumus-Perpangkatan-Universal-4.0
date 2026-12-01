@@ -78,6 +78,10 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
    - Cetak miring (*italic*) seluruh istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *finite differences*, *quadrature weights*).
    - Hindari klise pengantar AI generik ("Dalam era modern ini...", "Menyelami lebih dalam...", "Secara keseluruhan..."); gunakan deduksi matematis langsung, tegas, dan berwibawa.
 
+7. **Sinkronisasi Wajib PDF-ke-README Berformat IEEE Transactions**:
+   - Setiap kali `Rumus Perpangkatan Universal 4.0.pdf` diperbarui, `README.md` wajib diaudit ulang langsung terhadap isi, persamaan, tabel, ukuran *byte*, dan SHA-256 PDF aktual di disk.
+   - Gunakan tata letak **IEEE Transactions (`IEEEtran`)**: bagian angka Romawi (`I.`, `II.`, ...), subbagian huruf miring (`*A.*`, `*B.*`), persamaan bernomor (`\tag{1}`...), judul tabel angka Romawi (`TABLE I`...), *Abstract—* / *Index Terms—*, biografi IEEE, serta atribusi riset terbuka tanpa BibTeX fiktif.
+
 ---
 
 ## 📐 Anti-Collision & Responsive Layout Architecture for Profile & Documents

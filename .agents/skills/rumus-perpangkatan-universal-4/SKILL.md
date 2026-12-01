@@ -97,3 +97,19 @@ Sebelum menyatakan publikasi berstatus Sempurna, jalankan seluruh rangkaian veri
 7. `node parking-system/backend/test_apb.js` (5/5 IoT Anti-Passback Mutex Checks)
 8. `python -B .agents/teamwork/worker_m3/verify_index_a11y.py` (100% WCAG AA & HTML Link Integrity)
 > **Target Kelulusan: 8/8 Suites Lolos (Pass Rate: 100.00%, Exit Code 0)**
+
+---
+
+## VI. PDF-TO-README IEEE TRANSACTIONS SYNCHRONIZATION RUNBOOK
+
+Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `build_ieee_pdf.py`), synchronize `README.md` directly against the PDF on disk before committing:
+
+1. **Extract & Inspect Current PDF Ground Truth**: Read the actual PDF text, section structure, equations, theorems, numerical benchmarks, tables, author credentials, byte size, and SHA-256 hash directly from `Rumus Perpangkatan Universal 4.0.pdf`.
+2. **Enforce Strict IEEE Transactions (`IEEEtran`) Markdown Structure**:
+   - Centered title, author block (`Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)`), Politeknik Negeri Batam & BeruangLaut.ID affiliation, ORCID `0009-0003-8271-9214`, and status badges.
+   - Formal ***Abstract*—** and ***Index Terms*—** (plus EYD Edisi V & KBBI Indonesian executive abstract) immediately below the title block.
+   - Uppercase Roman-numeral sections (`## I. ...`, `## II. ...`) and italic lettered subsections (`### *A. ...*`, `### *B. ...*`), with zero decorative emojis in IEEE headings.
+   - Right-numbered display equations (`\tag{1}`, `\tag{2}`, ...) using upright `\mathrm{d}x` / `\frac{\partial}{\partial t}` and proportional `\left( ... \right)`.
+   - Centered uppercase Roman-numeral table titles (`**TABLE I**`, `**TABLE II**`, ...) with symmetrically aligned Markdown columns.
+   - IEEE Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
+3. **Verify Exact Disk & Line-Range Parity**: Cross-check all 5 physical release asset byte sizes/SHA-256 hashes and every cited code line range (`app.js`, `style.css`, `Program.cs`, `engine/*.py`) against disk, then pass all 8 QA suites (`Exit Code 0`).
