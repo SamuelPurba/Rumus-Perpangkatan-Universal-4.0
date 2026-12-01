@@ -78,7 +78,7 @@ Inspeksi biner dan visual langsung terhadap berkas [`Rumus Perpangkatan Universa
 
 Berikut adalah transkripsi penuh seluruh **9 persamaan** pada Halaman 1–3 [`Rumus Perpangkatan Universal 4.0.pdf`](Rumus%20Perpangkatan%20Universal%204.0.pdf) (diberi label `\tag{1}`–`\tag{9}` untuk rujukan silang dengan standardisasi operator diferensial tegak $\frac{\mathrm{d}}{\mathrm{d}t}$ dan kurung proporsional `\left( ... \right)`):
 
-- **Halaman 1 — Persamaan 1 (DOCX `P7`):** Ekspansi awal $(x - y)^n$ dengan kuosien integral-diferensial $\int (x^x)$ tanpa batas integral maupun diferensial eksplisit serta indeks sumasi $\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k$ di bawah limit $x$\to$\left($\zeta(s) = $\left($\frac{-1}{12}$\right)$\right)$ :
+- **Halaman 1 — Persamaan 1 (DOCX `P7`):** Ekspansi awal $(x - y)^n$ dengan kuosien integral-diferensial $\int (x^x)$ tanpa batas integral maupun diferensial eksplisit serta indeks sumasi $\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k$ di bawah limit $x $\to$\left($\zeta(s) = $\left($\frac{-1}{12}$\right)$\right)$ :
 
 $$
 \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left((x-y)^n\right) = \sum_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \lim_{\left(x \to \left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \left( \frac{\left\{ \left( \int(x^x) \times \left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\} \right) - \int(x^x) \right\}}{\left\{ \frac{\mathrm{d}}{\mathrm{d}t}\left(\sum_{(i=k)}^{n} \binom{n}{i} x^{(k-n)} (-1)^k y^k\right) \right\}} \right) \tag{1}
