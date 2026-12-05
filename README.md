@@ -2,18 +2,18 @@
 
 # SAMUEL.A.I — Rumus Perpangkatan Universal 4.0: High-Precision Analytical Engine and Formal Calculus Audit
 
-<img src="avatar_profile.png" alt="Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S&#39;26)" title="Samuel Hasiholan Omega Purba, S. Tr. T." width="144" height="144" />
+<img src="avatar_profile.png" alt="Samuel Hasiholan Omega Purba, S. Tr. T. — Founder &amp; C.E.O CV BeruangLaut.ID" title="Samuel Hasiholan Omega Purba, S. Tr. T." width="144" height="144" />
 
-**Samuel Hasiholan Omega Purba, S. Tr. T., *Member, IEEE (S'26)***
+**Samuel Hasiholan Omega Purba, S. Tr. T.**
 
-*Sarjana Teknik Terapan Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro*  
-*Politeknik Negeri Batam, Kepulauan Riau 29461, Indonesia*  
-*Founder & Principal Research Architect, BeruangLaut.ID*  
-*ORCID: [0009-0003-8271-9214](https://orcid.org/0009-0003-8271-9214)*
+*Sarjana Terapan Teknik (S.Tr.T. / KKNI Level 6), Program Studi D4 Teknik Robotika dan Kecerdasan Buatan*  
+*Jurusan Teknik Elektro, Politeknik Negeri Batam, Kepulauan Riau 29461, Indonesia*  
+*Founder & C.E.O, [CV BeruangLaut.ID](https://beruanglaut.id) • Praktisi IoT & Web Terverifikasi ([Fastwork 5.0/5.0](https://fastwork.id/user/spurba563))*  
+*Repositori Resmi: [github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0](https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0)*
 
 [![MIT License](https://img.shields.io/badge/MIT%20License-Copyright%202026-00629B.svg?style=flat-square)](LICENSE)
-[![Standar IEEE](https://img.shields.io/badge/Standar%20IEEE-IEEEtran%20Compliant-00629B.svg?style=flat-square)](paper/paper.tex)
-[![Scopus Q1 Top 1%](https://img.shields.io/badge/Scopus%20Q1%20Top%201%25-Formal%20Calculus%20Audit-00629B.svg?style=flat-square)](engine/proof_verification.py)
+[![Format Manuskrip](https://img.shields.io/badge/Format%20Manuskrip-Gaya%20IEEEtran-00629B.svg?style=flat-square)](paper/paper.tex)
+[![Audit Kalkulus Formal](https://img.shields.io/badge/Audit%20Kalkulus%20Formal-5%2F5%20Teorema%20Terverifikasi-00629B.svg?style=flat-square)](engine/proof_verification.py)
 [![Presisi Matematika 100% (IEEE 754)](https://img.shields.io/badge/Presisi%20Matematika%20100%25%20(IEEE%20754)-BigInt%20%26%20Decimal--50-2ea44f.svg?style=flat-square)](engine/arbitrary_precision.py)
 [![Live QA Audit](https://img.shields.io/badge/Live%20QA%20Audit-261%2F261%20Assertions%20(8%2F8%20Exit%200)-2ea44f.svg?style=flat-square)](test_e2e_full.js)
 [![KaTeX Math-Typeset](https://img.shields.io/badge/KaTeX%20Math--Typeset-Upright%20Differentials-4f46e5.svg?style=flat-square)](index.html)
@@ -48,15 +48,17 @@ Untuk menyelesaikan antiturunan non-elementer $`\int_{0}^{1} x^x \, \mathrm{d}x 
 
 <p align="center"><strong>TABLE I</strong><br><em>Verified Research Identity and Institutional Metadata</em></p>
 
-| Atribut Identitas Riset       | Keterangan Terverifikasi                                                                                    |
-| :---------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| **Judul Resmi Proyek**        | `SAMUEL.A.I — Rumus Perpangkatan Universal 4.0: High-Precision Analytical Engine and Formal Calculus Audit` |
-| **Peneliti Utama**            | Samuel Hasiholan Omega Purba, S. Tr. T. (*Member, IEEE (S'26)*)                                             |
-| **Kualifikasi & Prodi**       | Sarjana Teknik Terapan Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro                     |
-| **Institusi Akademik**        | Politeknik Negeri Batam, Kepulauan Riau 29461, Indonesia                                                    |
-| **Afiliasi Riset & Industri** | *Founder & Principal Research Architect*, BeruangLaut.ID                                                    |
-| **Penanda Persisten ORCID**   | [https://orcid.org/0009-0003-8271-9214](https://orcid.org/0009-0003-8271-9214)                              |
-| **Lisensi Terbuka**           | *MIT License* © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.                                                |
+| Atribut Identitas Riset           | Keterangan Terverifikasi                                                                                                                      |
+| :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Judul Resmi Proyek**            | `SAMUEL.A.I — Rumus Perpangkatan Universal 4.0: High-Precision Analytical Engine and Formal Calculus Audit`                                   |
+| **Peneliti Utama**                | Samuel Hasiholan Omega Purba, S. Tr. T. (Atribusi Kanonis: *Samuel Hasiholan Omega, S.Tr.T.*)                                                 |
+| **Kualifikasi & Prodi**           | Sarjana Terapan Teknik (`S.Tr.T.`, KKNI Level 6), D4 Teknik Robotika dan Kecerdasan Buatan, Jurusan Teknik Elektro                            |
+| **Institusi Akademik**            | Politeknik Negeri Batam, Batam, Kepulauan Riau 29461, Indonesia                                                                               |
+| **Rekam Jejak Magang Industri**   | *Student's Internship* — PT Schneider-Electric Manufacturing Batam (Feb–Mei 2017) & Bright PLN Batam (Jan–Jun 2023)                           |
+| **Afiliasi Riset & Usaha**        | *Founder & C.E.O*, [CV BeruangLaut.ID](https://beruanglaut.id) *(didirikan Okt 2020 di Batam; entitas berbeda dari `beruanglaut.com`)*        |
+| **Tautan Publik Terverifikasi**   | [GitHub `SamuelPurba`](https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0) • [beruanglaut.id](https://beruanglaut.id) • [Fastwork `@spurba563`](https://fastwork.id/user/spurba563) (`5.0/5.0`, `40` proyek, `26` ulasan) |
+| **Disambiguasi Identitas Publik** | Nama *"Omega"* adalah nama lahir pribadi (tanpa afiliasi dengan *Omega SA* maupun *Omega Engineering Inc.*); terpisah dari 6 homonim publik   |
+| **Lisensi Terbuka**               | *MIT License* © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.                                                                                  |
 
 ---
 
@@ -547,11 +549,11 @@ c:\Rumus\Rumus Perpangkatan Universal 4.0\
 
 ---
 
-## VIII. AUTHOR BIOGRAPHY, OPEN RESEARCH ATTRIBUTION & MIT LICENSE (*BIOGRAFI IEEE, ATRIBUSI RISET TERBUKA & LISENSI MIT*)
+## VIII. AUTHOR BIOGRAPHY, OPEN RESEARCH ATTRIBUTION & MIT LICENSE (*BIOGRAFI PENULIS, ATRIBUSI RISET TERBUKA & LISENSI MIT*)
 
-### *A. IEEE Transactions Author Biography*
+### *A. Author Biography (IEEEtran Style)*
 
-> *"Samuel Hasiholan Omega Purba (S'26) received the Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc.) degree in Robotics and Artificial Intelligence Engineering from the Department of Electrical Engineering, Politeknik Negeri Batam, Kepulauan Riau, Indonesia. He is the principal architect of the Universal Exponentiation Formula 4.0 and the founder of BeruangLaut.ID. His current research interests encompass non-elementary transcendental integration, adaptive Gauss-Legendre quadrature, deterministic embedded IoT control systems, and industrial smart grid divergence analytics."*
+> *"Samuel Hasiholan Omega Purba, S. Tr. T. received the Sarjana Terapan Teknik (S.Tr.T. / B.App.Eng., KKNI Level 6) degree in Diploma IV Robotics and Artificial Intelligence Engineering from the Department of Electrical Engineering (Jurusan Teknik Elektro), Politeknik Negeri Batam, Batam, Kepulauan Riau, Indonesia, and completed industrial engineering internships at PT Schneider-Electric Manufacturing Batam (Feb–May 2017) and Bright PLN Batam (Jan–Jun 2023). He is the author of the Universal Exponentiation Formula 4.0 open research repository, Founder & C.E.O of CV BeruangLaut.ID (https://beruanglaut.id), and an independent applied IoT and web systems engineer (40 completed projects, 5.0/5.0 rating across 26 public reviews on Fastwork Indonesia). His technical interests encompass non-elementary transcendental integration, adaptive Gauss-Legendre quadrature, embedded microcontroller/IoT automation, and smart grid power analytics."*
 
 ### *B. Atribusi dan Sitasi Riset Terbuka (Teks Polos)*
 
@@ -559,19 +561,19 @@ Sesuai prinsip integritas akademik murni dan kebijakan anti-sitasi fiktif, selur
 
 ```text
 Peneliti Utama   : Samuel Hasiholan Omega Purba, S. Tr. T.
-Afiliasi         : Program Studi Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro,
+Afiliasi         : Program Studi D4 Teknik Robotika dan Kecerdasan Buatan, Jurusan Teknik Elektro,
                    Politeknik Negeri Batam, Kepulauan Riau 29461, Indonesia |
-                   Founder & Principal Research Architect, BeruangLaut.ID
+                   Founder & C.E.O, CV BeruangLaut.ID (https://beruanglaut.id)
 Judul Riset      : SAMUEL.A.I — Rumus Perpangkatan Universal 4.0:
                    High-Precision Analytical Engine and Formal Calculus Audit
 Tahun            : 2026
-Penanda ORCID    : 0009-0003-8271-9214 (https://orcid.org/0009-0003-8271-9214)
+Repositori Kode  : https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0
 Lisensi Terbuka  : MIT License © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
 
 Format Sitasi Terbuka:
 Purba, S. H. O. (2026). SAMUEL.A.I — Rumus Perpangkatan Universal 4.0: High-Precision Analytical
-Engine and Formal Calculus Audit. Politeknik Negeri Batam & BeruangLaut.ID.
-ORCID: https://orcid.org/0009-0003-8271-9214. Lisensi MIT.
+Engine and Formal Calculus Audit (v4.0.0). Politeknik Negeri Batam & CV BeruangLaut.ID.
+URL: https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0. Lisensi MIT.
 ```
 
 ### *C. Teks Lengkap Lisensi Resmi (`LICENSE`)*

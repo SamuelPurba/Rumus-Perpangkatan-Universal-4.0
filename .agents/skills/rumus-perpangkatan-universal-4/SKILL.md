@@ -70,7 +70,7 @@ Untuk mengompilasi dan menerbitkan binary mandiri `SamuelAI.exe` (Primary Gatewa
 
 ## III. RESEARCH REPOSITORY & DOCUMENTATION STANDARD (EYD EDISI V, KBBI & OPEN ATTRIBUTION)
 - **Penulis**: Samuel Hasiholan Omega Purba, S. Tr. T.
-- **Afiliasi**: Program Studi Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro, Politeknik Negeri Batam & Founder BeruangLaut.ID (ORCID `0009-0003-8271-9214`).
+- **Afiliasi**: Program Studi D4 Teknik Robotika dan Kecerdasan Buatan, Jurusan Teknik Elektro, Politeknik Negeri Batam & Founder & C.E.O CV BeruangLaut.ID (`https://beruanglaut.id`; entitas berbeda dari `beruanglaut.com`).
 - **Kaidah EYD Edisi V & KBBI**: Gunakan istilah baku ilmiah (*analisis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asintotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*), cetak miring istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *quadrature weights*), dan hindari klise AI generik (*Zero-AI Cliché*).
 - **Kebijakan Anti-Sitasi Fiktif**: Dilarang menyertakan blok BibTeX dengan klaim volume/nomor/halaman jurnal komersial yang belum terbit secara sah; gunakan atribusi riset terbuka (*Plain Text*) dan Lisensi MIT © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
 - **Dedikasi Wajib**: *"Melawan kemiskinan dengan pendidikan, melawan pemerintah korup penindas rakyat Indonesia dengan pengetahuan."* (`#NOBELSNOINDONESIANYES` `#LAWANKEMISKINANDENGANPENDIDIKAN` `#HIDUPMAHASISWA` `#HIDUPRAKYATINDONESIA` `#HIDUPWANGSAINDONESIA`).
@@ -106,7 +106,7 @@ Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `bui
 
 1. **Extract & Inspect Current PDF Ground Truth**: Read the actual PDF text, section structure, equations, theorems, numerical benchmarks, tables, author credentials, byte size, and SHA-256 hash directly from `Rumus Perpangkatan Universal 4.0.pdf`.
 2. **Enforce Strict IEEE Transactions (`IEEEtran`) Markdown Structure**:
-   - Centered title, author portrait (`<img src="avatar_profile.png" ... width="144" height="144" />` surrounded by blank lines inside `<div align="center">`, without inline `style` attributes stripped by GitHub's sanitizer), author block (`Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)`), Politeknik Negeri Batam & BeruangLaut.ID affiliation, ORCID `0009-0003-8271-9214`, and status badges.
+   - Centered title, author portrait (`<img src="avatar_profile.png" ... width="144" height="144" />` surrounded by blank lines inside `<div align="center">`, without inline `style` attributes stripped by GitHub's sanitizer), author block (`Samuel Hasiholan Omega Purba, S. Tr. T.`), Sarjana Terapan Teknik (`S.Tr.T.`) Politeknik Negeri Batam & CV BeruangLaut.ID (`https://beruanglaut.id`) verified affiliation (never unverified `Member, IEEE (S'26)` or 404 ORCID), and factual status badges.
    - Formal ***Abstract*—** and ***Index Terms*—** (plus EYD Edisi V & KBBI Indonesian executive abstract) immediately below the title block.
    - Uppercase Roman-numeral sections (`## I. ...`, `## II. ...`) and italic lettered subsections (`### *A. ...*`, `### *B. ...*`), with zero decorative emojis in IEEE headings.
    - Right-numbered display equations (`\tag{1}`, `\tag{2}`, ...) using upright `\mathrm{d}x` / `\frac{\partial}{\partial t}` and proportional `\left( ... \right)`.
