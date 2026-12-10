@@ -33,55 +33,51 @@ Whenever requested to format, process, or present plain-text or unformatted math
 
 ---
 
-## 📜 IEEE Transactions Author Biography & Document Repository Standards
+## 📜 Author Attribution & Document Repository Standards
 
 Whenever authoring, refactoring, or presenting author profiles and research repositories in Samuel.AI:
 
 1. **Author Nomenclature & Professional Credentials**:
    - Primary Author: **Samuel Hasiholan Omega Purba, S. Tr. T.**
-   - IEEE Membership: **Member, IEEE (S'26)**.
    - Degree: **Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc. in Engineering)**.
    - Program & Department: **Teknik Robotika & Kecerdasan Buatan (A.I), Departemen Teknik Elektro**.
    - Academic Institution: **Politeknik Negeri Batam, Kepulauan Riau, Indonesia**.
    - Corporate/R&D Affiliation: **Founder & Principal Research Architect, BeruangLaut.ID**.
-   - Persistent Researcher Identifiers: ORCID `0009-0003-8271-9214`, Scopus Author Sync, IEEE Xplore indexing.
+   - Persistent Researcher Identifier: **ORCID `0009-0003-8271-9214`** (`https://orcid.org/0009-0003-8271-9214`).
+   - Never claim unverified commercial journal volume/issue/page numbers or unpublished memberships.
 
-2. **Official IEEE Transactions Biographical Structure**:
-   - Follow standard IEEE Transactions author biography layout:
-     > *"Samuel Hasiholan Omega Purba (S'26) received the Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc.) degree in Robotics and Artificial Intelligence Engineering from the Department of Electrical Engineering, Politeknik Negeri Batam, Kepulauan Riau, Indonesia. He is the principal architect of the Universal Exponentiation Formula 4.0 and the founder of BeruangLaut.ID. His current research interests encompass non-elementary transcendental integration, adaptive Gauss-Legendre quadrature, deterministic embedded IoT control systems, and industrial smart grid divergence analytics."*
+2. **Official Author Biography Structure**:
+   - Follow formal academic biography layout:
+     > *"Samuel Hasiholan Omega Purba, S. Tr. T., received the Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc.) degree in Robotics and Artificial Intelligence Engineering from the Department of Electrical Engineering, Politeknik Negeri Batam, Kepulauan Riau, Indonesia. He is the principal architect of the Universal Exponentiation Formula 4.0 and the Founder & Principal Research Architect of BeruangLaut.ID. His current research interests encompass non-elementary transcendental integration, adaptive Gauss-Legendre quadrature, deterministic embedded IoT control systems, and industrial smart grid divergence analytics."*
 
 3. **Official Research Document Metadata (Open Attribution)**:
-   - **Document Classification**: *Research Manuscript (Formatted to IEEE Transactions Style)*, July 2026 (no unpublished commercial journal volume/issue/page claim).
+   - **Document Classification**: *Research Manuscript (Scopus Q1 / IEEE Transactions Style)* (zero unpublished commercial journal volume/issue/page claims).
    - **Paper Title**: *Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit*.
-   - **Structured Abstract**: Formal drop-cap *Abstract—* detailing the elimination of the $\frac{\partial}{\partial t}$ division-by-zero singularity, 16-point Gauss-Legendre quadrature for $\int_0^1 x^x \, \mathrm{d}x$, Newton Binomial equivalence $(x-y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} (-1)^k y^k$, and sub-millisecond execution.
-   - **Index Terms**: *Universal Exponentiation Formula 4.0, Analytical Calculus Audit, Newton Binomial Theorem, Gauss-Legendre Quadrature, IEEE 754 Standard, Robotics Kinematics, Smart Grid Analytics, Politeknik Negeri Batam*.
+   - **Structured Abstract**: Bilingual English *Abstract—* / *Index Terms* and Indonesian *Ringkasan Eksekutif* / *Kata Kunci* covering $\frac{\partial S}{\partial t} \equiv 0$ singularity elimination, 16-point Gauss-Legendre quadrature for $\int_{0}^{1} x^x \, \mathrm{d}x$, Newton Binomial equivalence $(x-y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} (-1)^k y^k$, and sub-millisecond execution.
 
-4. **Complete 5-Asset Physical Download Matrix**:
-   - **Asset 1**: `Rumus Perpangkatan Universal 4.0.pdf` — *3-Page Mathematical Manuscript PDF (237.67 KB / 237,668 B)*.
-   - **Asset 2**: `Rumus Perpangkatan Universal 4.0.docx` — *Authentic Original Mathematical Manuscript DOCX (19.67 KB / 19,667 B)*.
-   - **Asset 3**: `SamuelAI.exe` — *Bare-Metal Windows Multi-Port Server Host & Gateway (1.82 MB)*.
-   - **Asset 4**: `ExponentialEnergy.exe` — *Dedicated Industrial Smart Grid & Power Divergence Engine (1.82 MB)*.
-   - **Asset 5**: `SamuelAI.app` / `SamuelAI-macOS.zip` — *Universal Apple macOS Application Bundle & Desktop Gateway (900.11 KB)*.
+4. **Complete 5-Asset Physical Download Matrix (No Hardcoded Stale Byte Counts)**:
+   - Always cover all 5 core release assets: `Rumus Perpangkatan Universal 4.0.pdf`, `Rumus Perpangkatan Universal 4.0.docx`, `SamuelAI.exe`, `ExponentialEnergy.exe`, and `SamuelAI.app` (`SamuelAI-macOS.zip`).
+   - Read live byte sizes and SHA-256 hashes from disk by default; if the user explicitly specifies verbatim figures without disk recomputation, honor the user's explicit instruction.
 
 5. **Kebijakan Anti-Sitasi Fiktif (No Unpublished BibTeX) & Atribusi Riset Terbuka**:
-   - **DILARANG** menyertakan blok BibTeX fiktif yang mengklaim nomor volume, nomor terbitan, atau rentang halaman dari jurnal berkala komersial yang belum terbit secara sah.
+   - **DILARANG** menyertakan blok BibTeX (`@article{...}`) fiktif atau klaim nomor volume, nomor terbitan, atau rentang halaman dari jurnal berkala komersial yang belum terbit secara sah.
    - Gunakan **Atribusi Orisinalitas Riset Terbuka (Format Akademis Plain Text)**:
      - **Peneliti Utama**: Samuel Hasiholan Omega Purba, S. Tr. T.
      - **Afiliasi**: Program Studi Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro, Politeknik Negeri Batam | Founder & Principal Research Architect, BeruangLaut.ID
      - **Penanda Persisten Resmi**: ORCID `0009-0003-8271-9214` (https://orcid.org/0009-0003-8271-9214)
+     - **Naskah Autentik**: `Rumus Perpangkatan Universal 4.0.docx` dan `Rumus Perpangkatan Universal 4.0.pdf`
      - **Hak Cipta & Lisensi**: Lisensi MIT © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
    - **Dedikasi & Semangat Riset Wajib**:
      > *"Melawan kemiskinan dengan pendidikan, melawan pemerintah korup penindas rakyat Indonesia dengan pengetahuan."*
      - Tagar Resmi: `#NOBELSNOINDONESIANYES` `#LAWANKEMISKINANDENGANPENDIDIKAN` `#HIDUPMAHASISWA` `#HIDUPRAKYATINDONESIA` `#HIDUPWANGSAINDONESIA`
 
 6. **Kaidah Bahasa Indonesia Ilmiah (EYD Edisi V & KBBI) & Gaya Penulisan Manusiawi (Zero-AI Cliché)**:
-   - Gunakan kosakata baku KBBI: *analisis* (bukan analisa), *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asintotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*.
-   - Cetak miring (*italic*) seluruh istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *finite differences*, *quadrature weights*).
-   - Hindari klise pengantar AI generik ("Dalam era modern ini...", "Menyelami lebih dalam...", "Secara keseluruhan..."); gunakan deduksi matematis langsung, tegas, dan berwibawa.
+   - Gunakan kosakata baku KBBI: *analisis* (bukan *analisa*), *sintesis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asimtotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*.
+   - Cetak miring (*italic*) seluruh istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *bare-metal*, *air-gapped*, *finite differences*, *quadrature weights*).
+   - Hindari klise pengantar AI generik (*"Dalam era modern/digital saat ini..."*, *"Mari kita telaah..."*, *"Menyelami lebih dalam..."*, *"Secara keseluruhan..."*, *"Berikut adalah..."*); gunakan deduksi matematis langsung, tegas, dan berwibawa.
 
-7. **Sinkronisasi Wajib PDF-ke-README Berformat IEEE Transactions**:
-   - Setiap kali `Rumus Perpangkatan Universal 4.0.pdf` diperbarui, `README.md` wajib diaudit ulang langsung terhadap isi, persamaan, tabel, ukuran *byte*, dan SHA-256 PDF aktual di disk.
-   - Gunakan tata letak **IEEE Transactions (`IEEEtran`)**: bagian angka Romawi (`I.`, `II.`, ...), subbagian huruf miring (`*A.*`, `*B.*`), persamaan bernomor (`\tag{1}`...), judul tabel angka Romawi (`TABLE I`...), *Abstract—* / *Index Terms—*, biografi IEEE, serta atribusi riset terbuka tanpa BibTeX fiktif.
+7. **Sinkronisasi PDF-ke-README Berformat Scopus Q1 / IEEE Transactions**:
+   - Gunakan tata letak formal (`I.`, `II.`, ...; `*A.*`, `*B.*`; `\tag{1}`...; `TABLE I`...; bilingual *Abstract—* / *Index Terms—*; biografi penulis; atribusi riset terbuka tanpa BibTeX fiktif). Ikuti runbook lengkap di `.agents/skills/rumus-perpangkatan-universal-4/SKILL.md` §VI–§VII, dengan menghormati *override* cakupan eksplisit dari pengguna (mis. audit rubrik saja atau angka *verbatim*).
 
 ---
 
@@ -108,87 +104,27 @@ To guarantee zero component overlap ("tidak ketimpa"), seamless responsiveness, 
    - `.file-info` must have `flex: 1 1 200px; min-width: 0` and `.file-name-row` must allow `flex-wrap: wrap`.
    - On mobile viewports (`@media (max-width: 640px)`), `.file-item` switches to `flex-direction: column; align-items: flex-start;` and `.file-download-btn` spans `width: 100%`, ensuring download buttons never overlap filename labels or description text.
 
-5. **Code & Citation Scroll Integrity**:
-   - `<pre id="bibtex-code-block">` must enforce `max-width: 100%; overflow-x: auto; box-sizing: border-box`. This isolates code text inside an internal horizontal scroll container, preventing parent card blowout on narrow devices.
+5. **Code & Attribution Scroll Integrity**:
+   - Open-research plain-text attribution `<pre>` blocks must enforce `max-width: 100%; overflow-x: auto; box-sizing: border-box`. This isolates wide text inside an internal horizontal scroll container, preventing parent card blowout on narrow devices.
 
 ---
 
-## 🚀 SamuelAI.exe Standalone Application & Enterprise Host Standards
+## 🚀 Standalone Dual-PE, PWA & Cross-Platform Architectural Invariants
 
-Whenever compiling, packaging, or publishing `SamuelAI.exe` as a standalone Windows executable:
+Full compilation, packaging, and 8-suite QA procedures live in `.agents/skills/rumus-perpangkatan-universal-4/SKILL.md` (§II, §V, §VI, §VII). Always preserve these non-negotiable engineering invariants:
 
-1. **Zero-Dependency Native Windows Architecture**:
-   - Compiles via Microsoft .NET Framework 4.8 native compiler `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe` using `@build_samuelai.rsp`.
-   - Generates a standalone, bare-metal PE binary (`SamuelAI.exe`) with `/target:exe /optimize+ /platform:anycpu`.
-   - Requires zero external runtimes, zero Python installations, and zero Node.js processes on the end-user machine.
-
-2. **Full In-Memory Resource Embedding Matrix**:
-   - `SamuelAI.exe` must embed all 9 core assets directly into its Win32 assembly resources:
-     - `SamuelAI.index.html` (Complete 12-tab UI, accessible walkthrough, dual-layer tooltips)
-     - `SamuelAI.app.js` (Complete 12-module JavaScript analytical & visualization engine)
-     - `SamuelAI.style.css` (Zero-collision anti-overlap styling and high-contrast WCAG AA rules)
-     - `SamuelAI.avatar_profile.png` (Author portrait)
-     - `SamuelAI.manifest.json` (Standalone PWA Web Manifest)
-     - `SamuelAI.sw.js` (Offline PWA Service Worker)
-     - `SamuelAI.Rumus_Perpangkatan_Universal_4.0.pdf` (Camera-ready 2-column IEEEtran-style PDF)
-     - `SamuelAI.Rumus_Perpangkatan_Universal_4.0.docx` (Authentic original mathematical manuscript)
-     - `SamuelAI.SamuelAI-macOS.zip` (Compressed macOS Application Bundle archive)
-   - Dual-Mode Resolution: Serves physical files from disk if present (enabling hot-reloading during development), and falls back seamlessly to embedded Win32 assembly resources when deployed standalone in an isolated directory.
-
-3. **Collision-Free Dynamic Multi-Port Architecture**:
-   - Automatically probes sequential port ranges (`3000..3025`, `5000..5020`, `8080..8090`).
-   - If port 3000 is occupied, it automatically binds to the next available socket without crashing or throwing `SocketException`.
-   - Listens on both `http://localhost:<port>/` and `http://127.0.0.1:<port>/`.
-
-4. **Universal REST API Engine**:
-   - Implements native, zero-dependency REST API endpoints:
-     - `GET /health` & `GET /api/health` -> System uptime, IEEE credentials, version 4.0.0.
-     - `GET /api/evaluate` & `POST /api/evaluate` -> High-precision binomial evaluation $(x-y)^n$.
-     - `GET /api/quadrature?x=...` -> 16-point Gauss-Legendre Quadrature & Sophomore's Dream comparison.
-     - `GET /api/audit` -> Formal audit verification of all 5 calculus theorems.
-     - `GET /api/telemetry` -> Edge IoT & Smart grid divergence telemetry stream.
-   - Enforces `System.Globalization.CultureInfo.InvariantCulture` and `NumberStyles.Any` across all numeric parsing to guarantee flawless execution in all worldwide Windows locales.
-
-5. **Interactive Console CLI & Automated Browser Launch**:
-   - Launches system default web browser automatically upon socket binding with multi-tier shell fallback (`ProcessStartInfo`, `cmd /c start`, PowerShell).
-   - Interactive CLI commands: `open`, `status`, `audit`, `eval <x> <y> <n>`, `cls`, and `q` / `exit`.
-   - Graceful shutdown on `Ctrl+C` or `q`, safely disposing HTTP listeners and threads.
-
----
-
-## ⚡ God-Mode Perfection & Zero-Fault Standalone PWA Architecture
-
-Whenever refining, perfecting, or publishing production-ready standalone builds (`SamuelAI.exe`, PWA, and Web Gateway):
-
-1. **Air-Gapped Offline Resilience & CDN Fallback Guarding**:
-   - Any access to third-party CDN libraries (such as Chart.js, KaTeX, or external fonts) must be strictly wrapped inside availability checks (`typeof Chart !== 'undefined'`).
-   - When external chart engines are unavailable, provide native HTML5 Canvas 2D fallback rendering so that mathematical graphs, telemetry charts, and business projections continue to display smoothly without throwing `ReferenceError`.
-   - KaTeX formulas must gracefully preserve semantic LaTeX and ASCII notation if remote stylesheets fail to load.
-
-2. **Progressive Web App (PWA) In-Memory Embedding Matrix**:
-   - The application must provide a valid `manifest.json` (specifying `display: standalone`, `theme_color: #4f46e5`, `background_color: #0a0d14`, and high-resolution icons) and a self-contained `sw.js` (Service Worker).
-   - In `Program.cs` and `build_samuelai.rsp`, `manifest.json` and `sw.js` must be embedded directly as Win32 assembly resources (`SamuelAI.manifest.json` and `SamuelAI.sw.js`), ensuring zero dependency on external disk files.
-
-3. **HTTP Server Hardening & Modern MIME Negotiation**:
-   - All server responses emitted by `SamuelAI.exe` must enforce security headers:
-     - `X-Content-Type-Options: nosniff`
-     - `X-Frame-Options: SAMEORIGIN`
-     - `Referrer-Policy: strict-origin-when-cross-origin`
-     - `Access-Control-Allow-Origin: *`
-   - Explicit MIME type mapping:
-     - `.json` & `manifest.json` -> `application/manifest+json; charset=utf-8`
-     - `.js` & `sw.js` -> `application/javascript; charset=utf-8`
-     - `.ico` -> `image/x-icon`
-   - Service Worker responses must include `Service-Worker-Allowed: /` to permit scoping across the entire application root.
-
-4. **Exhaustive Zero-Regression Certification (8/8 Suites)**:
-   - Before publication or GitHub push approval, execute all 8 QA suites in `SKILL.md` Section V (`261/261` assertions + WCAG AA, 100% Exit Code 0) and revert any `parking-system/backend/members.json` test fixture noise.
-
-5. **Dual-Executable Route Dispatching & Dedicated Packaging**:
-   - The build matrix produces two synchronized standalone executables:
-     - `SamuelAI.exe` via `@build_samuelai.rsp`: Primary Gateway (routes to root `/`).
-     - `ExponentialEnergy.exe` via `@build_exponentialenergy.rsp`: Industrial Energy Engine (inspects executable filename and automatically deep-links to `/#energy-dashboard`).
-   - Both executables embed all 9 core assets in memory, ensuring zero-dependency standalone execution anywhere on Windows.
+1. **Dual-Executable Bare-Metal Windows Architecture**:
+   - Synchronized .NET 4.8 (`csc.exe`, `/target:exe /optimize+ /platform:anycpu`) executables: `SamuelAI.exe` (routes to `/`) and `ExponentialEnergy.exe` (deep-links to `/#energy-dashboard`).
+   - Both embed all 9 core assets (`index.html`, `app.js`, `style.css`, `avatar_profile.png`, `manifest.json`, `sw.js`, `.pdf`, `.docx`, `SamuelAI-macOS.zip`) with disk-first hot-reload and in-memory fallback.
+   - Dynamic port probing (`3000..3025`, `5000..5020`, `8080..8090`) on `localhost` / `127.0.0.1`, interactive CLI (`open`, `status`, `audit`, `eval <x> <y> <n>`, `cls`, `q`), and `CultureInfo.InvariantCulture` numeric parsing across all REST endpoints (`/health`, `/api/health`, `/api/evaluate`, `/api/quadrature`, `/api/audit`, `/api/telemetry`).
+2. **Air-Gapped Offline Resilience & HTTP Security Hardening**:
+   - Guard all third-party CDN libraries (`typeof Chart !== 'undefined'`, KaTeX) with native HTML5 Canvas 2D / semantic LaTeX fallbacks so offline execution never throws `ReferenceError`.
+   - Enforce response headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Access-Control-Allow-Origin: *`, explicit MIME types (`manifest.json` -> `application/manifest+json; charset=utf-8`, `sw.js` -> `application/javascript; charset=utf-8`), and `Service-Worker-Allowed: /`.
+3. **Cross-Platform macOS `.app` & Desktop PWA Installability**:
+   - `SamuelAI.app` (`SamuelAI-macOS.zip`) preserves POSIX `0o755` launcher permissions (`Contents/MacOS/SamuelAI`), `id.beruanglaut.samuelai` bundle metadata, and 10 offline resources in `Contents/Resources/` (recipe in `SKILL.md` §II.3).
+   - Provide visible 1-click PWA desktop install trigger `#btn-install-pwa-app` backed by `manifest.json` (`display: standalone`) and `sw.js`.
+4. **Zero-Regression Certification**:
+   - By default before publication/push, pass all 8 QA suites in `SKILL.md` §V (`Exit Code 0`) and revert `parking-system/backend/members.json` / `logs.json` fixture noise—unless the user explicitly specifies a rubric-only or alternate verification scope.
 
 ---
 
@@ -257,23 +193,4 @@ Whenever authoring, maintaining, or extending the Samuel.AI Text-to-Speech (TTS)
 5. **Headless Environment Resilience**:
    - All browser speech objects (`speechSynthesis`, `SpeechSynthesisUtterance`) must be protected by graceful mock guards so that unit tests, headless CI runs, and Node.js testing suites run flawlessly without throwing `ReferenceError`.
 
----
-
-## 🍏 Cross-Platform macOS .app Bundle & Desktop Packaging Standards
-
-Whenever publishing, packaging, or distributing Samuel.AI for cross-platform desktop environments:
-
-1. **macOS Application Bundle Geometry & Taxonomy**:
-   - Root Bundle: Directory strictly named `SamuelAI.app`.
-   - Property List (`Contents/Info.plist`): Must define `CFBundlePackageType=APPL`, `CFBundleExecutable=SamuelAI`, `CFBundleIdentifier=id.beruanglaut.samuelai`, `CFBundleShortVersionString=4.0.0`, and high-DPI capability (`NSHighResolutionCapable=true`).
-   - Native Launcher (`Contents/MacOS/SamuelAI`): POSIX shell executable with `chmod +x` permissions. Probes ports `3000..3025`, starts lightweight local Python/Node HTTP host, and launches system default browser (`open "http://localhost:<port>"`).
-   - Embedded Resources (`Contents/Resources/`): Houses 10 self-contained offline assets (`index.html`, `app.js`, `style.css`, `avatar_profile.png`, `manifest.json`, `sw.js`, `Rumus Perpangkatan Universal 4.0.pdf`, `Rumus Perpangkatan Universal 4.0.docx`, `CITATION.cff`, `LICENSE`).
-
-2. **Release Archive Packaging (`build_mac_app.py`)**:
-   - Automated build script generates `SamuelAI.app` and packages it into `SamuelAI-macOS.zip`.
-   - Preserves POSIX file mode bits (`0o755` on launcher script) within the zip central directory.
-
-3. **PWA & Browser Desktop App Installation**:
-   - Web manifest (`manifest.json`) and service worker (`sw.js`) must support 1-click desktop installation ("Install as App") across Chrome, Edge, Safari, Windows, and macOS.
-   - Provide visible install prompt trigger `#btn-install-pwa-app` in the UI header and documents tab.
 

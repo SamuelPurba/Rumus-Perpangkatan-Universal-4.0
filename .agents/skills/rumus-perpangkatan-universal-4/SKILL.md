@@ -66,13 +66,19 @@ Untuk mengompilasi dan menerbitkan binary mandiri `SamuelAI.exe` (Primary Gatewa
    build_samuelai_exe.bat
    ```
 
+3. **macOS Application Bundle (`SamuelAI.app` / `SamuelAI-macOS.zip`)**:
+   - Generate bundle and zip archive via `python -B build_mac_app.py`.
+   - Bundle metadata (`Contents/Info.plist`): `CFBundlePackageType=APPL`, `CFBundleExecutable=SamuelAI`, `CFBundleIdentifier=id.beruanglaut.samuelai`, `CFBundleShortVersionString=4.0.0`, `NSHighResolutionCapable=true`.
+   - Native POSIX launcher (`Contents/MacOS/SamuelAI`, preserved with mode `0o755` in zip central directory): probes ports `3000..3025`, starts local HTTP server, and opens `http://localhost:<port>`.
+   - Embedded offline resources (`Contents/Resources/`): 10 assets (`index.html`, `app.js`, `style.css`, `avatar_profile.png`, `manifest.json`, `sw.js`, `Rumus Perpangkatan Universal 4.0.pdf`, `Rumus Perpangkatan Universal 4.0.docx`, `CITATION.cff`, `LICENSE`).
+
 ---
 
 ## III. RESEARCH REPOSITORY & DOCUMENTATION STANDARD (EYD EDISI V, KBBI & OPEN ATTRIBUTION)
 - **Penulis**: Samuel Hasiholan Omega Purba, S. Tr. T.
-- **Afiliasi**: Program Studi D4 Teknik Robotika dan Kecerdasan Buatan, Jurusan Teknik Elektro, Politeknik Negeri Batam & Founder & C.E.O CV BeruangLaut.ID (`https://beruanglaut.id`; entitas berbeda dari `beruanglaut.com`).
-- **Kaidah EYD Edisi V & KBBI**: Gunakan istilah baku ilmiah (*analisis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asintotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*), cetak miring istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *quadrature weights*), dan hindari klise AI generik (*Zero-AI Cliché*).
-- **Kebijakan Anti-Sitasi Fiktif**: Dilarang menyertakan blok BibTeX dengan klaim volume/nomor/halaman jurnal komersial yang belum terbit secara sah; gunakan atribusi riset terbuka (*Plain Text*) dan Lisensi MIT © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
+- **Afiliasi**: Program Studi Teknik Robotika dan Kecerdasan Buatan, Departemen/Jurusan Teknik Elektro, Politeknik Negeri Batam & Founder & Principal Research Architect, BeruangLaut.ID (`https://beruanglaut.id`; entitas berbeda dari `beruanglaut.com`) | ORCID `0009-0003-8271-9214`.
+- **Kaidah EYD Edisi V & KBBI**: Gunakan istilah baku ilmiah (*analisis*, *sintesis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asimtotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*), cetak miring istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *bare-metal*, *air-gapped*, *quadrature weights*), dan hindari klise AI generik (*Zero-AI Cliché*).
+- **Kebijakan Anti-Sitasi Fiktif**: Dilarang menyertakan blok BibTeX (`@article{...}`) atau klaim volume/nomor/halaman jurnal komersial yang belum terbit secara sah; gunakan atribusi riset terbuka (*Plain Text*) dengan ORCID `0009-0003-8271-9214`, naskah autentik `.docx`/`.pdf`, dan Lisensi MIT © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
 - **Dedikasi Wajib**: *"Melawan kemiskinan dengan pendidikan, melawan pemerintah korup penindas rakyat Indonesia dengan pengetahuan."* (`#NOBELSNOINDONESIANYES` `#LAWANKEMISKINANDENGANPENDIDIKAN` `#HIDUPMAHASISWA` `#HIDUPRAKYATINDONESIA` `#HIDUPWANGSAINDONESIA`).
 
 ---
@@ -106,13 +112,15 @@ Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `bui
 
 1. **Extract & Inspect Current PDF Ground Truth**: Read the actual PDF text, section structure, equations, theorems, numerical benchmarks, tables, author credentials, byte size, and SHA-256 hash directly from `Rumus Perpangkatan Universal 4.0.pdf`.
 2. **Enforce Strict IEEE Transactions (`IEEEtran`) Markdown Structure**:
-   - Centered title, author portrait (`<img src="avatar_profile.png" ... width="144" height="144" />` surrounded by blank lines inside `<div align="center">`, without inline `style` attributes stripped by GitHub's sanitizer), author block (`Samuel Hasiholan Omega Purba, S. Tr. T.`), Sarjana Terapan Teknik (`S.Tr.T.`) Politeknik Negeri Batam & CV BeruangLaut.ID (`https://beruanglaut.id`) verified affiliation (never unverified `Member, IEEE (S'26)` or 404 ORCID), and factual status badges.
+   - Centered title, author portrait (`<img src="avatar_profile.png" ... width="144" height="144" />` surrounded by blank lines inside `<div align="center">`, without inline `style` attributes stripped by GitHub's sanitizer), author block (`Samuel Hasiholan Omega Purba, S. Tr. T.`), Politeknik Negeri Batam & BeruangLaut.ID affiliation, ORCID `0009-0003-8271-9214` (never unverified `Member, IEEE (S'26)` or unpublished commercial journal volume/issue claims), and clean status badges.
    - Formal ***Abstract*—** and ***Index Terms*—** (plus EYD Edisi V & KBBI Indonesian executive abstract) immediately below the title block.
    - Uppercase Roman-numeral sections (`## I. ...`, `## II. ...`) and italic lettered subsections (`### *A. ...*`, `### *B. ...*`), with zero decorative emojis in IEEE headings.
    - Right-numbered display equations (`\tag{1}`, `\tag{2}`, ...) using upright `\mathrm{d}x` / `\frac{\partial}{\partial t}` and proportional `\left( ... \right)`.
    - Centered uppercase Roman-numeral table titles (`**TABLE I**`, `**TABLE II**`, ...) with symmetrically aligned Markdown columns.
-   - IEEE Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
-3. **Verify Exact Disk & Line-Range Parity**: Cross-check all 5 physical release asset byte sizes/SHA-256 hashes and every cited code line range (`app.js`, `style.css`, `Program.cs`, `engine/*.py`) against disk, then pass all 8 QA suites (`Exit Code 0`).
+   - Formal Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
+3. **Verify Exact Disk & Line-Range Parity (Respecting Explicit User Scope Overrides)**:
+   - By default, cross-check all 5 physical release asset byte sizes/SHA-256 hashes and every cited code line range (`app.js`, `style.css`, `Program.cs`, `engine/*.py`) against disk, then pass all 8 QA suites (`Exit Code 0`).
+   - **User-Override Precedence**: When the user explicitly selects rubric-only verification (no script execution) or request-verbatim figures (e.g., via `/teamwork` interview), follow the user's stated scope strictly without running unrequested scripts or mutating unrelated files.
 
 ---
 
