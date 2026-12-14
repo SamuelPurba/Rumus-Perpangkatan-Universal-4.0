@@ -72,9 +72,9 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
      - Tagar Resmi: `#NOBELSNOINDONESIANYES` `#LAWANKEMISKINANDENGANPENDIDIKAN` `#HIDUPMAHASISWA` `#HIDUPRAKYATINDONESIA` `#HIDUPWANGSAINDONESIA`
 
 6. **Kaidah Bahasa Indonesia Ilmiah (EYD Edisi V & KBBI) & Gaya Penulisan Manusiawi (Zero-AI Cliché)**:
-   - Gunakan kosakata baku KBBI: *analisis* (bukan *analisa*), *sintesis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asimtotik*, *reduksi*, *kontinu*, *orisinal*, *hierarki*.
-   - Cetak miring (*italic*) seluruh istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *bare-metal*, *air-gapped*, *finite differences*, *quadrature weights*).
-   - Hindari klise pengantar AI generik (*"Dalam era modern/digital saat ini..."*, *"Mari kita telaah..."*, *"Menyelami lebih dalam..."*, *"Secara keseluruhan..."*, *"Berikut adalah..."*); gunakan deduksi matematis langsung, tegas, dan berwibawa.
+   - Gunakan kosakata baku KBBI: *analisis* (bukan *analisa*), *sintesis*, *kuadratur*, *antiturunan*, *subkoleksi*, *deret*, *parameter*, *respons*, *presisi*, *ekuivalensi*, *asimtotik*, *reduksi*, *kontinu*, *orisinal*, *autentik*, *hierarki*, *mengaitkan*, *mengelompokkan*, *program mandiri*.
+   - Cetak miring (*italic*) seluruh istilah asing/Latin (*self-exponential*, *removable singularity*, *machine epsilon*, *bare-metal*, *air-gapped*, *full-duplex*, *finite differences*, *quadrature weights*).
+   - Hindari klise pengantar AI generik (*"Dalam era modern/digital saat ini..."*, *"Mari kita telaah..."*, *"Menyelami lebih dalam..."*, *"Secara keseluruhan..."*, *"Berikut adalah..."*); gunakan deduksi matematis langsung, tegas, berwibawa, serta sertakan panduan ringkas yang mudah dipahami masyarakat luas demi kemajuan Robotika dan Kecerdasan Buatan Indonesia.
 
 7. **Sinkronisasi PDF-ke-README Berformat Scopus Q1 / IEEE Transactions**:
    - Gunakan tata letak formal (`I.`, `II.`, ...; `*A.*`, `*B.*`; `\tag{1}`...; `TABLE I`...; bilingual *Abstract—* / *Index Terms—*; biografi penulis; atribusi riset terbuka tanpa BibTeX fiktif). Ikuti runbook lengkap di `.agents/skills/rumus-perpangkatan-universal-4/SKILL.md` §VI–§VII, dengan menghormati *override* cakupan eksplisit dari pengguna (mis. audit rubrik saja atau angka *verbatim*).
