@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Universal Exponentiation Formula 4.0 - IEEE Transactions Research Paper Generator
-Author: Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)
-Format: Pure Two-Column IEEE Transactions Standard (Scopus Q1 Top 1% Grade)
+Universal Exponentiation Formula 4.0 - Open Research Manuscript PDF Generator (IEEEtran Style)
+Author: Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214)
+Format: Two-Column IEEEtran Style Open Research Manuscript (Scopus Q1 Rigor)
 """
 
 import os
@@ -18,11 +18,11 @@ from reportlab.pdfgen import canvas
 
 PAPER_TITLE = "Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit"
 AUTHORS = (
-    "Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)<br/>"
+    "Samuel Hasiholan Omega Purba, S. Tr. T.<br/>"
     "<i>Department of Electrical Engineering, Politeknik Negeri Batam, Kepulauan Riau, Indonesia</i><br/>"
     "<i>Founder & Principal Research Architect, BeruangLaut.ID | ORCID: 0009-0003-8271-9214</i>"
 )
-JOURNAL_HEADER = "RESEARCH MANUSCRIPT (FORMATTED TO IEEE TRANSACTIONS STYLE), JULY 2026 | ORCID: 0009-0003-8271-9214"
+JOURNAL_HEADER = "OPEN RESEARCH MANUSCRIPT (IEEETRAN STYLE, UNPUBLISHED), 2026 | ORCID: 0009-0003-8271-9214"
 
 ABSTRACT_TEXT = (
     "<i>Abstract</i>&mdash;This paper presents the formal analytical calculus and computational architecture "
@@ -224,14 +224,14 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
     story.append(Paragraph("I. INTRODUCTION", heading_style))
     story.append(Paragraph(
         "Power series expansions and exponential differences (x - y)<sup>n</sup> form the mathematical bedrock of "
-        "deterministic robot control, cyber-physical kinematics, and dynamic load forecasting [1]. Conceived by "
+        "deterministic robot control, cyber-physical kinematics, and dynamic load forecasting. Conceived by "
         "Samuel Hasiholan Omega Purba, S. Tr. T., the Universal Exponentiation Formula 4.0 establishes a unified "
         "algebraic foundation for evaluating power divergence across continuous and discrete computational domains.",
         body_style
     ))
     story.append(Paragraph(
         "Early experimental formulations encountered apparent division-by-zero singularities and non-elementary "
-        "integral expressions. This paper provides the formal IEEE academic calculus audit resolving these anomalies "
+        "integral expressions. This paper provides a formal analytical calculus audit resolving these anomalies "
         "through five provable theorems, validating their real-time performance on embedded 32-bit hardware.",
         body_style
     ))
@@ -253,9 +253,9 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
 
     # Theorem 2
     story.append(Paragraph(
-        "<b>Theorem 2 (Transcendental Quadrature &amp; Sophomore's Dream):</b> Under Liouville's theorem [3], "
+        "<b>Theorem 2 (Transcendental Quadrature &amp; Sophomore's Dream):</b> Under Liouville's theorem [2], "
         "the antiderivative &int; x<sup>x</sup> dx is non-elementary. High-precision numerical evaluation over [0, 1] "
-        "is obtained via 16-point Gauss-Legendre quadrature [4] and the Sophomore's Dream identity:",
+        "is obtained via 16-point Gauss-Legendre quadrature [3] and the Sophomore's Dream identity:",
         body_style
     ))
     story.append(Paragraph(
@@ -277,7 +277,7 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
     # Theorem 3
     story.append(Paragraph(
         "<b>Theorem 3 (Newton Binomial Equivalence):</b> For all x, y &isin; &real; and n &isin; &naturals;<sub>0</sub>, "
-        "the polynomial power expansion strictly satisfies Isaac Newton's Binomial Theorem (1687) [2]:",
+        "the polynomial power expansion strictly satisfies Isaac Newton's Binomial Theorem (1687) [1]:",
         body_style
     ))
     story.append(Paragraph(
@@ -404,16 +404,14 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
     story.append(Paragraph("V. CONCLUSION &amp; OPEN RESEARCH ATTRIBUTION", heading_style))
     story.append(Paragraph(
         "The Universal Exponentiation Formula 4.0 provides a singularity-free, high-precision mathematical framework "
-        "certified across 5 calculus theorems and 11 evaluation pillars with 0% division error. Open Attribution BibTeX (@misc):",
+        "certified across 5 calculus theorems and 11 evaluation pillars with 0% division error. Open Research Attribution (Plain Text):",
         body_style
     ))
     story.append(Paragraph(
-        "@misc{purba2026universal,<br/>"
-        "&nbsp;&nbsp;author = {Purba, Samuel Hasiholan Omega},<br/>"
-        "&nbsp;&nbsp;title = {Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit},<br/>"
-        "&nbsp;&nbsp;howpublished = {Research Manuscript (Formatted to IEEE Transactions style)},<br/>"
-        "&nbsp;&nbsp;month = {July}, year = {2026}, note = {Politeknik Negeri Batam &amp; BeruangLaut.ID, ORCID: 0009-0003-8271-9214, MIT}<br/>"
-        "}",
+        "Principal Researcher: Samuel Hasiholan Omega Purba, S. Tr. T.<br/>"
+        "Affiliation: Dept. of Electrical Engineering (Robotics &amp; AI), Politeknik Negeri Batam &amp; BeruangLaut.ID<br/>"
+        "ORCID: 0009-0003-8271-9214 | Authentic Manuscripts: Rumus Perpangkatan Universal 4.0 (.docx / .pdf)<br/>"
+        "License: MIT License &copy; 2026 Samuel Hasiholan Omega Purba, S. Tr. T.",
         code_style
     ))
 
@@ -421,10 +419,9 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
     story.append(Spacer(1, 2))
     story.append(Paragraph("VI. REFERENCES", heading_style))
     references = [
-        "[1] S. H. O. Purba, 'Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit,' Research Manuscript (IEEEtran style), Politeknik Negeri Batam &amp; BeruangLaut.ID, July 2026. ORCID: 0009-0003-8271-9214.",
-        "[2] I. Newton, Philosophiae Naturalis Principia Mathematica. London, U.K.: Royal Society, 1687.",
-        "[3] J. Liouville, 'Memoire sur l'integration des equations differentielles,' J. Ec. Polytech., vol. 14, pp. 1-84, 1833.",
-        "[4] G. H. Golub and J. H. Welsch, 'Calculation of Gauss quadrature rules,' Math. Comp., vol. 23, no. 106, pp. 221-230, 1969."
+        "[1] I. Newton, Philosophiae Naturalis Principia Mathematica. London, U.K.: Royal Society, 1687.",
+        "[2] J. Liouville, 'Memoire sur l'integration des equations differentielles,' J. Ec. Polytech., vol. 14, pp. 1-84, 1833.",
+        "[3] G. H. Golub and J. H. Welsch, 'Calculation of Gauss quadrature rules,' Math. Comp., vol. 23, no. 106, pp. 221-230, 1969."
     ]
     for ref in references:
         story.append(Paragraph(ref, body_style))
@@ -433,7 +430,7 @@ def build_pdf(filename="Rumus Perpangkatan Universal 4.0.pdf"):
     story.append(Spacer(1, 2))
     story.append(Paragraph("VII. AUTHOR BIOGRAPHY", heading_style))
     bio_text = (
-        "<b>Samuel Hasiholan Omega Purba</b> (S'26) received the Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc.) "
+        "<b>Samuel Hasiholan Omega Purba</b> received the Sarjana Teknik Terapan (S. Tr. T. / B.App.Sc.) "
         "degree in Robotics and Artificial Intelligence Engineering from the Department of Electrical Engineering, "
         "Politeknik Negeri Batam, Kepulauan Riau, Indonesia. He is the principal architect of the Universal Exponentiation "
         "Formula 4.0 and the founder of BeruangLaut.ID. His research interests encompass non-elementary transcendental "

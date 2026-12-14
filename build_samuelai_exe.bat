@@ -1,7 +1,7 @@
 @echo off
 echo =========================================================================
 echo  BUILDING SAMUEL.A.I AND EXPONENTIAL ENERGY EXECUTABLES (v4.0.0)
-echo  Author: Samuel Hasiholan Omega Purba, S. Tr. T. (Member IEEE S'26)
+echo  Author: Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214)
 echo =========================================================================
 echo [*] Compiling SamuelAI.exe (Primary Gateway)...
 "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" @build_samuelai.rsp

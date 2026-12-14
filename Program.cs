@@ -172,11 +172,11 @@ namespace SamuelAI
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("=================================================================================");
             Console.WriteLine("  🚀 SAMUEL.A.I - UNIVERSAL EXPONENTIATION FORMULA 4.0 (STANDALONE WINDOWS HOST)");
-            Console.WriteLine("  Official IEEE Transactions & Scopus Research Platform (Version 4.0.0)");
+            Console.WriteLine("  Open-Source Analytical Calculus Engine & Platform (Version 4.0.0)");
             Console.WriteLine("=================================================================================");
             Console.ResetColor();
 
-            Console.WriteLine("  👤 Peneliti Utama : Samuel Hasiholan Omega Purba, S. Tr. T. (Member IEEE S'26)");
+            Console.WriteLine("  👤 Peneliti Utama : Samuel Hasiholan Omega Purba, S. Tr. T.");
             Console.WriteLine("  🏛️ Institusi      : Politeknik Negeri Batam & BeruangLaut.ID");
             Console.WriteLine("  🔬 Spesifikasi    : IEEE 754 High-Precision Core & 16-Point Adaptive Quadrature");
             Console.WriteLine("  🌐 Status Server  : ONLINE (Tanpa Error / Zero Defects)");
@@ -539,7 +539,8 @@ namespace SamuelAI
                 "  \"version\": \"4.0.0\",\n" +
                 "  \"author\": \"Samuel Hasiholan Omega Purba, S. Tr. T.\",\n" +
                 "  \"affiliation\": \"Politeknik Negeri Batam & BeruangLaut.ID\",\n" +
-                "  \"ieee_membership\": \"Member, IEEE (S'26)\",\n" +
+                "  \"research_status\": \"Open Research Manuscript (Unpublished · MIT)\",\n" +
+                "  \"ieee_membership\": \"Independent (Non-Member)\",\n" +
                 "  \"orcid\": \"0009-0003-8271-9214\",\n" +
                 "  \"port\": " + _port + ",\n" +
                 "  \"startup_route\": \"" + EscapeJsonString(GetStartupRoute()) + "\",\n" +

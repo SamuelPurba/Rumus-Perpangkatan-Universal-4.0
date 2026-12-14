@@ -1070,7 +1070,7 @@ function initSamuelAIApp() {
             if (fixIndexVal) {
                 simFormulaRef.innerHTML = 'Koreksi Penuh: $(x - y)^n = \\sum_{k=0}^n \\binom{n}{k} x^{n-k} (-1)^k y^k$';
             } else {
-                simFormulaRef.innerHTML = 'Integral Dieliminasi, Indeks Tidak Sinkron: $x^{k-n} y^k \\sum \\binom{n}{i}$';
+                simFormulaRef.innerHTML = 'Integral Dieliminasi, Indeks Tidak Sinkron: $x^{k-n} (-1)^k y^k \\sum \\binom{n}{i}$';
             }
         } else {
             if (derivVar === 'x') {
@@ -1471,10 +1471,10 @@ function initSamuelAIApp() {
             latex = '(x - y)^n = \\lim_{x \\to \\infty} \\left[ \\frac{\\int x^x \\, \\mathrm{d}x \\cdot \\frac{\\partial}{\\partial y}\\sum_{k=0}^n \\binom{n}{k} x^{n-k} (-1)^k y^k - \\int x^x \\, \\mathrm{d}x}{\\frac{\\partial}{\\partial y}\\sum_{k=0}^n \\binom{n}{k} x^{n-k} (-1)^k y^k} \\right]';
             explanation = '<strong>Perbaikan Parsial (Indeks & Turunan):</strong> Turunan diubah ke $y$ dan indeks sumasi diselaraskan ($i \\to k$). Dengan modifikasi ini, rumus tidak lagi menghasilkan pembagian dengan nol dan secara teoretis bernilai berhingga, tetapi kehadiran integral non-elementer $\\int x^x \\, \\mathrm{d}x$ masih mempersulit komputasi langsung.';
         } else if (dDeriv && !dIndex && !dInt) {
-            latex = '(x - y)^n = \\frac{\\int x^x \\, \\mathrm{d}x \\cdot \\frac{\\partial}{\\partial y} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} y^k - \\int x^x \\, \\mathrm{d}x}{\\frac{\\partial}{\\partial y} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} y^k}';
+            latex = '(x - y)^n = \\frac{\\int x^x \\, \\mathrm{d}x \\cdot \\frac{\\partial}{\\partial y} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} (-1)^k y^k - \\int x^x \\, \\mathrm{d}x}{\\frac{\\partial}{\\partial y} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} (-1)^k y^k}';
             explanation = '<strong>Perbaikan Minimum (Turunan Saja):</strong> Hanya mengubah variabel turunan menjadi terhadap $y$ (menghindari pembagian dengan nol). Namun suku-suku sumasi masih tidak selaras karena indeks sumasi berjalan $i$ tidak digunakan secara tepat pada suku eksponensial di dalamnya.';
         } else if (dDeriv && !dIndex && dInt) {
-            latex = '(x - y)^n = \\sum_{i=k}^n \\binom{n}{i} x^{k-n} y^k';
+            latex = '(x - y)^n = \\sum_{i=k}^n \\binom{n}{i} x^{k-n} (-1)^k y^k';
             explanation = '<strong>Perbaikan Parsial (Integral Tereliminasi):</strong> Integral non-elementer telah dihilangkan dan turunan diselaraskan, menyisakan deret sumasi un-synced. Hasil perhitungan stabil, namun belum selaras dengan binomial ekspansi standar karena indeks sumasi $i$ belum disinkronkan.';
         } else if (!dDeriv && dIndex && dInt) {
             latex = '\\text{Error: Pembagian dengan Nol tetap terjadi karena } \\frac{\\partial}{\\partial t}(\\cdots) = 0';
@@ -1487,7 +1487,7 @@ function initSamuelAIApp() {
             explanation = '<strong>Masalah Kritis (Turunan terhadap $t$):</strong> Pembagian dengan nol tetap terjadi. Meskipun integral dieliminasi, turunan terhadap $t$ bernilai nol di penyebut sehingga tidak dapat dihitung.';
         } else {
             // Original
-            latex = '\\sum_{x \\to \\infty} \\lim_{x \\to \\infty} (x - y)^n = \\sum_{x \\to \\infty} \\lim_{x \\to \\infty} \\left[ \\frac{\\left( \\int x^x \\, \\mathrm{d}x \\cdot \\left\\{ \\frac{\\partial}{\\partial t} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} y^k \\right\\} \\right) - \\int x^x \\, \\mathrm{d}x}{\\frac{\\partial}{\\partial t} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} y^k} \\right]';
+            latex = '\\sum_{x \\to (\\zeta(s) = -1/12)} \\lim_{x \\to (\\zeta(s) = -1/12)} (x - y)^n = \\sum_{x \\to (\\zeta(s) = -1/12)} \\lim_{x \\to (\\zeta(s) = -1/12)} \\left[ \\frac{\\left( \\int x^x \\, \\mathrm{d}x \\cdot \\left\\{ \\frac{\\partial}{\\partial t} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} (-1)^k y^k \\right\\} \\right) - \\int x^x \\, \\mathrm{d}x}{\\frac{\\partial}{\\partial t} \\sum_{i=k}^n \\binom{n}{i} x^{k-n} (-1)^k y^k} \\right]';
             explanation = '<strong>Formula Asli:</strong> Memiliki kesalahan fatal pembagian dengan nol karena turunan terhadap $t$ berharga $0$, integral non-elementer $\\int x^x \\, \\mathrm{d}x$, dan indeks sumasi $i$ yang tidak digunakan dengan benar di dalam deret.';
         }
 
@@ -2041,7 +2041,7 @@ function initSamuelAIApp() {
         });
     });
 
-    // Copy BibTeX Citation Handler
+    // Copy Open Research Attribution Handler
     const btnCopyBibtex = document.getElementById('btn-copy-bibtex');
     const bibtexCodeBlock = document.getElementById('bibtex-code-block');
     if (btnCopyBibtex && bibtexCodeBlock) {
@@ -2049,10 +2049,10 @@ function initSamuelAIApp() {
             const textToCopy = bibtexCodeBlock.textContent.trim();
             navigator.clipboard.writeText(textToCopy).then(() => {
                 const origText = btnCopyBibtex.innerHTML;
-                btnCopyBibtex.innerHTML = "✅ Tersalin Sitasi Riset Terbuka (BibTeX)!";
+                btnCopyBibtex.innerHTML = "✅ Atribusi Riset Terbuka Tersalin (Plain Text)!";
                 setTimeout(() => { btnCopyBibtex.innerHTML = origText; }, 2000);
             }).catch(() => {
-                alert("BibTeX Citation: \n" + textToCopy);
+                alert("Atribusi Riset Terbuka (Plain Text):\n" + textToCopy);
             });
         });
     }
@@ -3230,8 +3230,8 @@ function initSamuelAIApp() {
         {
             tab: 'profile',
             target: '#profile .author-card',
-            title: 'Profil Peneliti & Naskah Publikasi IEEE 🏛️',
-            content: 'Profil resmi Samuel Hasiholan Omega Purba, S. Tr. T. (Member IEEE S\'26, Politeknik Negeri Batam), sitasi BibTeX resmi, dan unduhan naskah publikasi PDF/DOCX.'
+            title: 'Profil Peneliti & Manuskrip Riset Terbuka 🏛️',
+            content: 'Profil resmi Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214, Politeknik Negeri Batam), atribusi riset terbuka (Plain Text), dan unduhan manuskrip riset autentik PDF/DOCX.'
         }
     ];
 

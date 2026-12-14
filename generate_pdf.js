@@ -9,14 +9,14 @@ function buildUniversalPdf() {
         "BT",
         "/F1 13 Tf",
         "35 750 Td",
-        "(RUMUS PERPANGKATAN UNIVERSAL 4.0: PUBLIKASI IEEE SCOPUS Q1 TOP 1%) Tj",
+        "(RUMUS PERPANGKATAN UNIVERSAL 4.0: MANUSKRIP RISET TERBUKA) Tj",
         "0 -18 Td",
         "/F2 9.5 Tf",
         "(Peneliti Utama & Penulis: Samuel Hasiholan Omega, S. Tr. T.) Tj",
         "0 -14 Td",
         "(Alumni Teknik Robotika & Kecerdasan Buatan \\(A . I\\), Politeknik Negeri Batam) Tj",
         "0 -14 Td",
-        "(Research Manuscript \\(Formatted to IEEE Transactions Style\\), 2026) Tj",
+        "(Open Research Manuscript \\(Unpublished, IEEEtran Style\\), 2026) Tj",
         "0 -20 Td",
         "/F1 10.5 Tf",
         "(ABSTRAK PENELITIAN & MANIFESTO AKADEMIK) Tj",
@@ -69,22 +69,18 @@ function buildUniversalPdf() {
         "(- FinTech Payment Gateway: Token QRIS Dinamis Pembayaran Energi & Telemetri Webhook) Tj",
         "0 -20 Td",
         "/F1 10.5 Tf",
-        "(III. FORMAT ATRIBUSI RISET TERBUKA \\(BIBTEX @misc\\)) Tj",
+        "(III. FORMAT ATRIBUSI RISET TERBUKA \\(PLAIN TEXT\\)) Tj",
         "0 -14 Td",
         "/F2 8 Tf",
-        "(@misc{purba2026universal,) Tj",
+        "(Peneliti Utama : Samuel Hasiholan Omega Purba, S. Tr. T.) Tj",
         "0 -10 Td",
-        "(  author       = {Purba, Samuel Hasiholan Omega},) Tj",
+        "(Afiliasi       : Prodi Teknik Robotika & Kecerdasan Buatan, Politeknik Negeri Batam | BeruangLaut.ID) Tj",
         "0 -10 Td",
-        "(  title        = {Universal Exponentiation Formula 4.0: High-Precision Analytical Engine},) Tj",
+        "(ORCID Resmi    : 0009-0003-8271-9214 \\(https://orcid.org/0009-0003-8271-9214\\)) Tj",
         "0 -10 Td",
-        "(  howpublished = {Research Manuscript \\(Formatted to IEEE Transactions style\\)},) Tj",
+        "(Naskah Autentik: Rumus Perpangkatan Universal 4.0.docx & .pdf \\(Tahun 2026\\)) Tj",
         "0 -10 Td",
-        "(  month        = {July}, year = {2026},) Tj",
-        "0 -10 Td",
-        "(  note         = {Politeknik Negeri Batam & BeruangLaut.ID, ORCID: 0009-0003-8271-9214, MIT}) Tj",
-        "0 -10 Td",
-        "(}) Tj",
+        "(Hak Cipta      : Lisensi MIT \\(c\\) 2026 Samuel Hasiholan Omega Purba, S. Tr. T.) Tj",
         "0 -20 Td",
         "/F1 9.5 Tf",
         "(STATEMENT HAK CIPTA & LISENSI RESMI) Tj",
@@ -131,7 +127,7 @@ function buildUniversalPdf() {
 
     const fullPdf = header + body + xref + trailer;
     fs.writeFileSync(pdfPath, fullPdf);
-    console.log(`✅ Universal Exponentiation 100% Human IEEE PDF Created: ${pdfPath}`);
+    console.log(`✅ Universal Exponentiation 100% Human Manuscript PDF Created: ${pdfPath}`);
 }
 
 buildUniversalPdf();

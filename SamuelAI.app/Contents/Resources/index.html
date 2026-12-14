@@ -125,8 +125,11 @@
                     <div class="formula-display-container">
                         <div class="formula-label">FORMULA ORIGINAL DARI DOKUMEN:</div>
                         <div class="formula-math" id="original-formula-display">
-                            $$\sum_{x \to \infty} \lim_{x \to \infty} (x - y)^n = \sum_{x \to \infty} \lim_{x \to \infty} \left[ \frac{\left( \int x^x \, \mathrm{d}x \cdot \left\{ \frac{\partial}{\partial t} \sum_{i=k}^n \binom{n}{i} x^{k-n} y^k \right\} \right) - \int x^x \, \mathrm{d}x}{\frac{\partial}{\partial t} \sum_{i=k}^n \binom{n}{i} x^{k-n} y^k} \right]$$
+                            $$\sum_{x \to (\zeta(s) = -1/12)} \lim_{x \to (\zeta(s) = -1/12)} (x - y)^n = \sum_{x \to (\zeta(s) = -1/12)} \lim_{x \to (\zeta(s) = -1/12)} \left[ \frac{\left( \int x^x \, \mathrm{d}x \cdot \left\{ \frac{\partial}{\partial t} \sum_{i=k}^n \binom{n}{i} x^{k-n} (-1)^k y^k \right\} \right) - \int x^x \, \mathrm{d}x}{\frac{\partial}{\partial t} \sum_{i=k}^n \binom{n}{i} x^{k-n} (-1)^k y^k} \right]$$
                         </div>
+                        <p class="formula-note" style="margin-top: 0.65rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5;">
+                            Menampilkan <strong>Persamaan (1)</strong> dari 4 persamaan konsolidasi simbolis pada manuskrip 2 halaman (<code>Rumus Perpangkatan Universal 4.0.pdf</code> / <code>.docx</code>, revisi 10 Desember 2026) yang dilanjutkan dengan reduksi bertahap pada Persamaan (2)–(4).
+                        </p>
                     </div>
                 </div>
 
@@ -242,7 +245,7 @@
                         <div class="audit-card-body">
                             <p>Di dalam rumus Anda, terdapat operator turunan parsial $\frac{\partial}{\partial t}$ yang ditargetkan pada ekspresi deret binomial:</p>
                             <div class="math-block">
-                                $$\frac{\partial}{\partial t} \left( \sum_{i=k}^n \binom{n}{i} x^{k-n} y^k \right) \quad \text{dan} \quad \frac{\partial}{\partial t} \left( \sum_{i=k}^n \binom{n}{i} x^{k-n} y^k \right)$$
+                                $$\frac{\partial}{\partial t} \left( \sum_{i=k}^n \binom{n}{i} x^{k-n} (-1)^k y^k \right) \quad \text{dan} \quad \frac{\partial}{\partial t} \left( \sum_{i=k}^n \binom{n}{i} x^{k-n} (-1)^k y^k \right)$$
                             </div>
                             <p><strong>Masalah:</strong> Variabel turunan adalah $t$, namun tidak ada variabel $t$ di dalam deret sumasi tersebut (semua variabel adalah $x$, $y$, $n$, $k$, $i$). Secara kalkulus formal, jika variabel-variabel tersebut tidak bergantung pada $t$, maka nilai turunan parsialnya adalah nol:</p>
                             <div class="math-block">
@@ -293,9 +296,9 @@
                         <div class="audit-card-body">
                             <p>Notasi sumasi Anda tertulis:</p>
                             <div class="math-block">
-                                $$\sum_{i=k}^n \binom{n}{i} x^{k-n} y^k$$
+                                $$\sum_{i=k}^n \binom{n}{i} x^{k-n} (-1)^k y^k$$
                             </div>
-                            <p><strong>Masalah:</strong> Indeks berjalan sumasi adalah $i$, yang dimulai dari $k$ hingga $n$. Namun suku di dalamnya menggunakan $k$ dan $n$ sebagai eksponen ($x^{k-n} y^k$). Karena tidak ada indeks $i$ pada bagian variabel basis, sumasi tersebut hanya menduplikasi suku yang sama sebanyak $(n-k+1)$ kali, bukan melakukan ekspansi binomial.</p>
+                            <p><strong>Masalah:</strong> Indeks berjalan sumasi adalah $i$, yang dimulai dari $k$ hingga $n$. Namun suku di dalamnya menggunakan $k$ dan $n$ sebagai eksponen ($x^{k-n} (-1)^k y^k$). Karena tidak ada indeks $i$ pada bagian variabel basis, sumasi tersebut hanya menduplikasi suku yang sama sebanyak $(n-k+1)$ kali, bukan melakukan ekspansi binomial.</p>
                         </div>
                     </div>
                 </div>
@@ -477,7 +480,7 @@
                                 <p class="error-explanation" id="calc-error-explanation">
                                     <strong>Mengapa ini terjadi?</strong> Anda memilih variabel turunan <code>t</code> (sesuai draf dokumen awal). 
                                     Karena variabel <code>t</code> tidak ada dalam rumus deret binomial, nilainya menghasilkan 0. 
-                                    Dalam aturan dasar matematika, membagi dengan angka 0 menghasilkan nilai tak terdefinisi (*Undefined*).
+                                    Dalam aturan dasar matematika, membagi dengan angka 0 menghasilkan nilai tak terdefinisi (<em>Undefined</em>).
                                 </p>
                                 <div class="error-recovery-action-box">
                                     <span class="action-box-title">💡 Solusi Pemulihan 1-Klik:</span>
@@ -653,19 +656,19 @@
                 </div>
             </section>
 
-            <!-- TAB: Profile & Documents (IEEE Transactions Standard) -->
+            <!-- TAB: Profile & Documents (Open Research Repository) -->
             <section id="profile" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-profile" tabindex="0">
                 <div class="section-header">
                     <div class="header-badge-row">
-                        <span class="section-tag-pill">IEEE TRANSACTIONS STANDARD</span>
-                        <span class="section-tag-pill success">SCOPUS Q1 VERIFIED</span>
+                        <span class="section-tag-pill">OPEN RESEARCH REPOSITORY</span>
+                        <span class="section-tag-pill success">ORCID VERIFIED · MIT LICENSE</span>
                     </div>
                     <h3>Profil Peneliti & Repositori Dokumen Riset</h3>
-                    <p>Mengenal lebih dekat pencipta Rumus Perpangkatan Universal 4.0 serta dokumentasi riset formal berstandar IEEE Transactions.</p>
+                    <p>Mengenal lebih dekat pencetus Rumus Perpangkatan Universal 4.0 serta dokumentasi manuskrip riset terbuka bergaya IEEE Transactions.</p>
                 </div>
 
                 <div class="profile-layout">
-                    <!-- Column 1: IEEE Author Biography & Credentials -->
+                    <!-- Column 1: Author Biography & Credentials -->
                     <div class="glass-card author-card">
                         <div class="avatar-wrapper">
                             <div class="avatar-ring"></div>
@@ -675,9 +678,9 @@
                         <div class="author-info">
                             <h4>Samuel Hasiholan Omega Purba, S. Tr. T.</h4>
                             <span class="author-title">Pencetus Rumus Perpangkatan Universal 4.0</span>
-                            <span class="author-sub-affiliation">Member, IEEE (S'26) • Founder & Principal Architect, BeruangLaut.ID</span>
+                            <span class="author-sub-affiliation">Founder &amp; Principal Research Architect, BeruangLaut.ID • Peneliti Independen</span>
 
-                            <!-- IEEE Structured Academic Metadata -->
+                            <!-- Structured Academic Metadata -->
                             <div class="author-meta-list">
                                 <div class="meta-item">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="meta-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
@@ -693,19 +696,19 @@
                                 </div>
                                 <div class="meta-item">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="meta-icon"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
-                                    <span>ID Peneliti: <strong>ORCID / IEEE Xplore Author Sync (0009-0003-8271-9214)</strong></span>
+                                    <span>ID Peneliti: <strong>ORCID (0009-0003-8271-9214)</strong></span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Formal IEEE Biography Paragraph -->
+                        <!-- Formal Academic Biography Paragraph -->
                         <div class="author-bio-box">
                             <div class="bio-header">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bio-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                <span>Biografi Akademis Resmi (Format IEEE)</span>
+                                <span>Biografi Akademis Peneliti</span>
                             </div>
                             <p class="bio-text">
-                                <strong>Samuel Hasiholan Omega Purba (S'26)</strong> menyelesaikan pendidikan Sarjana Terapan Teknik (S. Tr. T.) pada Program Studi Teknik Robotika dan Kecerdasan Buatan di Departemen Teknik Elektro, Politeknik Negeri Batam, Kepulauan Riau, Indonesia. Beliau merupakan pencetus <em>Rumus Perpangkatan Universal 4.0</em> dan pendiri BeruangLaut.ID. Fokus risetnya mencakup kalkulus transcendental non-elementer, kuadratur adaptif Gauss-Legendre 16-titik, sistem kendali deterministik berbasis FreeRTOS mikroprosesor, serta optimasi smart grid industri.
+                                <strong>Samuel Hasiholan Omega Purba, S. Tr. T.</strong> menyelesaikan pendidikan Sarjana Teknik Terapan (S. Tr. T.) pada Program Studi Teknik Robotika dan Kecerdasan Buatan di Departemen Teknik Elektro, Politeknik Negeri Batam, Kepulauan Riau, Indonesia. Ia merupakan pencetus <em>Rumus Perpangkatan Universal 4.0</em> serta <em>Founder &amp; Principal Research Architect</em> BeruangLaut.ID. Fokus risetnya mencakup kalkulus transendental non-elementer, kuadratur adaptif Gauss-Legendre 16-titik, sistem kendali deterministik berbasis <em>FreeRTOS</em> mikroprosesor, serta optimasi <em>smart grid</em> industri.
                             </p>
                         </div>
 
@@ -722,9 +725,9 @@
                         </div>
                     </div>
 
-                    <!-- Column 2: IEEE Documents Repository & Publication Showcase -->
+                    <!-- Column 2: Open Research Documents Repository -->
                     <div class="glass-card documents-card">
-                        <!-- IEEE Camera-Ready Paper Card Preview -->
+                        <!-- Open Research Manuscript Card Preview -->
                         <div class="ieee-paper-preview">
                             <div class="ieee-header-bar">
                                 <span class="ieee-journal-title">RESEARCH MANUSCRIPT (FORMATTED TO IEEE TRANSACTIONS STYLE)</span>
@@ -733,7 +736,7 @@
                             <div class="ieee-paper-body">
                                 <h4 class="ieee-paper-heading">Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit</h4>
                                 <div class="ieee-paper-author-line">
-                                    <strong>Samuel Hasiholan Omega Purba, S. Tr. T.</strong>, <em>Member, IEEE</em>
+                                    <strong>Samuel Hasiholan Omega Purba, S. Tr. T.</strong> • <span>ORCID: 0009-0003-8271-9214</span>
                                 </div>
                                 <div class="ieee-paper-affiliation">
                                     Departemen Teknik Elektro & Robotika, Politeknik Negeri Batam, Kepulauan Riau, Indonesia
@@ -741,7 +744,7 @@
 
                                 <div class="ieee-abstract-block">
                                     <p class="ieee-abstract-text">
-                                        <em>Abstract</em>—This paper establishes the formal IEEE academic standardization, analytical calculus audit, and high-precision computational engine for the Universal Exponentiation Formula 4.0 conceived by Samuel Hasiholan Omega Purba, S. Tr. T. The investigation resolves three fundamental analytical anomalies inherent in early experimental expressions: division-by-zero singularities resulting from unassociated partial differentiation \(\partial / \partial t\), the non-elementary transcendental nature of self-exponential integration \(\int_{0}^{1} x^x \, \mathrm{d}x\), and index synchronization discrepancies in finite series summations. Upon eliminating these singularities, the formulation is mathematically proven to be strictly equivalent to the Newton Binomial Theorem \((x-y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k\). The accompanying Samuel.A.I analytical platform integrates an adaptive 16-point Gauss-Legendre quadrature engine, a constant-time \(O(1)\) Pascal sieve, an automated 5-language technical translator, edge IoT telemetry bridges, a 3-DOF robotic kinematics solver, and industrial predictive analytics functioning at sub-millisecond computation latencies (&lt;0.01 ms).
+                                        <em>Abstract</em>—This manuscript establishes the formal academic standardization, analytical calculus audit, and high-precision computational engine for the Universal Exponentiation Formula 4.0 conceived by Samuel Hasiholan Omega Purba, S. Tr. T. The investigation resolves three fundamental analytical anomalies inherent in early experimental expressions: division-by-zero singularities resulting from unassociated partial differentiation \(\partial / \partial t\), the non-elementary transcendental nature of self-exponential integration \(\int_{0}^{1} x^x \, \mathrm{d}x\), and index synchronization discrepancies in finite series summations. Upon eliminating these singularities, the formulation is mathematically proven to be strictly equivalent to the Newton Binomial Theorem \((x-y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k\). The accompanying Samuel.A.I analytical platform integrates an adaptive 16-point Gauss-Legendre quadrature engine, a constant-time \(O(1)\) Pascal sieve, an automated 5-language technical translator, edge IoT telemetry bridges, a 3-DOF robotic kinematics solver, and industrial predictive analytics functioning at sub-millisecond computation latencies (&lt;0.01 ms).
                                     </p>
                                 </div>
 
@@ -756,23 +759,23 @@
                             <h4>Matriks Berkas Fisik Riset & Binari</h4>
                             <span class="file-count-badge">5 Berkas Terverifikasi</span>
                         </div>
-                        <p class="docs-desc">Akses langsung berkas publikasi ilmiah resmi, naskah matematis otentik, dan binari mesin komputasi mandiri (standalone executable) yang telah divalidasi 100%:</p>
+                        <p class="docs-desc">Akses langsung berkas manuskrip riset terbuka, naskah matematis autentik, dan program mandiri (<em>standalone executable</em>) yang telah divalidasi 100%:</p>
 
                         <!-- 5 Physical Assets Matrix -->
                         <div class="files-list">
-                            <!-- 1. IEEE PDF Paper -->
+                            <!-- 1. Authoritative PDF Manuscript -->
                             <div class="file-item highlight-file-blue">
                                 <div class="file-icon pdf"></div>
                                 <div class="file-info">
                                     <div class="file-name-row">
                                         <h5>Rumus Perpangkatan Universal 4.0.pdf</h5>
-                                        <span class="file-tag pdf-tag">IEEE PDF (2-Kolom)</span>
+                                        <span class="file-tag pdf-tag">PDF Autentik (2-Halaman)</span>
                                     </div>
-                                    <p>Naskah Kamera Siap Cetak (Camera-Ready) Format IEEE Transactions | Ukuran: 238.6 KB</p>
+                                    <p>Manuskrip Word PDF (2-Halaman) • 4 Persamaan Konsolidasi (Revisi 10 Des 2026) | Ukuran: 227.8 KB</p>
                                 </div>
                                 <a href="Rumus Perpangkatan Universal 4.0.pdf" class="btn btn-primary btn-sm file-download-btn" download>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                    Unduh Paper IEEE
+                                    Unduh Manuskrip PDF
                                 </a>
                             </div>
 
@@ -784,7 +787,7 @@
                                         <h5>Rumus Perpangkatan Universal 4.0.docx</h5>
                                         <span class="file-tag docx-tag">DOCX Asli</span>
                                     </div>
-                                    <p>Naskah Otentik Penjabaran Matematis Microsoft Word | Ukuran: 15.2 KB</p>
+                                    <p>Dokumen Word Autentik (4 Persamaan OMML) • Microsoft Word | Ukuran: 17.5 KB</p>
                                 </div>
                                 <a href="Rumus Perpangkatan Universal 4.0.docx" class="btn btn-secondary btn-sm file-download-btn" download>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -800,7 +803,7 @@
                                         <h5>SamuelAI.exe</h5>
                                         <span class="file-tag exe-tag">EXE Windows Host</span>
                                     </div>
-                                    <p>Bare-Metal Windows Multi-Port Server Host & Gateway (Port 3000..3025 / 5000..5020 / 8080..8090) | Ukuran: 1.82 MB</p>
+                                    <p>Bare-Metal Windows Multi-Port Server Host & Gateway (Port 3000..3025 / 5000..5020 / 8080..8090) | Ukuran: 1.81 MB</p>
                                 </div>
                                 <a href="SamuelAI.exe" class="btn btn-primary btn-sm file-download-btn" download>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -816,7 +819,7 @@
                                         <h5>ExponentialEnergy.exe</h5>
                                         <span class="file-tag energy-tag">EXE Smart Grid Engine</span>
                                     </div>
-                                    <p>Mesin Komputasi Khusus Analisis Energi Smart Grid & Telemetri Daya | Ukuran: 1.82 MB</p>
+                                    <p>Mesin Komputasi Khusus Analisis Energi Smart Grid & Telemetri Daya | Ukuran: 1.81 MB</p>
                                 </div>
                                 <a href="ExponentialEnergy.exe" class="btn btn-secondary btn-sm file-download-btn" download>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -832,7 +835,7 @@
                                         <h5>SamuelAI.app</h5>
                                         <span class="file-tag app-tag">macOS App Bundle</span>
                                     </div>
-                                    <p>Paket Aplikasi Mandiri Apple macOS (.app) & Desktop PWA Gateway | Berkas: SamuelAI-macOS.zip (900.1 KB)</p>
+                                    <p>Paket Aplikasi Mandiri Apple macOS (.app) & Desktop PWA Gateway | Berkas: SamuelAI-macOS.zip (893.1 KB)</p>
                                 </div>
                                 <a href="SamuelAI-macOS.zip" class="btn btn-primary btn-sm file-download-btn" download="SamuelAI-macOS.zip" id="btn-download-mac-app">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -841,23 +844,22 @@
                             </div>
                         </div>
 
-                        <!-- Open Attribution BibTeX Box (Consistent with paper/references.bib) -->
+                        <!-- Open Research Attribution Box (Plain Text, No Unpublished BibTeX) -->
                         <div class="motto-box bibtex-box" style="margin-top: 1.25rem;">
                             <div class="motto-header">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="motto-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                                <h5>📜 Atribusi Riset Terbuka Format IEEEtran (BibTeX @misc)</h5>
+                                <h5>📜 Atribusi Riset Terbuka (Plain Text · Non-Publikasi Jurnal)</h5>
                             </div>
-                            <pre class="bibtex-code" id="bibtex-code-block" style="font-family: var(--font-mono); font-size: 0.78rem; background: rgba(10,15,28,0.85); border: 1px solid var(--border-color); padding: 0.9rem; border-radius: 10px; color: #34d399; overflow-x: auto;">
-@misc{purba2026universal,
-  author       = {Purba, Samuel Hasiholan Omega},
-  title        = {Universal Exponentiation Formula 4.0: High-Precision Analytical Engine and Formal Calculus Audit},
-  howpublished = {Research Manuscript (Formatted to IEEE Transactions style)},
-  month        = {July},
-  year         = {2026},
-  note         = {Department of Electrical Engineering, Politeknik Negeri Batam \& BeruangLaut.ID, ORCID: 0009-0003-8271-9214, MIT License}
-}</pre>
-                            <button id="btn-copy-bibtex" class="btn btn-secondary btn-sm" style="margin-top: 0.65rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
-                                📋 Salin Sitasi Riset Terbuka (BibTeX @misc)
+                            <pre class="bibtex-code" id="bibtex-code-block" style="font-family: var(--font-mono); font-size: 0.78rem; background: rgba(10,15,28,0.85); border: 1px solid var(--border-color); padding: 0.9rem; border-radius: 10px; color: #34d399; overflow-x: auto;">Principal Author    : Samuel Hasiholan Omega Purba, S. Tr. T.
+ORCID               : 0009-0003-8271-9214 (https://orcid.org/0009-0003-8271-9214)
+Affiliation         : Program Studi Teknik Robotika &amp; Kecerdasan Buatan, Departemen Teknik Elektro, Politeknik Negeri Batam | Founder &amp; Principal Research Architect, BeruangLaut.ID
+Research Title      : Rumus Perpangkatan Universal 4.0 — High-Precision Analytical Engine and Formal Calculus Audit
+Primary Manuscripts : Rumus Perpangkatan Universal 4.0.docx &amp; Rumus Perpangkatan Universal 4.0.pdf (Unpublished Open Research Manuscript)
+Year                : 2026
+Official Repository : https://github.com/SamuelPurba/Rumus-Perpangkatan-Universal-4.0
+License             : MIT License © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.</pre>
+                            <button id="btn-copy-bibtex" class="btn btn-secondary btn-sm" aria-label="Salin Atribusi Riset Terbuka (Plain Text)" style="margin-top: 0.65rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                                📋 Salin Atribusi Riset Terbuka (Plain Text)
                             </button>
                         </div>
 
@@ -964,7 +966,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Bentuk tak terdefinisi (*undefined*) dalam aljabar riil $\mathbb{R}$ di mana pembagian $\frac{a}{0}$ tidak memiliki nilai unik atau limit berhingga yang dapat memenuhi operasi pembatalan perkalian.</p>
+                                <p>Bentuk tak terdefinisi (<em>undefined</em>) dalam aljabar riil $\mathbb{R}$ ketika pembagian $\frac{a}{0}$ tidak memiliki nilai unik atau limit berhingga yang dapat memenuhi operasi pembatalan perkalian.</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1057,7 +1059,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Algoritma integrasi numerik presisi tinggi yang menempatkan titik sampel (*nodes*) pada akar-akar polinomial Legendre orthogonal dan mengalikan hasilnya dengan bobot Gauss (*weights*).</p>
+                                <p>Algoritma integrasi numerik presisi tinggi yang menempatkan titik sampel (<em>nodes</em>) pada akar-akar polinomial Legendre ortogonal dan mengalikan hasilnya dengan bobot Gauss (<em>weights</em>).</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1119,7 +1121,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Teknik *memoization* berupa matriks pra-komputasi koefisien kombinatorik $\binom{n}{k}$ yang memberikan kompleksitas pencarian waktu konstan $O(1)$.</p>
+                                <p>Teknik <em>memoization</em> berupa matriks pra-komputasi koefisien kombinatorik $\binom{n}{k}$ yang memberikan kompleksitas pencarian waktu konstan $O(1)$.</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1270,7 +1272,7 @@
                         <div class="dict-card-body">
                             <div class="dict-section">
                                 <span class="dict-section-label">💡 Penjelasan Awam (Semua Orang):</span>
-                                <p>Kondisi pecahan matematika di mana angka atas dan angka bawah sama-sama bernilai $0$ atau tak hingga, sehingga nilainya membingungkan dan harus disederhanakan.</p>
+                                <p>Kondisi pecahan matematika ketika angka atas dan angka bawah sama-sama bernilai $0$ atau tak hingga, sehingga nilainya membingungkan dan harus disederhanakan.</p>
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
@@ -1282,7 +1284,7 @@
                             </div>
                         </div>
                         <div class="dict-card-footer">
-                            <button class="btn-speech" data-text="Bentuk tak tentu adalah kondisi matematika di mana pecahan bernilai nol per nol sehingga memerlukan penyederhanaan aljabar.">
+                            <button class="btn-speech" data-text="Bentuk tak tentu adalah kondisi matematika ketika pecahan bernilai nol per nol sehingga memerlukan penyederhanaan aljabar.">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="speech-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                                 Dengarkan Penjelasan A . I
                             </button>
@@ -1309,7 +1311,7 @@
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
-                                <p>Digunakan dalam ekspansi *Sophomore's Dream* untuk menghitung nilai eksak dari integral non-elementer $\int_{0}^{1} x^x \, \mathrm{d}x \approx 0.783430510712134$.</p>
+                                <p>Digunakan dalam ekspansi <em>Sophomore's Dream</em> untuk menghitung nilai eksak dari integral non-elementer $\int_{0}^{1} x^x \, \mathrm{d}x \approx 0.783430510712134$.</p>
                             </div>
                         </div>
                         <div class="dict-card-footer">
@@ -1336,7 +1338,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Teknik optimasi pemrograman di mana hasil pemanggilan fungsi yang mahal (*expensive computation*) disimpan dalam memori berdasarkan *lookup key* unik.</p>
+                                <p>Teknik optimasi pemrograman dengan hasil pemanggilan fungsi yang mahal (<em>expensive computation</em>) disimpan dalam memori berdasarkan <em>lookup key</em> unik.</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1367,7 +1369,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Penerapan aturan diferensiasi rantai (*chain rule*) pada fungsi implisit $F(x,y) = 0$ tanpa harus memisahkan variabel secara eksplisit.</p>
+                                <p>Penerapan aturan diferensiasi rantai (<em>chain rule</em>) pada fungsi implisit $F(x,y) = 0$ tanpa harus memisahkan variabel secara eksplisit.</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1398,7 +1400,7 @@
                             </div>
                             <div class="dict-section">
                                 <span class="dict-section-label">📐 Penjelasan Formal Akademis:</span>
-                                <p>Studi dan perancangan algoritma numerik terprogram untuk menyelesaikan masalah analitis kompleks menggunakan representasi aritmatika titik-kambang (*floating-point arithmetic*).</p>
+                                <p>Studi dan perancangan algoritma numerik terprogram untuk menyelesaikan masalah analitis kompleks menggunakan representasi aritmatika titik-kambang (<em>floating-point arithmetic</em>).</p>
                             </div>
                             <div class="dict-section highlight-context">
                                 <span class="dict-section-label">🎯 Peran di Samuel.AI:</span>
@@ -1964,7 +1966,7 @@
                 <div class="welcome-card business-welcome-card">
                     <div class="welcome-text">
                         <h3>💼 Samuel.AI Enterprise IoT Business & Predictive Intelligence</h3>
-                        <p>Arsitektur prediktif analitik bisnis dan manajemen industri IoT karya <strong>Samuel Hasiholan Omega Purba, S. Tr. T.</strong> Memadukan model matematika eksponensial $P(x,y,n) = (x - y)^n + \int_{0}^{1} x^x \, \mathrm{d}x$ untuk memprediksi efisiensi pabrik pintar (*Smart Factory*), estimasi *downtime*, penghematan OPEX, serta ROI keuangan real-time berlatensi <strong>$< 0.01\text{ ms}$</strong>.</p>
+                        <p>Arsitektur prediktif analitik bisnis dan manajemen industri IoT karya <strong>Samuel Hasiholan Omega Purba, S. Tr. T.</strong> Memadukan model matematika eksponensial $P(x,y,n) = (x - y)^n + \int_{0}^{1} x^x \, \mathrm{d}x$ untuk memprediksi efisiensi pabrik pintar (<em>Smart Factory</em>), estimasi <em>downtime</em>, penghematan OPEX, serta ROI keuangan <em>real-time</em> berlatensi <strong>$< 0.01\text{ ms}$</strong>.</p>
                     </div>
                     <div class="ai-badge-row">
                         <span class="badge green">📈 Smart Factory Predictive Maintenance Active</span>
@@ -2147,8 +2149,8 @@
                             <span class="badge gold">⚡ Sub-ms Energy Engine</span>
                             <span class="badge green">📡 Edge IoT Telemetry Stream</span>
                             <span class="badge blue">💳 Dynamic Energy QRIS Token</span>
-                            <a href="Rumus Perpangkatan Universal 4.0.pdf" target="_blank" class="btn btn-primary" style="text-decoration: none; padding: 0.5rem 1rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;" aria-label="Lihat Naskah Publikasi Ilmiah IEEE PDF">
-                                📄 View IEEE PDF Paper
+                            <a href="Rumus Perpangkatan Universal 4.0.pdf" target="_blank" class="btn btn-primary" style="text-decoration: none; padding: 0.5rem 1rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;" aria-label="Lihat Manuskrip Riset PDF">
+                                📄 View Manuscript PDF
                             </a>
                         </div>
                     </div>

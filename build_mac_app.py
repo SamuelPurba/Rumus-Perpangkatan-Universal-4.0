@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Samuel.A.I - macOS Application Bundle (.app) & Release Package Generator
-Author: Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)
+Author: Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214)
 Affiliation: Politeknik Negeri Batam & BeruangLaut.ID
 """
 
@@ -62,7 +62,7 @@ PKGINFO_CONTENT = "APPL????"
 LAUNCHER_SCRIPT_CONTENT = """#!/bin/bash
 # ==============================================================================
 # Samuel.A.I - Universal Exponentiation Formula 4.0 (macOS Native Launcher)
-# Author: Samuel Hasiholan Omega Purba, S. Tr. T., Member, IEEE (S'26)
+# Author: Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214)
 # Politeknik Negeri Batam & BeruangLaut.ID
 # ==============================================================================
 
@@ -155,7 +155,7 @@ RESOURCE_FILES = [
 def build_mac_app():
     print("=" * 75)
     print(" 🍏 BUILDING SAMUEL.A.I MACOS APPLICATION BUNDLE (SamuelAI.app)")
-    print(" Author: Samuel Hasiholan Omega Purba, S. Tr. T. (Member IEEE S'26)")
+    print(" Author: Samuel Hasiholan Omega Purba, S. Tr. T. (ORCID: 0009-0003-8271-9214)")
     print("=" * 75)
 
     if os.path.exists(APP_NAME):
