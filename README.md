@@ -69,7 +69,7 @@ Pendekatan konvensional sering gagal ketika menyatukan rumus aljabar berderajat 
 
 ### *A. Theorems 1–5 (Canonical Formulations)*
 
-Let $(x, y $\in $\mathbb{R} and $n $\in $\mathbb{N}_0)$, and define the bivariate binomial sum $S(x, y, n) = $\sum_{k=0}^{n} $\binom{n}{k} x^{n-k} (-1)^k y^k.
+Let ($x, y $\in $\mathbb{R} and $n $\in $\mathbb{N}_0$), and define the bivariate binomial sum ($S(x, y, n) = $\sum_{k=0}^{n} $\binom{n}{k} x^{n-k} (-1)^k y^k$).
 
 **Theorem 1 (Elimination of Division-by-Zero Singularity).** Because the unassociated temporal parameter $t$ satisfies $t \notin \mathrm{vars}(S)$, its partial derivative vanishes identically across all $(x, y, n)$:
 
