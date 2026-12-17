@@ -6,10 +6,10 @@
 
 <img src="avatar_profile.png" alt="Samuel Hasiholan Omega Purba, S. Tr. T." width="144" height="144" />
 
-**Samuel Hasiholan Omega Purba, S. Tr. T.**
-Sarjana Teknik Terapan (B.App.Sc. in Robotics & Artificial Intelligence Engineering)
-Department of Electrical Engineering, **Politeknik Negeri Batam**, Kepulauan Riau, Indonesia
-Founder & Principal Research Architect, **BeruangLaut.ID** (`https://beruanglaut.id`)
+**Samuel Hasiholan Omega Purba, S. Tr. T.**<br />
+Sarjana Teknik Terapan (B.App.Sc. in Robotics & Artificial Intelligence Engineering)<br />
+Department of Electrical Engineering, **Politeknik Negeri Batam**, Kepulauan Riau, Indonesia<br />
+Founder & Principal Research Architect, **BeruangLaut.ID** (`https://beruanglaut.id`)<br />
 Persistent Researcher Identifier: **ORCID [`0009-0003-8271-9214`](https://orcid.org/0009-0003-8271-9214)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -31,7 +31,7 @@ Persistent Researcher Identifier: **ORCID [`0009-0003-8271-9214`](https://orcid.
 
 ---
 
-***Abstract*—This research presents the Universal Exponentiation Formula 4.0 (Samuel.A.I), a high-precision analytical calculus engine eliminating heuristic division-by-zero singularities in polynomial binomial expansions. Five formal theorems establish continuous algebraic factor cancellation ($\frac{\partial S}{\partial t} \equiv 0$), non-elementary self-exponential quadrature, exact discrete Newton binomial equivalence, partial derivative identities, and asymptotic invariance. The computational core pairs an $O(1)$ Pascal sieve and `BigInt` overflow guard with 16-point geometrically graded Gauss-Legendre quadrature achieving error below $10^{-14}$ in under $0.01\text{ ms}$. Twelve architectural pillars deploy this engine across bare-metal Windows hosts, macOS bundles, offline Progressive Web Applications, 3-DOF robotics kinematics, smart-grid analytics, and ESP32 FreeRTOS barrier safety.**
+***Abstract*—** This research presents the Universal Exponentiation Formula 4.0 (Samuel.A.I), a high-precision analytical calculus engine eliminating heuristic division-by-zero singularities in polynomial binomial expansions. Five formal theorems establish continuous algebraic factor cancellation ($\frac{\partial S}{\partial t} \equiv 0$), non-elementary self-exponential quadrature, exact discrete Newton binomial equivalence, partial derivative identities, and asymptotic invariance. The computational core pairs an $O(1)$ Pascal sieve and `BigInt` overflow guard with 16-point geometrically graded Gauss-Legendre quadrature achieving error below $10^{-14}$ in under $0.01\text{ ms}$. Twelve architectural pillars deploy this engine across bare-metal Windows hosts, macOS bundles, offline Progressive Web Applications, 3-DOF robotics kinematics, smart-grid analytics, and ESP32 FreeRTOS barrier safety.
 
 ***Index Terms*—** Adaptive Gauss-Legendre quadrature, arbitrary-precision arithmetic, binomial expansion, embedded IoT safety, formal calculus audit, non-elementary integration, removable singularity elimination, robotics kinematics.
 
@@ -69,7 +69,7 @@ Pendekatan konvensional sering gagal ketika menyatukan rumus aljabar berderajat 
 
 ### *A. Theorems 1–5 (Canonical Formulations)*
 
-Let $x, y$ $\in$ $\mathbb{R}$ and $n$ $\in$ $\mathbb{N}{0}$, and define the bivariate binomial sum $S(x, y, n) = $\sum_{k=0}^{n}$ $\binom{n}{k} x^{n-k} (-1)^k y^k$.
+Let $`x, y \in \mathbb{R}`$ and $`n \in \mathbb{N}_0`$, and define the bivariate binomial sum $`S(x, y, n) = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k`$.
 
 **Theorem 1 (Elimination of Division-by-Zero Singularity).** Because the unassociated temporal parameter $t$ satisfies $t \notin \mathrm{vars}(S)$, its partial derivative vanishes identically across all $(x, y, n)$:
 
@@ -89,13 +89,13 @@ admits a removable singularity only upon re-parameterizing differentiation to ac
 \int_{0}^{1} x^x \, \mathrm{d}x = \sum_{m=1}^{\infty} \frac{(-1)^{m-1}}{m^m} \approx 0.7834305107121344 \tag{2}
 ```
 
-For arbitrary upper limits $x \ge 0$, mapping each panel $[a, b] \to [-1, 1]$ via $\frac{b-a}{2} \sum_{i=1}^{16} w_i f\left(\frac{b-a}{2}\xi_i + \frac{a+b}{2}\right)$ with $f(t) = t^t$ ($f(0^+) = 1.0$) over 18 geometrically graded sub-panels ($r = 0.15$) clustered near $t = 0^+$ and uniform panels (width $\le 0.5$) above $1.0$ achieves numerical error $\varepsilon < 10^{-14}$ (`< 10^-15` against the 60-term series) at mean latency $0.0041\text{ ms}$ (`QuadratureEngine.gauss_legendre_16`, `Program.GaussLegendre16`, `app.gl16Graded`, `math_engine.integralXPowerX`). Every integration path is cross-validated against Tanh-Sinh double-exponential quadrature (`QuadratureEngine.tanh_sinh_quadrature`, `math_engine.tanhSinhQuadrature`).
+For arbitrary upper limits $x \ge 0$, mapping each panel $[a, b] \to [-1, 1]$ via $`\frac{b-a}{2} \sum_{i=1}^{16} w_i f\left(\frac{b-a}{2}\xi_i + \frac{a+b}{2}\right)`$ with $f(t) = t^t$ ($f(0^+) = 1.0$) over 18 geometrically graded sub-panels ($r = 0.15$) clustered near $t = 0^+$ and uniform panels (width $\le 0.5$) above $1.0$ achieves numerical error $\varepsilon < 10^{-14}$ (`< 10^-15` against the 60-term series) at mean latency $0.0041\text{ ms}$ (`QuadratureEngine.gauss_legendre_16`, `Program.GaussLegendre16`, `app.gl16Graded`, `math_engine.integralXPowerX`). Every integration path is cross-validated against Tanh-Sinh double-exponential quadrature (`QuadratureEngine.tanh_sinh_quadrature`, `math_engine.tanhSinhQuadrature`).
 
-**Theorem 3 (Newton Binomial Expansion Equivalence and Arbitrary-Precision Guardrails).** For all $x, y \in \mathbb{R}$ and $n \in \mathbb{N}_0$, the synchronized alternating series equals the direct binomial power:
+**Theorem 3 (Newton Binomial Expansion Equivalence and Arbitrary-Precision Guardrails).** For all $x, y \in \mathbb{R}$ and $`n \in \mathbb{N}_0`$, the synchronized alternating series equals the direct binomial power:
 
 $$(x - y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k \tag{3}$$
 
-Negative integer exponents ($n < 0$, $x \neq y$) evaluate via reciprocal expansion $(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)$. Generalized fractional or complex exponents $\alpha $\in $\mathbb{C}$ ($\lvert y / x $\rvert < 1$) expand through falling factorials $($\alpha)_k$ = $\prod_{j=0}^{k-1}($\alpha - j)$:
+Negative integer exponents ($n < 0$, $x \neq y$) evaluate via reciprocal expansion $`(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)`$. Generalized fractional or complex exponents $\alpha \in \mathbb{C}$ ($\lvert y / x \rvert < 1$) expand through falling factorials $`(\alpha)_k = \prod_{j=0}^{k-1}(\alpha - j)`$:
 
 $$(x - y)^{\alpha} = x^{\alpha} \sum_{k=0}^{\infty} \frac{(-1)^k (\alpha)_k}{k!} \left( \frac{y}{x} \right)^k$$
 
@@ -111,7 +111,7 @@ $$\frac{\partial}{\partial x} \left[ (x - y)^n \right] = n (x - y)^{n-1} = \sum_
 
 On the canonical benchmark $(x = 7, y = 2, n = 3)$, both closed-form and series operators yield $-3(7 - 2)^2 = -75.0$ (`SamuelProofEngine.verify_theorem_4_partial_derivative`).
 
-**Theorem 5 (Pointwise Rational Invariant and Asymptotic Limit Ratio).** For $`A = \int x^x \, \mathrm{d}x`$ and nonzero derivative $B = \frac{\partial S}{\partial y}$, algebraic elimination reduces $\frac{AB - A}{B} \to A - \frac{A}{B}$ and cancels $A$ to recover $S(x, y, n) = (x - y)^n$ with pointwise ratio $R_{\text{Samuel}}(x_0, y, n) / (x_0 - y)^n = 1.0000000$ at any non-singular center $x_0 \neq y$. Furthermore, normalized asymptotic scaling with $y / x$ prevents IEEE 754 overflow and preserves unity in the limit:
+**Theorem 5 (Pointwise Rational Invariant and Asymptotic Limit Ratio).** For $`A = \int x^x \, \mathrm{d}x`$ and nonzero derivative $B = \frac{\partial S}{\partial y}$, algebraic elimination reduces $\frac{AB - A}{B} \to A - \frac{A}{B}$ and cancels $A$ to recover $S(x, y, n) = (x - y)^n$ with pointwise ratio $`R_{\text{Samuel}}(x_0, y, n) / (x_0 - y)^n = 1.0000000`$ at any non-singular center $`x_0 \neq y`$. Furthermore, normalized asymptotic scaling with $y / x$ prevents IEEE 754 overflow and preserves unity in the limit:
 
 $$\lim_{x \to \infty} \frac{(x - y)^n}{x^n} = 1.0000000 \tag{5}$$
 
@@ -119,17 +119,19 @@ In 3-DOF robotics dynamics (`src/js/core/kinematics.js` line 60, `paper/paper.te
 
 $$\tau = \tau_0 e^{-(x - y)^n / \lambda} \tag{6}$$
 
-In the RPU 4.0 hybrid parking barrier controller (`parking-system/firmware/include/rpu_safety.h`, `main.cpp` lines 59–90), the regularised dynamic safety hold time $T(r)$ eliminates stationary-vehicle division by zero ($v \to 0^+$) via an analytical lower ratio floor $r_{\min}$:
+In the RPU 4.0 hybrid parking barrier controller (`parking-system/firmware/include/rpu_safety.h`, `main.cpp` lines 59–90), the regularised dynamic safety hold time $T(r)$ eliminates stationary-vehicle division by zero ($v \to 0^+$) via an analytical lower ratio floor $`r_{\min}`$:
 
-$$T(r) = T_{\text{base}} \left[ 1 + \alpha r^{-\gamma} \right], \quad r = \min\left( 1, \max\left( r_{\min}, \frac{v}{v_{\max}} \right) \right), \quad r_{\min} = \left( \frac{\alpha}{T_{\max} / T_{\text{base}} - 1} \right)^{1 / \gamma}$$
+```math
+T(r) = T_{\text{base}} \left[ 1 + \alpha r^{-\gamma} \right], \quad r = \min\left( 1, \max\left( r_{\min}, \frac{v}{v_{\max}} \right) \right), \quad r_{\min} = \left( \frac{\alpha}{T_{\max} / T_{\text{base}} - 1} \right)^{1 / \gamma}
+```
 
-with hardware-calibrated constants $T_{\text{base}} = 800\text{ ms}$, $\alpha = 0.45$, $\gamma = 1.87$, $v_{\max} = 5.556\text{ m/s}$ ($20\text{ km/h}$), $T_{\max} = 6000\text{ ms}$, and $r_{\min} \approx 0.239327$.
+with hardware-calibrated constants $`T_{\text{base}} = 800\text{ ms}`$, $\alpha = 0.45$, $\gamma = 1.87$, $`v_{\max} = 5.556\text{ m/s}`$ ($20\text{ km/h}$), $`T_{\max} = 6000\text{ ms}`$, and $`r_{\min} \approx 0.239327`$.
 
 ### *B. Technical Calculus Audit (Heuristic Anomalies vs. Formal Resolutions)*
 
 <div align="center">
 
-**TABLE I**
+**TABLE I**<br />
 **TECHNICAL CALCULUS AUDIT: HEURISTIC ANOMALIES VS. FORMAL RESOLUTIONS**
 
 </div>
@@ -138,9 +140,9 @@ with hardware-calibrated constants $T_{\text{base}} = 800\text{ ms}$, $\alpha = 
 | :--- | :--- | :--- | :--- | :--- |
 | **A-01** | Unassociated temporal differentiation $\frac{\partial S}{\partial t}$ | $t \notin \mathrm{vars}(S) \implies \frac{\partial S}{\partial t} \equiv 0$, yielding `0/0` or `(-A)/0` | Active-variable substitution $\left( \frac{\partial}{\partial y}, \frac{\partial}{\partial x} \right)$ and factor cancellation (**Theorem 1 & 4**) | `SamuelProofEngine.verify_theorem_1_singularity_elimination` |
 | **A-02** | Non-elementary self-exponential integrand $`\int x^x \, \mathrm{d}x`$ | No finite elementary antiderivative (Liouville, 1833) | 18-panel geometrically graded 16-point Gauss-Legendre ($r = 0.15$) + *Sophomore's Dream* (**Theorem 2**) | `QuadratureEngine.gauss_legendre_16`, `app.gl16Graded` |
-| **A-03** | Summation index desynchronization and static exponent | $\sum_{i=k}^{n} \binom{n}{i} x^{k-n} (-1)^k y^k$ repeats static terms $(n - k + 1)$ times | Synchronized running index $k \in [0, n]$ with exponent $x^{n-k}$ (**Theorem 3**) | `evaluateNewtonBinomial`, `math_engine.js` |
+| **A-03** | Summation index desynchronization and static exponent | $`\sum_{i=k}^{n} \binom{n}{i} x^{k-n} (-1)^k y^k`$ repeats static terms $(n - k + 1)$ times | Synchronized running index $k \in [0, n]$ with exponent $x^{n-k}$ (**Theorem 3**) | `evaluateNewtonBinomial`, `math_engine.js` |
 | **A-04** | IEEE 754 catastrophic cancellation and overflow | Precision loss when $(n+1)(\lvert x \rvert + \lvert y \rvert)^n / \lvert x - y \rvert^n > 10^3$ or $n > 50$ | Dynamic handoff to exact `BigInt` and 60–100 digit `Decimal` arithmetic | `evaluateNewtonBinomialBigInt`, `ArbitraryPrecisionEngine` |
-| **A-05** | Stationary-vehicle barrier singularity ($v \to 0^+$) | Unbounded hold $T(r) = T_{\text{base}} \left[ 1 + \alpha r^{-\gamma} \right] \to \infty$ | Clamped floor $r_{\min} \approx 0.239327$ capping hold at $T_{\max} = 6000\text{ ms}$ | `parking-system/firmware/include/rpu_safety.h` |
+| **A-05** | Stationary-vehicle barrier singularity ($v \to 0^+$) | Unbounded hold $`T(r) = T_{\text{base}} \left[ 1 + \alpha r^{-\gamma} \right] \to \infty`$ | Clamped floor $`r_{\min} \approx 0.239327`$ capping hold at $`T_{\max} = 6000\text{ ms}`$ | `parking-system/firmware/include/rpu_safety.h` |
 
 ### *C. Convergence and IEEE 754 / Arbitrary-Precision Guardrails*
 
@@ -154,14 +156,14 @@ The five physical release deliverables are verified directly on disk in the repo
 
 <div align="center">
 
-**TABLE II**
+**TABLE II**<br />
 **FIVE CORE RELEASE ASSETS MATRIX (LIVE DISK BYTE SIZES)**
 
 </div>
 
 | Asset File | Role / Format | Exact Disk Size (Bytes) | Human-Readable Size | Build Source & Operational Notes |
 | :--- | :--- | ---: | :--- | :--- |
-| `Rumus Perpangkatan Universal 4.0.pdf` | IEEEtran Open Research Manuscript (PDF) | `227,816` | `227.8 KB` (`222.5 KiB`) | Generated by `build_ieee_pdf.py`; two-column camera-ready layout |
+| `Rumus Perpangkatan Universal 4.0.pdf` | Primary Open Research Manuscript (PDF) | `227,816` | `227.8 KB` (`222.5 KiB`) | Primary 2-page mathematical manuscript synced with `Rumus Perpangkatan Universal 4.0.docx`; companion IEEEtran generator in `build_ieee_pdf.py` |
 | `Rumus Perpangkatan Universal 4.0.docx` | Authentic Word Manuscript (OOXML) | `17,460` | `17.5 KB` (`17.1 KiB`) | Primary authored manuscript |
 | `SamuelAI.exe` | Windows *Bare-Metal* Host & Primary Gateway | `1,810,432` | `1.81 MB` (`1.73 MiB`) | Compiled from `Program.cs` via `build_samuelai.rsp`; routes to `/` |
 | `ExponentialEnergy.exe` | Windows Dedicated Smart Grid Engine | `1,810,432` | `1.81 MB` (`1.73 MiB`) | Compiled from `Program.cs` via `build_exponentialenergy.rsp`; routes to `/#energy-dashboard` |
@@ -235,7 +237,7 @@ Each architectural pillar below maps directly to verified source symbols and lin
 
 <div align="center">
 
-**TABLE III**
+**TABLE III**<br />
 **TWELVE ARCHITECTURAL PILLARS TRACEABILITY SUMMARY**
 
 </div>
@@ -263,7 +265,7 @@ Each architectural pillar below maps directly to verified source symbols and lin
 
 <div align="center">
 
-**TABLE IV**
+**TABLE IV**<br />
 **COMPUTATIONAL PERFORMANCE AND PRECISION BENCHMARKS**
 
 </div>
@@ -280,7 +282,7 @@ Each architectural pillar below maps directly to verified source symbols and lin
 
 <div align="center">
 
-**TABLE V**
+**TABLE V**<br />
 **FIVE CANONICAL EMPIRICAL TEST CASES AND BOUNDARY INVARIANTS**
 
 </div>
@@ -456,7 +458,7 @@ All eight verification suites below were executed directly against the repositor
 
 <div align="center">
 
-**TABLE VI**
+**TABLE VI**<br />
 **8-SUITE ZERO-REGRESSION QA VERIFICATION MATRIX (OBSERVED RESULTS)**
 
 </div>
