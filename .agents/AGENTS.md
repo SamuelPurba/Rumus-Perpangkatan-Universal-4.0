@@ -57,7 +57,7 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
 
 4. **Complete 5-Asset Physical Download Matrix (No Hardcoded Stale Byte Counts)**:
    - Always cover all 5 core release assets: `Rumus Perpangkatan Universal 4.0.pdf`, `Rumus Perpangkatan Universal 4.0.docx`, `SamuelAI.exe`, `ExponentialEnergy.exe`, and `SamuelAI.app` (`SamuelAI-macOS.zip`).
-   - Read live byte sizes and SHA-256 hashes from disk by default; if the user explicitly specifies verbatim figures without disk recomputation, honor the user's explicit instruction.
+   - Always report live observed byte sizes directly from disk (never stale hardcoded counts and never unverified numbers); include SHA-256 hashes only when hash computation is permitted, and omit SHA-256 hashes cleanly when script-based hashing is restricted or omitted.
 
 5. **Kebijakan Anti-Sitasi Fiktif (No Unpublished BibTeX) & Atribusi Riset Terbuka**:
    - **DILARANG** menyertakan blok BibTeX (`@article{...}`) fiktif atau klaim nomor volume, nomor terbitan, atau rentang halaman dari jurnal berkala komersial yang belum terbit secara sah.
@@ -77,7 +77,13 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
    - Hindari klise pengantar AI generik (*"Dalam era modern/digital saat ini..."*, *"Mari kita telaah..."*, *"Menyelami lebih dalam..."*, *"Secara keseluruhan..."*, *"Berikut adalah..."*); gunakan deduksi matematis langsung, tegas, berwibawa, serta sertakan panduan ringkas yang mudah dipahami masyarakat luas demi kemajuan Robotika dan Kecerdasan Buatan Indonesia.
 
 7. **Sinkronisasi PDF-ke-README Berformat Scopus Q1 / IEEE Transactions**:
-   - Gunakan tata letak formal (`I.`, `II.`, ...; `*A.*`, `*B.*`; `\tag{1}`...; `TABLE I`...; bilingual *Abstract—* / *Index Terms—*; biografi penulis; atribusi riset terbuka tanpa BibTeX fiktif). Ikuti runbook lengkap di `.agents/skills/rumus-perpangkatan-universal-4/SKILL.md` §VI–§VII, dengan menghormati *override* cakupan eksplisit dari pengguna (mis. audit rubrik saja atau angka *verbatim*).
+   - Gunakan tata letak formal (`I.`, `II.`, ...; `*A.*`, `*B.*`; `\tag{1}`...; `TABLE I`...; bilingual *Abstract—* / *Index Terms—*; biografi penulis; atribusi riset terbuka tanpa BibTeX fiktif). Ikuti runbook lengkap di `.agents/skills/rumus-perpangkatan-universal-4/SKILL.md` §VI–§VII.
+
+8. **Clean-Room Authoring, Direct Verification, Scope Isolation & Empirical Truthfulness**:
+   - **Clean-Room Authoring**: Author `README.md` directly from first-principles calculus and live repository sources instead of recycling stale prose or boilerplate.
+   - **Direct Inspection**: Directly verify table column symmetry, balanced KaTeX/LaTeX delimiters, EYD V / KBBI spelling, and zero `@article` BibTeX without relying solely on automated formatting scripts.
+   - **Single-Target Scope Isolation**: On `README.md`-only tasks, modify no other repository files and revert `parking-system/backend/members.json` / `logs.json` immediately after `test_apb.js` so `git status` shows only `README.md`.
+   - **Empirical Truthfulness**: Never report QA pass counts or asset byte sizes without executing the checks and reading live disk sizes in the current session (honoring explicit user-override scopes when stated).
 
 ---
 

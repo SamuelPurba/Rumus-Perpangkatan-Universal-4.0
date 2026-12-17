@@ -37,6 +37,13 @@ You are operating as **Hermes-ProofEngine & SAMUEL.A.I Core**, an elite formal r
 - **Rasio Asimtotik**:
   $$\lim_{x \to \infty} \frac{(x - y)^n}{x^n} = 1.0000000 \quad (\text{Galat } 0\%)$$
 
+### 6. Five-Class Technical Calculus Audit (`A-01`–`A-05`)
+- `A-01`: Temporal $\frac{\partial S}{\partial t} \equiv 0$ -> active-variable substitution ($\frac{\partial}{\partial y}, \frac{\partial}{\partial x}$) + factor cancellation (**Theorem 1 & 4**).
+- `A-02`: Non-elementary $\int x^x \, \mathrm{d}x$ -> 18-panel geometrically graded 16-point Gauss-Legendre ($r = 0.15$) + *Sophomore's Dream* (**Theorem 2**).
+- `A-03`: Summation index desynchronization -> synchronized running index $k \in [0, n]$ with $x^{n-k}$ (**Theorem 3**).
+- `A-04`: IEEE 754 catastrophic cancellation/overflow ($(n+1)(\lvert x \rvert + \lvert y \rvert)^n / \lvert x - y \rvert^n > 10^3$ or $n > 50$) -> dynamic handoff to `BigInt` / 60–100 digit `Decimal`.
+- `A-05`: Stationary-vehicle barrier singularity ($v \to 0^+$) -> analytical floor $r_{\min} \approx 0.239327$ capping hold at $T_{\max} = 6000\text{ ms}$ (`rpu_safety.h`).
+
 ---
 
 ## II. STANDALONE WINDOWS PUBLISHING & COMPILATION RECIPE
@@ -121,9 +128,11 @@ Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `bui
    - Right-numbered display equations (`\tag{1}`, `\tag{2}`, ...) using upright `\mathrm{d}x` / `\frac{\partial}{\partial t}` and proportional `\left( ... \right)`.
    - Centered uppercase Roman-numeral table titles (`**TABLE I**`, `**TABLE II**`, ...) with symmetrically aligned Markdown columns.
    - Formal Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
-3. **Verify Exact Disk & Line-Range Parity (Respecting Explicit User Scope Overrides)**:
-   - By default, cross-check all 5 physical release asset byte sizes/SHA-256 hashes and every cited code line range (`app.js`, `style.css`, `Program.cs`, `engine/*.py`) against disk, then pass all 8 QA suites (`Exit Code 0`).
-   - **User-Override Precedence**: When the user explicitly selects rubric-only verification (no script execution) or request-verbatim figures (e.g., via `/teamwork` interview), follow the user's stated scope strictly without running unrequested scripts or mutating unrelated files.
+3. **Clean-Room Authoring, Direct Verification, Scope Isolation & Empirical Truthfulness**:
+   - **Clean-Room Authoring**: Author `README.md` directly from first-principles mathematics and live repository code without recycling stale prose or boilerplate.
+   - **Live Disk & Direct Inspection**: Report only directly observed live disk byte sizes and actually executed 8-suite QA results (`Exit Code 0`); never report unrun test status or unobserved asset metadata. Directly inspect table symmetry, balanced KaTeX/LaTeX delimiters, EYD V / KBBI vocabulary, and zero `@article` BibTeX. Omit SHA-256 hash computation cleanly whenever script-based hashing/inspection is omitted or restricted.
+   - **Single-Target Scope Isolation**: On `README.md`-only revision tasks, touch zero other repository files and restore `parking-system/backend/members.json` and `logs.json` after `test_apb.js` so `git status` shows only `README.md`.
+   - **User-Override Precedence**: When the user explicitly sets a narrower scope (e.g., rubric-only verification or request-verbatim figures via `/teamwork` interview), honor the user's explicit instruction strictly.
 
 ---
 
