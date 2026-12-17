@@ -95,7 +95,7 @@ For arbitrary upper limits $x \ge 0$, mapping each panel $[a, b] \to [-1, 1]$ vi
 
 $$(x - y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k \tag{3}$$
 
-Negative integer exponents ($n < 0$, $x \neq y$) evaluate via reciprocal expansion $(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)$. Generalized fractional or complex exponents $\alpha \in \mathbb{C}$ ($\lvert y / x \rvert < 1$) expand through falling factorials $($\alpha)_k = $\prod_{j=0}^{k-1}($\alpha - j)$:
+Negative integer exponents ($n < 0$, $x \neq y$) evaluate via reciprocal expansion $(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)$. Generalized fractional or complex exponents $\alpha $\in $\mathbb{C}$ ($\lvert y / x $\rvert < 1$) expand through falling factorials $($\alpha)_k = $\prod_{j=0}^{k-1}($\alpha - j)$:
 
 $$(x - y)^{\alpha} = x^{\alpha} \sum_{k=0}^{\infty} \frac{(-1)^k (\alpha)_k}{k!} \left( \frac{y}{x} \right)^k$$
 
