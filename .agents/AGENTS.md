@@ -65,7 +65,7 @@ Whenever authoring, refactoring, or presenting author profiles and research repo
      - **Peneliti Utama**: Samuel Hasiholan Omega Purba, S. Tr. T.
      - **Afiliasi**: Program Studi Teknik Robotika dan Kecerdasan Buatan, Departemen Teknik Elektro, Politeknik Negeri Batam | Founder & Principal Research Architect, BeruangLaut.ID
      - **Penanda Persisten Resmi**: ORCID `0009-0003-8271-9214` (https://orcid.org/0009-0003-8271-9214)
-     - **Naskah Autentik**: `Rumus Perpangkatan Universal 4.0.docx` dan `Rumus Perpangkatan Universal 4.0.pdf`
+     - **Naskah Autentik**: `Rumus Perpangkatan Universal 4.0.docx`, `Rumus Perpangkatan Universal 4.0.pdf`, dan `Panduan_Lengkap_Hybrid_Parking.pdf` (implementasi tersedia di `parking-system/`; PDF terpisah tidak dibundel di disk lokal)
      - **Hak Cipta & Lisensi**: Lisensi MIT © 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
    - **Dedikasi & Semangat Riset Wajib**:
      > *"Melawan kemiskinan dengan pendidikan, melawan pemerintah korup penindas rakyat Indonesia dengan pengetahuan."*
