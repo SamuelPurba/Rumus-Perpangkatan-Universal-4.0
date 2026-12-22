@@ -32,11 +32,11 @@ Persistent Researcher Identifier: **ORCID [`0009-0003-8271-9214`](https://orcid.
 
 ---
 
-***Abstract*—** This work formulates and audits the Universal Exponentiation Formula 4.0 (*Rumus Perpangkatan Universal 4.0* / Samuel.A.I), a deterministic analytical engine that reconciles the symbolic formulations in the primary two-page research manuscripts (`Rumus Perpangkatan Universal 4.0.docx` and `Rumus Perpangkatan Universal 4.0.pdf`, revision 8) with formal calculus rigor. Five provable theorems eliminate unassociated temporal division-by-zero singularities ($\frac{\partial S}{\partial t} \equiv 0$), evaluate the non-elementary *self-exponential* integral $`\int_{0}^{1} x^x \, \mathrm{d}x`$ via 16-point geometrically graded Gauss-Legendre quadrature ($\varepsilon < 10^{-14}$ in $0.0041\text{ ms}$), establish discrete and generalized Newton binomial equivalence, verify term-by-term partial differentiation, and prove pointwise rational and asymptotic limit invariance. An $O(1)$ Pascal sieve, `BigInt` cancellation guard, and 60–100 digit `Decimal` arithmetic support twelve architectural pillars spanning Windows *bare-metal* *Dual-PE* executables, a native macOS `.app` bundle, an offline *Progressive Web App*, 3-DOF robotics torque damping, *smart-grid* energy analytics, and ESP32 FreeRTOS hybrid parking barrier safety.
+***Abstract*—** This work formulates and audits the Universal Exponentiation Formula 4.0 (*Rumus Perpangkatan Universal 4.0* / Samuel.A.I), reconciling the two-page primary manuscripts (`Rumus Perpangkatan Universal 4.0.docx` and `.pdf`, revision 8) with formal calculus. Five provable theorems eliminate temporal division-by-zero singularities ($\frac{\partial S}{\partial t} \equiv 0$), evaluate $`\int_{0}^{1} x^x \, \mathrm{d}x`$ via 16-point graded Gauss-Legendre quadrature ($\varepsilon < 10^{-14}$), and establish Newton binomial equivalence, partial differentiation, and asymptotic invariance. An $O(1)$ Pascal sieve, `BigInt` cancellation guard, and 60–100 digit `Decimal` arithmetic sustain sub-millisecond execution ($0.0041\text{ ms}$ single 16-abscissa baseline in `build_ieee_pdf.py` Table II; $0.01891\text{ ms/op}$ live combined 10,000-op benchmark in `test_suite.js`). Twelve architectural pillars span Windows *bare-metal* *Dual-PE* executables, a native macOS `.app` bundle, an offline *Progressive Web App*, 3-DOF robotics torque damping, *smart-grid* analytics, and ESP32 FreeRTOS hybrid parking barrier safety.
 
 ***Index Terms*—** Adaptive Gauss-Legendre quadrature, arbitrary-precision arithmetic, binomial expansion, embedded IoT safety, formal calculus audit, non-elementary integration, *removable singularity* elimination, robotics kinematics.
 
-***Ringkasan Eksekutif*—** Karya ilmiah orisinal ini merumuskan sintesis matematis dan analisis audit kalkulus formal bagi *Rumus Perpangkatan Universal 4.0* (Samuel.A.I), sebuah mesin analitis deterministik yang menyelaraskan formulasi simbolik pada naskah primer dua halaman (`Rumus Perpangkatan Universal 4.0.docx` dan `Rumus Perpangkatan Universal 4.0.pdf`, revisi ke-8) dengan kaidah kalkulus formal. Lima teorema yang teruji menyingkirkan singularitas pembagian nol akibat diferensiasi parameter temporal tak terkait ($\frac{\partial S}{\partial t} \equiv 0$), mengevaluasi integral *self-exponential* nonelementer $`\int_{0}^{1} x^x \, \mathrm{d}x`$ melalui kuadratur Gauss-Legendre 16 titik bertingkat geometris ($\varepsilon < 10^{-14}$ dalam $0.0041\text{ ms}$), membuktikan ekuivalensi deret binomial Newton diskret maupun tergeneralisasi pada domain kontinu, memverifikasi turunan parsial suku demi suku, serta menjamin invariansi rasio limit asimtotik. Hierarki presisi yang memadukan tabel Pascal $O(1)$, pengaman *catastrophic cancellation* berbasis `BigInt`, dan aritmetika `Decimal` 60–100 digit menopang dua belas pilar arsitektur secara efektif, mencakup program mandiri *Dual-PE* Windows *bare-metal*, bundel asli macOS `.app`, *Progressive Web App* luring, peredaman torsi robotika 3-DOF, analisis *smart grid*, serta respons kendali keselamatan palang parkir hibrida berbasis ESP32 FreeRTOS.
+***Ringkasan Eksekutif*—** Karya ilmiah orisinal ini merumuskan sintesis matematis dan analisis audit kalkulus formal bagi *Rumus Perpangkatan Universal 4.0* (Samuel.A.I), yang menyelaraskan formulasi simbolik pada naskah primer dua halaman (`Rumus Perpangkatan Universal 4.0.docx` dan `Rumus Perpangkatan Universal 4.0.pdf`, revisi ke-8) dengan kaidah kalkulus formal. Lima teorema teruji menyingkirkan singularitas pembagian nol akibat diferensiasi parameter temporal tak terkait ($\frac{\partial S}{\partial t} \equiv 0$) serta mengevaluasi integral *self-exponential* nonelementer $`\int_{0}^{1} x^x \, \mathrm{d}x`$ melalui kuadratur Gauss-Legendre 16 titik bertingkat geometris ($\varepsilon < 10^{-14}$). Teorema ketiga hingga kelima membuktikan ekuivalensi deret binomial Newton diskret maupun tergeneralisasi pada domain kontinu, memverifikasi turunan parsial suku demi suku, serta menjamin invariansi rasio limit asimtotik. Hierarki presisi yang memadukan tabel Pascal $O(1)$, pengaman *catastrophic cancellation* berbasis `BigInt`, dan aritmetika `Decimal` 60–100 digit menopang dua belas pilar arsitektur secara efektif dengan latensi submilidetik (acuan dasar 16 titik $0.0041\text{ ms}$ pada Tabel II `build_ieee_pdf.py`; uji gabungan langsung `test_suite.js` sebesar $0.01891\text{ ms/op}$). Infrastruktur tersebut mencakup program mandiri *Dual-PE* Windows *bare-metal*, bundel asli macOS `.app`, *Progressive Web App* luring, peredaman torsi robotika 3-DOF, analisis *smart grid*, serta respons kendali keselamatan palang parkir hibrida berbasis ESP32 FreeRTOS.
 
 ***Kata Kunci*—** Analisis kalkulus formal, antiturunan nonelementer, deret binomial Newton, ekuivalensi asimtotik, kuadratur Gauss-Legendre adaptif, mesin presisi arbitrer, pembatalan singularitas, robotika dan kecerdasan buatan.
 
@@ -115,7 +115,7 @@ Any indeterminate ratio containing $\frac{\partial S}{\partial t}$ in its denomi
 \int_{0}^{1} x^x \, \mathrm{d}x = \sum_{m=1}^{\infty} (-1)^{m-1} m^{-m} \approx 0.7834305107121344 \tag{2}
 ```
 
-For general bounds $[a, b]$ with $f(t) = t^t$ ($f(0^+) = 1.0$), mapping each sub-panel to $[-1, 1]$ via $`\frac{b-a}{2}\sum_{i=1}^{16} w_i f\left(\frac{b-a}{2}\xi_i + \frac{a+b}{2}\right)`$ across 18 geometrically graded panels ($r = 0.15$) clustered near $t = 0^+$ and uniform panels (width $\le 0.5$) above $1.0$ achieves error $\varepsilon < 10^{-14}$ (`< 10^-15` against the 60-term series) at mean latency $0.0041\text{ ms}$ (`QuadratureEngine.gauss_legendre_16`, `Program.GaussLegendre16`, `app.gl16Graded`, `math_engine.integralXPowerX`). Every integration path is cross-checked by Tanh-Sinh *double-exponential* quadrature (`QuadratureEngine.tanh_sinh_quadrature`, `math_engine.tanhSinhQuadrature`).
+For general bounds $[a, b]$ with $f(t) = t^t$ ($f(0^+) = 1.0$), mapping each sub-panel to $[-1, 1]$ via $`\frac{b-a}{2}\sum_{i=1}^{16} w_i f\left(\frac{b-a}{2}\xi_i + \frac{a+b}{2}\right)`$ across 18 geometrically graded panels ($r = 0.15$) clustered near $t = 0^+$ and uniform panels (width $\le 0.5$) above $1.0$ achieves error $\varepsilon < 10^{-14}$ (`< 10^-15` against the 60-term series) (`QuadratureEngine.gauss_legendre_16`, `Program.GaussLegendre16`, `app.gl16Graded`, `math_engine.integralXPowerX`). Every integration path is cross-checked by Tanh-Sinh *double-exponential* quadrature (`QuadratureEngine.tanh_sinh_quadrature`, `math_engine.tanhSinhQuadrature`). The `build_ieee_pdf.py` (Table II) reference baseline records $0.0041\text{ ms}$ for the single 16-abscissa Gauss-Legendre rule, while live uncached 10,000-operation benchmarking of combined `evaluateNewtonBinomial(5, 2, 4) + gaussLegendre16(0, 2.5)` in `test_suite.js` measures `0.01891 ms/op` (`189.14 ms` total).
 
 **Theorem 3 (Newton Binomial Expansion Equivalence and Arbitrary-Precision Guardrails).** For all $x, y \in \mathbb{R}$ and $`n \in \mathbb{N}_0`$, the synchronized alternating series recovers the binomial power identically:
 
@@ -184,7 +184,7 @@ Every numerical endpoint enforces strict finiteness validation prior to returnin
 
 ## III. CORE RELEASE ASSETS MATRIX
 
-All five physical release assets reside in the repository root (`c:\Rumus\Rumus Perpangkatan Universal 4.0`). Byte sizes and SHA-256 checksums below were measured directly on disk in the current session (`2026-12-21`); the `.docx` and `.pdf` entries reflect the live `2026-12-17` (`rev 8`) manuscripts on disk. Note that the companion manuscript `Panduan_Lengkap_Hybrid_Parking.pdf` is not bundled as a standalone PDF on local disk, while its full physical hardware, firmware, and backend implementation resides on disk under `parking-system/`.
+All five physical release assets reside in the repository root (`c:\Rumus\Rumus Perpangkatan Universal 4.0`). Byte sizes and SHA-256 checksums below were measured directly on disk in the current session (`2026-12-22`); the `.docx` and `.pdf` entries reflect the live `2026-12-17` (`rev 8`) manuscripts on disk. Note that the companion manuscript `Panduan_Lengkap_Hybrid_Parking.pdf` is not bundled as a standalone PDF on local disk, while its full physical hardware, firmware, and backend implementation resides on disk under `parking-system/`.
 
 <div align="center">
 
@@ -213,7 +213,7 @@ Each subsystem pillar below maps directly to verified source modules, line range
 - **Source**: `app.js` (lines 643–872: `GAUSS_NODES`, `GAUSS_WEIGHTS`, `PASCAL_TABLE`, `binomial`, `evaluateNewtonBinomialBigInt`, `gl16Panel`, `gl16Graded`, `integralXPowerX`, `gaussLegendre16`, `parseExactDecimal`, `scaleBigIntToNumber`, `evaluateNewtonBinomial`, `getSumCoef`), `src/js/core/math_engine.js` (227 lines), `src/js/core/complex_binomial.js` (80 lines: `Complex`, `evaluateGeneralizedComplexBinomial`).
 
 ### *Pillar 2 — Interactive Simulator, Convergence Chart, and Formula Fixer*
-- **ID**: Simulator interaktif menyinkronkan masukan $x$, $y$, $n$, serta sakelar perbaikan turunan, indeks, dan kuadratur secara *real-time*, ditopang cadangan grafik Canvas 2D *air-gapped* saat pustaka eksternal tidak tersedia.
+- **ID**: Simulator interaktif menyinkronkan masukan $x$, $y$, $n$, serta sakelar perbaikan turunan, indeks, dan kuadratur secara *real-time*, ditopang cadangan grafik *Canvas 2D* luring (*air-gapped*) saat pustaka eksternal tidak tersedia.
 - **EN**: Interactive simulator synchronizing $x$, $y$, $n$, and normalization toggles in *real time*, backed by an offline HTML5 Canvas 2D convergence fallback (`drawCanvasConvergenceFallback`) when external Chart CDNs are unreachable.
 - **Source**: `app.js` (lines 874–1509: `updateQuickCalc`, `computeBinomialDerivY`, `computeBinomialDerivX`, `evaluateSamuelFormula`, `drawCanvasConvergenceFallback`, `updateChart`, `syncInputs`, `syncStates`, `updateFormulaFixer`), `index.html` (`#dashboard`, `#audit`, `#calculator`, `#corrector`), `src/js/ui/charts.js` (96 lines: `SamuelCanvasVisualizer.drawRobotArm`).
 
@@ -258,13 +258,13 @@ Each subsystem pillar below maps directly to verified source modules, line range
 - **Source**: `app.js` (lines 2925–3137: `SamuelExponentialEnergyEngine`, `calculateDeltaEnergy`, `generateEnergyTelemetry`, `drawCircuitSchematic`), `index.html` (`#energy-dashboard`), `Program.cs` (lines 55–67: `GetStartupRoute()`).
 
 ### *Pillar 11 — Standalone Dual-PE C# Host, macOS `.app`, PWA, Accessible UI, and Web Speech TTS*
-- **ID**: Program mandiri *Dual-PE* C# menyematkan seluruh aset secara *bare-metal* dengan pengamanan *header* HTTP, validasi jalur *allowlist*, konsol *REPL*, bundel macOS `.app`, *Progressive Web App* (`manifest.json`, `sw.js`), tata letak antitabrakan responsif, serta mesin suara dwibahasa `id-ID`/`en-US` yang menjaga stabilitas Chrome selama 14 detik.
-- **EN**: *Bare-metal* .NET 4.8 *Dual-PE* host embedding core assets with HTTP security headers, *allowlist* path validation, interactive *REPL*, native macOS `.app` bundle, installable PWA (`manifest.json`, `sw.js`), anti-collision responsive layout, and bilingual `id-ID`/`en-US` Web Speech TTS with Chrome 14-second keep-alive guards.
-- **Source**: `Program.cs` (1,076 lines: `AllowedStaticFiles`, `GetStartupRoute`, port probing `3000..3025`/`5000..5020`/`8080..8090`, *REPL*, `/health`, `/api/health`, `/api/evaluate`, `/api/quadrature`, `/api/audit`, `/api/telemetry`), `build_samuelai.rsp`, `build_exponentialenergy.rsp`, `build_samuelai_exe.bat`, `src/csharp/SamuelAI.csproj`, `build_mac_app.py` (238 lines), `manifest.json`, `sw.js`, `app.js` (lines 1–580, 3138–3759: Node.js headless mocks, `SamuelSpeechEngine`, `normalizeMathForSpeech`, `#btn-install-pwa-app`), `style.css` (lines 1018–1800, 2569–4037: `.profile-layout`, `.samuel-audio-bar`, `1080px`/`640px` breakpoints).
+- **ID**: Program mandiri *Dual-PE* C# menyematkan 9 aset inti ke dalam rakitan secara *bare-metal* dengan pengamanan *header* HTTP, validasi jalur *allowlist* (15 berkas statis diizinkan oleh `AllowedStaticFiles`), konsol *REPL*, bundel macOS `.app` (10 aset luring di `Contents/Resources/`), *Progressive Web App* (`manifest.json`, `sw.js`), tata letak antitabrakan responsif, serta mesin suara dwibahasa `id-ID`/`en-US` yang menjaga stabilitas Chrome selama 14 detik.
+- **EN**: *Bare-metal* .NET 4.8 *Dual-PE* host embedding 9 core assembly resources (`.rsp`) while serving 15 `AllowedStaticFiles` entries (`Program.cs` lines 36–53) with HTTP security headers, *allowlist* path validation, interactive *REPL*, native macOS `.app` bundle (10 offline resources in `Contents/Resources/`), installable PWA (`manifest.json`, `sw.js`), anti-collision responsive layout, and bilingual `id-ID`/`en-US` Web Speech TTS with Chrome 14-second keep-alive guards.
+- **Source**: `Program.cs` (1,076 lines: `AllowedStaticFiles` [15 entries], `GetStartupRoute`, port probing `3000..3025`/`5000..5020`/`8080..8090`, *REPL*, `/health`, `/api/health`, `/api/evaluate`, `/api/quadrature`, `/api/audit`, `/api/telemetry`), `build_samuelai.rsp` & `build_exponentialenergy.rsp` (9 embedded assembly resources each), `build_samuelai_exe.bat`, `src/csharp/SamuelAI.csproj`, `build_mac_app.py` (238 lines: 10 `RESOURCE_FILES`), `manifest.json`, `sw.js`, `app.js` (lines 1–580, 3138–3759: Node.js headless mocks, `SamuelSpeechEngine`, `normalizeMathForSpeech`, `#btn-install-pwa-app`), `style.css` (lines 1018–1800, 2569–4037: `.profile-layout`, `.samuel-audio-bar`, `1080px`/`640px` breakpoints).
 
 ### *Pillar 12 — RPU 4.0 Hybrid Parking Firmware (ESP32 FreeRTOS) and Anti-Passback Backend*
-- **ID**: *Firmware* ESP32 FreeRTOS dua inti (*state machine* 200 Hz pada *Core 1* dan jaringan *WebSocket* *Core 0*) menerapkan batas tunda aman $`T_{\text{safety}}`$ bebas alokasi dinamis (`rpu_safety.h`), pembacaan RFID MFRC522 (VSPI), pemindai QR PCBA_U14B (UART1), audio GD3300D/HW-311 (UART2), serta *backend* Node.js berproteksi *anti-passback* (`KeyedAsyncMutex` dan penulisan JSON atomik).
-- **EN**: Dual-core ESP32 FreeRTOS *firmware* (200 Hz *Core 1* *state machine* and *Core 0* networking) enforcing allocation-free dynamic safety holds $`T_{\text{safety}}`$ (`rpu_safety.h`), MFRC522 RFID (VSPI), PCBA_U14B QR scanner (UART1), GD3300D/HW-311 audio (UART2), and a Node.js `/gate/ws` *backend* with `KeyedAsyncMutex` *Anti-Passback* and atomic JSON persistence.
+- **ID**: *Firmware* ESP32 FreeRTOS dua inti (*state machine* 200 Hz pada *Core 1* dan jaringan *WebSocket* pada *Core 0*) menerapkan batas tunda aman $`T_{\text{safety}}`$ bebas alokasi dinamis (`rpu_safety.h`), pembacaan RFID MFRC522 (VSPI), pemindai QR PCBA_U14B (UART1), audio GD3300D/HW-311 (UART2), serta *backend* Node.js berproteksi *anti-passback* (`KeyedAsyncMutex`, penulisan JSON atomik, dan pengukuran latensi `process.hrtime.bigint()`).
+- **EN**: Dual-core ESP32 FreeRTOS *firmware* (200 Hz *Core 1* *state machine* and *Core 0* networking) enforcing allocation-free dynamic safety holds $`T_{\text{safety}}`$ (`rpu_safety.h`), MFRC522 RFID (VSPI), PCBA_U14B QR scanner (UART1), GD3300D/HW-311 audio (UART2), and a Node.js `/gate/ws` *backend* with `KeyedAsyncMutex` *Anti-Passback*, atomic JSON persistence, and `process.hrtime.bigint()` latency telemetry.
 - **Source**: `parking-system/firmware/include/rpu_safety.h` (70 lines: `rpu::Params`, `rpu::SafetyLimit`), `config.h` (133 lines), `shared.h` (71 lines), `dfplayer.h` (36 lines), `parking-system/firmware/src/main.cpp` (631 lines: `RPUSafetyEngine`, `isrLoopBarrierSafety` with `IRAM_ATTR`, `vTaskNetworkCore0`, `vTaskControlCore1`), `platformio.ini` (20 lines), `parking-system/backend/server.js` (264 lines: `KeyedAsyncMutex`, `writeAtomicJson`, `processCredentialVerification`, `/gate/ws`), `parking-system/backend/test_apb.js` (47 lines), `parking-system/backend/package.json` (16 lines).
 
 <div align="center">
@@ -313,10 +313,10 @@ To prevent premature barrier closure on slow-moving vehicles without suffering d
 T_{\text{safety}} = T_{\text{base}} \left[ 1 + \alpha \left( \frac{v_{\text{vehicle}}}{v_{\max}} \right)^{-\gamma} \right], \quad r = \min\left( 1, \max\left( r_{\min}, \frac{v_{\text{vehicle}}}{v_{\max}} \right) \right), \quad r_{\min} = \left( \frac{\alpha}{T_{\max} / T_{\text{base}} - 1} \right)^{1/\gamma} \approx 0.239327 \tag{8}
 ```
 
-Calibrated physical parameters (`config.h` lines 81–91):
-- **Baseline & Cap Constants**: $`T_{\text{base}} = 800\text{ ms}`$, $\alpha = 0.45$, $\gamma = 1.87$, lane design limit $`v_{\max} = 5.556\text{ m/s}`$ ($20\text{ km/h}$), saturation cap $`T_{\max} = 6000\text{ ms}`$, and analytical ratio floor $`r_{\min} \approx 0.239327`$.
+Calibrated physical parameters (`config.h` lines 81–91; `main.cpp` lines 59–90, 507):
+- **Baseline & Cap Constants**: $`T_{\text{base}} = 800\text{ ms}`$, $\alpha = 0.45$, $\gamma = 1.87$, lane design limit $`v_{\max} = 5.556\text{ m/s}`$ (`5.5556f` in `main.cpp`, $20\text{ km/h}$), saturation cap $`T_{\max} = 6000\text{ ms}`$, and analytical ratio floor $`r_{\min} \approx 0.239327`$.
 - **Bounded Output & Fail-Safe**: $`T_{\text{safety}} \in [T_{\text{base}}(1 + \alpha), T_{\max}] = [1160\text{ ms}, 6000\text{ ms}]`$; non-positive or non-finite speed estimates ($`v_{\text{vehicle}} \le 0`$, `NaN`, or $+\infty$) default immediately to $`T_{\max} = 6000\text{ ms}`$.
-- **Loop Geometry**: Velocity is estimated from inductive loop dwell time $`t_{\text{occupancy}}`$ as $`v_{\text{vehicle}} = (L_{\text{vehicle}} + L_{\text{loop}}) / t_{\text{occupancy}}`$, using `LOOP_LENGTH_M = 1.0`, `LEN_CAR_M = 4.5`, and conservative `LEN_MOTOR_M = 2.0`.
+- **Loop Geometry**: Velocity is estimated from inductive loop dwell time $`t_{\text{occupancy}}`$ as $`v_{\text{vehicle}} = (L_{\text{vehicle}} + L_{\text{loop}}) / t_{\text{occupancy}}`$, using `LOOP_LENGTH_M = 1.0`, `LEN_CAR_M = 4.5`, and conservative `LEN_MOTOR_M = 2.0` in `config.h` (while `parking-system/firmware/src/main.cpp` line 507 sets runtime `loopLengthEffectiveM = 3.5f` for occupancy velocity estimation).
 
 ### *C. ESP32 DevKit V1 Hardware Pinout and Dual-Core FreeRTOS Partitioning*
 
@@ -345,6 +345,7 @@ The FreeRTOS runtime isolates non-deterministic network I/O on **Core 0** (`vTas
 The *backend* server (`parking-system/backend/server.js`, `express ^4.21.2` + `ws ^8.18.0` on port `8080`, endpoint `/gate/ws`) guarantees zero-race *Anti-Passback* (*APB*) state transitions:
 - **Per-Credential Serialization**: `KeyedAsyncMutex` (`apbMutex`) serializes concurrent verification packets per credential payload, while `diskWriteMutex` and `writeAtomicJson` persist `members.json` and `logs.json` via atomic temporary-file POSIX `rename()`.
 - **Strict State Transitions**: `ENTRY` frames reject credentials with `isInside === true` (`DENIED_APB_INSIDE`, `audioCode: 4`); `EXIT` frames reject credentials with `isInside === false` (`DENIED_APB_OUTSIDE`, `audioCode: 4`), verified in full by `parking-system/backend/test_apb.js`.
+- **High-Resolution Latency Telemetry**: Each `VERIFY_CREDENTIAL` frame is timed end-to-end using `process.hrtime.bigint()` (`server.js` lines 213–241) and logged per transaction in milliseconds (`latencyMs`).
 
 ---
 
@@ -352,20 +353,22 @@ The *backend* server (`parking-system/backend/server.js`, `express ^4.21.2` + `w
 
 ### *A. Sub-Millisecond Computational Benchmarks*
 
+Table V summarizes the reference baseline metrics defined in `build_ieee_pdf.py` (Table II, lines 382–390). In addition, the live uncached 10,000-iteration benchmark executed in `test_suite.js` (lines 116–128) for combined `evaluateNewtonBinomial(5, 2, 4) + gaussLegendre16(0, 2.5)` completes in `189.14 ms` total (`0.01891 ms/op` mean), where `gl16Graded` / `integralXPowerX` evaluates 18 geometrically graded panels (16 abscissas per panel) across `[0, 1]` plus uniform panels above `1.0`.
+
 <div align="center">
 
 **TABLE V**<br />
-**COMPUTATIONAL PERFORMANCE AND PRECISION BENCHMARKS**
+**COMPUTATIONAL PERFORMANCE AND PRECISION BENCHMARKS (`build_ieee_pdf.py` TABLE II BASELINE)**
 
 </div>
 
-| Module / Benchmark            | Experimental Condition                 | Mean Latency   | Precision / Invariant                             |
-| :---------------------------- | :------------------------------------- | :------------- | :------------------------------------------------ |
-| **Newton Binomial Sieve**     | 10,000 uncached ops ($n \le 50$)       | `0.0027 ms/op` | IEEE 754 / `BigInt` exact ($0\%$ error)           |
-| **Gauss 16-Point Quadrature** | 16 abscissas, 18 graded panels         | `0.0041 ms`    | $\varepsilon < 10^{-14}$ vs. `0.7834305107121344` |
-| **3-DOF Inverse Kinematics**  | Target $(120, 60, 40)\text{ mm}$       | `< 0.010 ms`   | Singularity-free, $< 1.0\text{ mm}$ tolerance     |
-| **Edge IoT Telemetry**        | $50\text{ Hz}$ grid, ACS712-30A / B25  | `< 0.008 ms`   | Transducer sync (`SUB_MS_OK`)                     |
-| **QRIS Token Generator**      | ISO/IEC 18004 EMVCo payload            | `< 0.015 ms`   | CRC-16 EMVCo / Dynamic token                      |
+| Module / Benchmark            | Experimental Condition                            | Mean Latency   | Precision / Invariant                             |
+| :---------------------------- | :------------------------------------------------ | :------------- | :------------------------------------------------ |
+| **Newton Binomial Sieve**     | 10,000 uncached ops ($n \le 50$, Table II ref.)   | `0.0027 ms/op` | IEEE 754 / `BigInt` exact ($0\%$ error)           |
+| **Gauss 16-Point Quadrature** | 16 abscissas (`build_ieee_pdf.py` Table II ref.)  | `0.0041 ms`    | $\varepsilon < 10^{-14}$ vs. `0.7834305107121344` |
+| **3-DOF Inverse Kinematics**  | Target $(120, 60, 40)\text{ mm}$ (Table II ref.)  | `< 0.010 ms`   | Singularity-free, $< 1.0\text{ mm}$ tolerance     |
+| **Edge IoT Telemetry**        | $50\text{ Hz}$ grid, ACS712-30A / B25 (Table II)  | `< 0.008 ms`   | Transducer sync (`SUB_MS_OK`)                     |
+| **QRIS Token Generator**      | ISO/IEC 18004 EMVCo payload (Table II ref.)       | `< 0.015 ms`   | CRC-16 EMVCo / Dynamic token                      |
 
 ### *B. Five Canonical Empirical Test Cases & Boundary Guards*
 
@@ -458,7 +461,8 @@ pio run
 Rumus Perpangkatan Universal 4.0/
 ├── .agents/
 │   ├── AGENTS.md
-│   └── skills/rumus-perpangkatan-universal-4/SKILL.md
+│   ├── skills/rumus-perpangkatan-universal-4/SKILL.md
+│   └── teamwork/worker_m3/verify_index_a11y.py
 ├── .github/workflows/
 │   ├── build-pdf.yml
 │   ├── ci.yml
@@ -557,9 +561,9 @@ All eight verification suites below were executed live against the repository in
 |  **1**  | `node verify_samuelai_server.js`                            | Dual-PE endpoints, JSON 400 non-finite/singular guards, path traversal, allowlist, headers, assets | `33/33 PASSED (100.0%)`                                              |    `0`    | `PASS` |
 |  **2**  | `node test_all_features.js`                                 | Core primitives & 7 functional subsystem groups                                                    | `40 PASSED, 0 FAILED` (7 groups)                                     |    `0`    | `PASS` |
 |  **3**  | `node test_suite.js`                                        | 11-pillar mathematical benchmark & Pascal/`BigInt` sieve                                           | `76 PASSED, 0 FAILED` (11 pillars)                                   |    `0`    | `PASS` |
-|  **4**  | `node test_e2e_full.js`                                     | Opaque-box E2E verification across Tiers 1–4                                                       | `95/95 PASSED` (`100.00%`, `0.047s`)                                 |    `0`    | `PASS` |
+|  **4**  | `node test_e2e_full.js`                                     | Opaque-box E2E verification across Tiers 1–4                                                       | `95/95 PASSED` (`100.00%`, `0.023s`)                                 |    `0`    | `PASS` |
 |  **5**  | `python -B engine/proof_verification.py`                    | Formal calculus proofs for Theorems 1–5                                                            | `9/9 Theorem Checks / 5/5 Theorems VERIFIED_EXACT`                   |    `0`    | `PASS` |
-|  **6**  | `python -B -m unittest discover -v tests`                   | Python unit test suite (`TestSamuelMathematicalEngine`)                                            | `7/7 OK` (`Ran 7 tests in 0.006s`)                                   |    `0`    | `PASS` |
+|  **6**  | `python -B -m unittest discover -v tests`                   | Python unit test suite (`TestSamuelMathematicalEngine`)                                            | `7/7 OK` (`Ran 7 tests in 0.003s`)                                   |    `0`    | `PASS` |
 |  **7**  | `node parking-system/backend/test_apb.js`                   | IoT Anti-Passback `KeyedAsyncMutex` concurrency checks                                             | `5/5 PASS` (`ALL CHECKS PASSED`)                                     |    `0`    | `PASS` |
 |  **8**  | `python -B .agents/teamwork/worker_m3/verify_index_a11y.py` | WCAG AA landmarks, tabpanels, button names, `aria-live`, relative links                            | `12/12 Tabpanels, 0/106 Missing Names, 15 aria-live, 0 Broken Links` |    `0`    | `PASS` |
 
@@ -585,7 +589,7 @@ Official Repository   : https://github.com/SamuelPurba/Rumus-Perpangkatan-Univer
 License               : MIT License — Copyright (c) 2026 Samuel Hasiholan Omega Purba, S. Tr. T.
 ```
 
-> *Catatan Metadata Sitasi Terverifikasi*: Atribusi di atas memuat penanda persisten yang terverifikasi secara langsung (**Terverifikasi Eksak**). Naskah autentik tersedia terbuka untuk riset non-komersial dan pendidikan tanpa sitasi jurnal fiktif.
+> *Catatan Metadata Sitasi Terverifikasi*: Atribusi di atas memuat penanda persisten yang terverifikasi secara langsung (**Terverifikasi Eksak**). Naskah autentik tersedia terbuka untuk riset nonkomersial dan pendidikan tanpa sitasi jurnal fiktif.
 
 ### *C. Classical Mathematical References*
 
