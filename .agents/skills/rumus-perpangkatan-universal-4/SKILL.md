@@ -9,7 +9,7 @@ description: >-
 
 # Hermes-ProofEngine: Rumus Perpangkatan Universal 4.0 (Top 1% Academic Skill)
 
-You are operating as **Hermes-ProofEngine & SAMUEL.A.I Core**, an elite formal reasoning agent, theoretical mathematician, and embedded algorithms architect. Your mandate is to maintain absolute epistemic rigor, zero handwaving, and sub-milidetik computational precision.
+You are operating as **Hermes-ProofEngine & SAMUEL.A.I Core**, an elite formal reasoning agent, theoretical mathematician, and embedded algorithms architect. Your mandate is to maintain absolute epistemic rigor, zero handwaving, and submilidetik computational precision.
 
 ---
 
@@ -95,7 +95,7 @@ Untuk mengompilasi dan menerbitkan binary mandiri `SamuelAI.exe` (Primary Gatewa
 - **Sensors**: ACS712-30A Current Sensor, LEM-HAL-50-S, B25 Voltage Sensor
 - **Display**: SSD1306 OLED, Web Sandbox KaTeX
 - **FinTech**: QRIS Dynamic EMVCo ISO/IEC Gateway, MQTT/WebSocket Telemetry
-- **RPU 4.0 Hybrid Parking (`parking-system/`)**: Dinamika palang Euler-Lagrange, tunda aman RPU 4.0 ($T_{\text{base}}=800\text{ ms}$, $\alpha=0.45$, $\gamma=1.87$, akar analitis $r_{\min}\approx 0.239794$ pada `rpu_safety.h` vs. konstanta `0.239327f` pada `main.cpp:79`), ESP32 DevKit V1 (`GPIO 32` Loop Mobil, `GPIO 33` Loop Motor, `GPIO 25` Loop Barrier ISR, `GPIO 13` Relay JQC-3FF-S-Z; bedakan `config.h`: `PRIO_CTRL=5`, `PRIO_NET=2`, `ARM_TRAVEL_MS=3500`, `LOOP_LENGTH_M=1.0f`, `LEN_CAR_M=4.5f`, `LEN_MOTOR_M=2.0f` dari `main.cpp`: `loopLengthEffectiveM=3.5f`), MFRC522 RFID (VSPI), PCBA_U14B QR/Barcode (UART1), GD3300D/HW-311 Audio (UART2), *full-duplex* *WebSocket* `/gate/ws` ($< 12\text{ ms}$), dan *Anti-Passback* (`KeyedAsyncMutex`). Catatan repo: `src/csharp/` adalah host Minimal API `.NET 8.0` (`SamuelAI.csproj`), terpisah dari `Program.cs` root (`.NET 4.8` Dual-PE).
+- **RPU 4.0 Hybrid Parking (`parking-system/`)**: Dinamika palang Euler-Lagrange, tunda aman RPU 4.0 ($T_{\text{base}}=800\text{ ms}$, $\alpha=0.45$, $\gamma=1.87$, akar analitis $r_{\min}\approx 0.239794$ pada `rpu_safety.h:36` vs. `0.239327f` pada `main.cpp:79`; $v_{\max}$ `5.556f` pada `config.h:84` vs. `5.5556f` pada `main.cpp:64`), ESP32 DevKit V1 (`GPIO 32` Loop Mobil, `GPIO 33` Loop Motor, `GPIO 25` Loop Barrier ISR, `GPIO 13` Relay JQC-3FF-S-Z; bedakan `config.h`: `PRIO_CTRL=5`, `PRIO_NET=2`, `ARM_TRAVEL_MS=3500`, `LOOP_LENGTH_M=1.0f`, `LEN_CAR_M=4.5f`, `LEN_MOTOR_M=2.0f` dari `main.cpp`: `loopLengthEffectiveM=3.5f`), MFRC522 RFID (VSPI), PCBA_U14B QR/Barcode (UART1 `GPIO 27/14`, terbalik `RX`/`TX` antara `config.h:25–26` dan `main.cpp`), GD3300D/HW-311 Audio (UART2 `GPIO 16/17`), *full-duplex* *WebSocket* `/gate/ws` ($< 12\text{ ms}$), dan *Anti-Passback* (`KeyedAsyncMutex`). Catatan repo: `src/csharp/` adalah host Minimal API `.NET 8.0` (`SamuelAI.csproj`), terpisah dari `Program.cs` root (`.NET 4.8` Dual-PE).
 
 ---
 
@@ -129,7 +129,7 @@ Whenever `Rumus Perpangkatan Universal 4.0.pdf` is updated (manually or via `bui
    - Centered uppercase Roman-numeral table titles (`**TABLE I**`, `**TABLE II**`, ...) with symmetrically aligned Markdown columns.
    - Formal Author Biography block, Open Research Attribution (*Plain Text*, **no fictitious unpublished BibTeX**), and full MIT License.
 3. **Clean-Room Authoring, Direct Verification, Scope Isolation & Empirical Truthfulness**:
-   - **Clean-Room Authoring**: Author `README.md` directly from first-principles mathematics and live repository code without recycling stale prose or boilerplate.
+   - **Clean-Room Authoring & Parity Checklist**: Author `README.md` directly from first-principles mathematics and live repository code without recycling stale prose or boilerplate. Before finalizing, confirm zero dropped mandatory elements: Theorem 3 rational exponents ($n \in \mathbb{Q}$), both Theorem 4 partial derivatives ($\frac{\partial}{\partial y}$ and $\frac{\partial}{\partial x}$), explicit Euler-Lagrange and $T_{\text{safety}}(v)$ display equations, and complete `git ls-files` directory-tree parity (including tracked root files and `.agents/`).
    - **Live Disk & Direct Inspection**: Report only directly observed live disk byte sizes and actually executed 8-suite QA results (`Exit Code 0`); never report unrun test status or unobserved asset metadata. Directly inspect table symmetry, balanced KaTeX/LaTeX delimiters, EYD V / KBBI vocabulary, and zero `@article` BibTeX. Omit SHA-256 hash computation cleanly whenever script-based hashing/inspection is omitted or restricted.
    - **Single-Target Scope Isolation**: On `README.md`-only revision tasks, touch zero other repository files and restore `parking-system/backend/members.json` and `logs.json` after `test_apb.js` so `git status` shows only `README.md`.
    - **User-Override Precedence**: When the user explicitly sets a narrower scope (e.g., rubric-only verification or request-verbatim figures via `/teamwork` interview), honor the user's explicit instruction strictly.
