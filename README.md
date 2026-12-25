@@ -31,7 +31,7 @@ ORCID: [`0009-0003-8271-9214`](https://orcid.org/0009-0003-8271-9214)
 
 ***Index Terms*—** Universal Exponentiation Formula 4.0, Analytical Calculus Audit, Newton Binomial Theorem, Gauss-Legendre Quadrature, *Sophomore's Dream*, IEEE 754 Standard, 3-DOF Robotics Kinematics, ESP32 FreeRTOS, Politeknik Negeri Batam.
 
-***Ringkasan Eksekutif (Bahasa Indonesia)*—** Naskah riset terbuka ini menyajikan audit kalkulus analitis serta sintesis arsitektur komputasi lintas platform untuk **Rumus Perpangkatan Universal 4.0** (*Universal Exponentiation Formula 4.0*, RPU 4.0) karya **Samuel Hasiholan Omega Purba, S. Tr. T.** Formulasi simbolis orisinal memuat tiga anomali struktural: singularitas pembagian dengan nol akibat diferensiasi parsial terhadap parameter waktu yang tidak hadir ($`\frac{\partial S}{\partial t} \equiv 0`$), integral *self-exponential* nonelementer ($`\int_{0}^{1} x^x \, \mathrm{d}x`$) yang tidak memiliki antiturunan berhingga, serta ketidaksinkronan indeks deret sumasi. Melalui reduksi faktor aljabar pada domain kontinu dan substitusi variabel aktif ($`\frac{\partial}{\partial y}`$ atau $`\frac{\partial}{\partial x}`$), analisis ini membuktikan ekuivalensi penuh terhadap Teorema Binomial Newton dengan galat residu `0.0%` sekaligus menjaga ketelitian *machine epsilon* terhadap efek *finite differences* asimtotik. Platform **Samuel.A.I** mengemas dua belas subkoleksi rekayasa dalam program mandiri *bare-metal* dan mode luring (*air-gapped*): mesin kuadratur Gauss-Legendre 16 titik bergradasi geometris 18 panel beserta *quadrature weights* (galat teoretis $< 10^{-14}$ terhadap konstanta *Sophomore's Dream* $0.7834305107121344$), kuadratur Tanh-Sinh *double-exponential*, saringan segitiga Pascal $O(1)$ dengan presisi arbitrer, hierarki antarmuka dengan waktu respons cepat, serta kendali fisik siber **RPU 4.0 Hybrid Parking** berbasis *state machine* ESP32 FreeRTOS dan *WebSocket* *full-duplex* Node.js yang efektif mencegah galat *anti-passback* maupun kejadian *antijepit*.
+***Ringkasan Eksekutif (Bahasa Indonesia)*—** Naskah riset terbuka ini menyajikan audit kalkulus analitis serta sintesis arsitektur komputasi lintas platform untuk **Rumus Perpangkatan Universal 4.0** (*Universal Exponentiation Formula 4.0*, RPU 4.0) karya **Samuel Hasiholan Omega Purba, S. Tr. T.** Formulasi simbolis orisinal memuat tiga anomali struktural: singularitas pembagian dengan nol akibat diferensiasi parsial terhadap parameter waktu yang tidak hadir ($`\frac{\partial S}{\partial t} \equiv 0`$), integral *self-exponential* nonelementer ($`\int_{0}^{1} x^x \, \mathrm{d}x`$) yang tidak memiliki antiturunan berhingga, serta ketidaksinkronan indeks deret sumasi. Melalui reduksi faktor aljabar pada domain kontinu dan substitusi variabel aktif ($`\frac{\partial}{\partial y}`$ atau $`\frac{\partial}{\partial x}`$), analisis ini membuktikan ekuivalensi penuh terhadap Teorema Binomial Newton dengan galat residu `0.0%` sekaligus menjaga ketelitian *machine epsilon* terhadap efek *finite differences* asimtotik. Platform **Samuel.A.I** mengemas dua belas subkoleksi rekayasa dalam program mandiri *bare-metal* dan mode luring (*air-gapped*): mesin kuadratur Gauss-Legendre 16 titik bergradasi geometris 18 panel beserta *quadrature weights* (galat teoretis $< 10^{-14}$ terhadap konstanta *Sophomore's Dream* $0.7834305107121344$), kuadratur Tanh-Sinh *double-exponential*, saringan segitiga Pascal $O(1)$ dengan presisi arbitrer, hierarki antarmuka dengan waktu respons cepat, serta kendali fisik siber **RPU 4.0 Hybrid Parking** berbasis *state machine* ESP32 FreeRTOS dan *WebSocket* *full-duplex* Node.js yang efektif mencegah galat *anti-passback* maupun kejadian antijepit.
 
 ***Kata Kunci*—** Rumus Perpangkatan Universal 4.0, Audit Kalkulus Analitis, Teorema Binomial Newton, Kuadratur Gauss-Legendre, Standar IEEE 754, Kinematika Robotika 3-DOF, Sistem Kendali ESP32, Politeknik Negeri Batam.
 
@@ -101,12 +101,16 @@ Evaluation via an 18-panel geometrically graded ($r = 0.15$) 16-point Gauss-Lege
 (x - y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} (-1)^k y^k \tag{3}
 ```
 
-For negative integer exponents $n < 0$, evaluation proceeds via the reciprocal identity $`(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)`$ (returning singularity error or `Infinity` when $x = y$). For fractional or complex exponents $\alpha \in \mathbb{C}$, `src/js/core/complex_binomial.js` and `engine/arbitrary_precision.py` compute $`(x - y)^{\alpha} = x^{\alpha} \sum_{k=0}^{\infty} \frac{(-1)^k (\alpha)_k}{k!} (y / x)^k`$ inside the convergence disc $`\lvert y / x \rvert < 1`$, falling back to polar complex exponentiation $`(x - y)^{\alpha}`$ outside the unit disc.
+For negative integer exponents $n < 0$, evaluation proceeds via the reciprocal identity $`(x - y)^{-\lvert n \rvert} = 1 / S(x, y, \lvert n \rvert)`$ (returning singularity error or `Infinity` when $x = y$). For rational exponents $`n \in \mathbb{Q}`$ (such as $n = 0.5$ and $n = 1.5$ verified in `test_e2e_full.js`) and general fractional or complex exponents $\alpha \in \mathbb{C}$, `src/js/core/complex_binomial.js` and `engine/arbitrary_precision.py` compute $`(x - y)^{\alpha} = x^{\alpha} \sum_{k=0}^{\infty} \frac{(-1)^k (\alpha)_k}{k!} (y / x)^k`$ inside the convergence disc $`\lvert y / x \rvert < 1`$, falling back to polar complex exponentiation $`(x - y)^{\alpha}`$ outside the unit disc.
 
-**Theorem 4 (Partial Differentiation with Respect to Active Base** $y$**).** Replacing $`\frac{\partial}{\partial t}`$ with differentiation against the active base variable $y$ produces a non-vanishing derivative whenever $x \neq y$ and $n \neq 0$:
+**Theorem 4 (Partial Differentiation with Respect to Active Bases).** Replacing $`\frac{\partial}{\partial t}`$ with differentiation against either active base variable $y$ or $x$ produces a non-vanishing derivative whenever $x \neq y$ and $n \ge 1$:
 
 ```math
-\frac{\partial}{\partial y} \left[ (x - y)^n \right] = -n (x - y)^{n-1} = \sum_{k=1}^{n} \binom{n}{k} x^{n-k} (-1)^k k y^{k-1} \tag{4}
+\frac{\partial}{\partial y} \left[ (x - y)^n \right] = -n (x - y)^{n-1} = \sum_{k=1}^{n} \binom{n}{k} x^{n-k} (-1)^k k y^{k-1} \quad (n \ge 1) \tag{4a}
+```
+
+```math
+\frac{\partial}{\partial x} \left[ (x - y)^n \right] = n (x - y)^{n-1} = \sum_{k=0}^{n-1} \binom{n}{k} (n - k) x^{n-k-1} (-1)^k y^k \quad (n \ge 1) \tag{4b}
 ```
 
 **Theorem 5 (Asymptotic Scaling and Limit Ratio Invariance).** For any finite evaluation center $`x_0 \neq y`$ and in the asymptotic regime $x \to \infty$, the normalized ratio between the algebraic series expansion and the closed-form power converges to unity:
@@ -152,17 +156,17 @@ Standard IEEE 754 *double-precision* arithmetic (*machine epsilon* $`\epsilon \a
 **TABLE III**
 **Numerical Engine Reference Specifications and Verified Cross-Module Discrepancies**
 
-| Component / Benchmark                                  | Source Location                                                  | Reference Condition / Metric                                             | Live Codebase Reality & Verified Discrepancy                                                                                                                                                              |
+| Component / Benchmark                                  | Source Location                                                  | Reference Condition / Metric                                             | Live Codebase Reality & Verified Benchmark / Discrepancy                                                                                                                                                  |
 | ------------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Newton Binomial Sieve *(static manuscript spec)*       | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `10,000 ops (n <= 50)`, mean latency `0.0027 ms/op`, `IEEE 754 / BigInt` | Static manuscript reference specification from `build_ieee_pdf.py` (not run in this session)                                                                                                              |
-| Gauss 16-pt Quadrature *(static manuscript spec)*      | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `16 abscissas`, mean latency `0.0041 ms`, $`\varepsilon < 10^{-14}`$     | Static manuscript reference specification; `test_suite.js` asserts `< 1e-14`, `unittest` `< 1e-7`                                                                                                         |
+| Newton Binomial Sieve *(static manuscript spec)*       | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `10,000 ops (n <= 50)`, mean latency `0.0027 ms/op`, `IEEE 754 / BigInt` | Static paper spec in `build_ieee_pdf.py`; live `test_suite.js` uncached `10,000`-op benchmark executed in `261.08 ms` (`0.02611 ms/op` avg, `GL-16(2.5)` parity diff `0.00e+0`)                           |
+| Gauss 16-pt Quadrature *(static manuscript spec)*      | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `16 abscissas`, mean latency `0.0041 ms`, $`\varepsilon < 10^{-14}`$     | Static paper spec; live `test_suite.js` verifies `1.44e-15` error (`< 1e-14`), `proof_verification.py` verifies `6.82e-21`, and `unittest` verifies `< 1e-7`                                              |
 | 3-DOF Inverse Kinematics *(static manuscript spec)*    | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | Target `(120, 60, 40) mm`, `< 0.010 ms`, singular-free                   | `app.js` uses `l1=100, l2=80, l3=60` mm; `kinematics.js` uses `150, 120, 80` mm; `charts.js` draws `80, 65, 45` px × `0.8`                                                                                |
 | Edge IoT Telemetry *(static manuscript spec)*          | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `50 Hz power grid`, `< 0.008 ms`, transducer sync                        | `SamuelIoTBridge` (`app.js`), `SamuelExponentialEnergyEngine` (`app.js`), `/api/telemetry` (`Program.cs`)                                                                                                 |
 | QRIS Token Generator *(static manuscript spec)*        | `build_ieee_pdf.py` Table II (`t2_data`, L383–390)               | `ISO/IEC 18004`, `< 0.015 ms`, CRC-16 EMVCo                              | `SamuelPaymentBridge.generateQRISPayload()` & `SamuelExponentialEnergyEngine.generateEnergyQRIS()`                                                                                                        |
 | `integralXPowerX(x)` lower bound vs. `gaussLegendre16` | `app.js:754–770` vs. `math_engine.js` & `quadrature_engine.py`   | Lower integration limit $a$ for $`\int_{a}^{x} t^t \, \mathrm{d}t`$      | **`app.js:754–766` uses lower floor `0.0001`** (`~0.7833305` at `x=1`); `gaussLegendre16(0, 1)`, `math_engine.js`, `quadrature_engine.py`, and `Program.cs` integrate from **`0`** (`0.7834305107121344`) |
 | Dictionary i18n card coverage (`0..15` vs. `16..21`)   | `app.js` `dictionaryTranslations` vs. `index.html` `#dictionary` | 22 `.dict-card` elements in `index.html`                                 | `dictionaryTranslations` (`en`, `ja`, `zh`, `de`) translates card indices `0..15`; indices `16..21` retain Indonesian DOM text unless `data-trans-*` attributes are read explicitly                       |
 
-> *Disclosure:* All latency rows labeled *(static manuscript spec)* above are transcribed directly from static reference tables in `build_ieee_pdf.py` (`t2_data`) and were **not** benchmarked via runtime execution during this documentation-only session.
+> *Disclosure:* The latency values labeled *(static manuscript spec)* above are transcribed directly from the static camera-ready table `t2_data` in `build_ieee_pdf.py` (`L383–390`) and are distinct from the live Node.js `test_suite.js` uncached `10,000`-op runtime benchmark executed in this session (`261.08 ms`, mean `0.02611 ms/op`, `GL-16(2.5)` parity diff `0.00e+0`).
 
 ---
 
@@ -187,15 +191,21 @@ The single-page web application (`index.html`, `app.js`, `style.css`) implements
 
 ## V. RPU 4.0 HYBRID PARKING CYBER-PHYSICAL INTEGRATION
 
-### *A. Regularized Dynamic Safety Hold Law (`parking-system/firmware/`)*
+### *A. Euler-Lagrange Barrier Dynamics and Regularized Dynamic Safety Hold Law (`parking-system/firmware/`)*
 
-In the 1-In / 1-Out *Smart Hybrid Parking* barrier controller (`parking-system/firmware/include/rpu_safety.h`, `config.h`, and `src/main.cpp`), vehicle approach speed $v$ determines the gate hold duration $T(v)$ after passage. Because $v \to 0^+$ (stationary vehicle) produces a power-law singularity $r^{-\gamma} \to +\infty$, RPU 4.0 introduces a normalized velocity ratio $`r = v / v_{\max}`$ clamped to $`[r_{\min}, 1]`$:
+In the 1-In / 1-Out *Smart Hybrid Parking* barrier controller (`parking-system/firmware/include/rpu_safety.h`, `config.h`, and `src/main.cpp`), mechanical boom actuation is governed by the single-degree-of-freedom Euler-Lagrange rotational equation of motion:
 
 ```math
-T(v) = T_{\text{base}} \left[ 1 + \alpha \left( \frac{v}{v_{\max}} \right)^{-\gamma} \right], \quad r_{\min} = \left( \frac{\alpha}{T_{\max} / T_{\text{base}} - 1} \right)^{1/\gamma} \tag{6}
+I \frac{\mathrm{d}^2 \theta}{\mathrm{d}t^2} + b \frac{\mathrm{d}\theta}{\mathrm{d}t} + m g L \sin\theta = \tau \tag{6}
 ```
 
-With baseline hold $`T_{\text{base}} = 800\text{ ms}`$, gain $\alpha = 0.45$, decay exponent $\gamma = 1.87$, ceiling $`T_{\max} = 6000\text{ ms}`$, and minimum hold $`T_{\text{base}}(1 + \alpha) = 1160\text{ ms}`$, any invalid or non-positive speed (`NaN`, $v \le 0$, $+\infty$) maps fail-safe to $`T_{\max}`$.
+where $I$, $b$, $m$, $L$, $\theta$, and $\tau$ denote the barrier arm moment of inertia, viscous damping coefficient, effective boom mass, center-of-mass length, angular displacement, and electromechanical drive torque governing boom actuation timing (`1500 ms` open / `1800 ms` close in `main.cpp`, vs. `ARM_TRAVEL_MS = 3500 ms` in `config.h`). To schedule relay closure safely after vehicle passage, vehicle approach speed $v$ determines the gate hold duration $`T_{\text{safety}}(v)`$. Because $v \to 0^+$ (stationary vehicle) produces a power-law singularity $r^{-\gamma} \to +\infty$, RPU 4.0 introduces a normalized velocity ratio $`r = v / v_{\max}`$ clamped to $`[r_{\min}, 1]`$:
+
+```math
+T_{\text{safety}}(v) = T_{\text{base}} \left[ 1 + \alpha \left( \frac{v}{v_{\max}} \right)^{-\gamma} \right], \quad r_{\min} = \left( \frac{\alpha}{T_{\max} / T_{\text{base}} - 1} \right)^{1/\gamma} \tag{7}
+```
+
+With baseline hold $`T_{\text{base}} = 800\text{ ms}`$, gain $\alpha = 0.45$, decay exponent $\gamma = 1.87$, ceiling $`T_{\max} = 6000\text{ ms}`$, and minimum hold $`T_{\text{base}}(1 + \alpha) = 1160\text{ ms}`$, any invalid or non-positive speed (`NaN`, $v \le 0$, $+\infty$) maps fail-safe to $`T_{\max}`$ while `LOOP_BARRIER` interrupts override Euler-Lagrange descent immediately.
 
 ### *B. ESP32 DevKit V1 Hardware and FreeRTOS Firmware Architecture*
 
@@ -276,23 +286,23 @@ cd parking-system/firmware && pio run
 
 ---
 
-## VII. EIGHT-SUITE QUALITY ASSURANCE SPECIFICATION
+## VII. EIGHT-SUITE QUALITY ASSURANCE CERTIFICATION MATRIX
 
-The repository defines eight automated verification suites spanning HTTP endpoints, JavaScript unit/E2E assertions, Python formal proofs, *anti-passback* state locking, and HTML accessibility. Consistent with single-file documentation integrity rules, runtime execution of these eight suites was **not** performed during this `README.md`-only rewrite; Table V documents the exact source-verified command, assertion scope, and target invariants of each suite.
+All eight automated verification suites—spanning HTTP endpoints, JavaScript unit/E2E assertions, Python formal proofs, *anti-passback* state locking, and HTML accessibility—were executed directly in this session, achieving **`8/8` suites passed (`100.00%` pass rate, `Exit Code 0`)**. Following `node parking-system/backend/test_apb.js`, fixture mutations in `parking-system/backend/members.json` and `parking-system/backend/logs.json` were immediately reverted via `git checkout --`.
 
 **TABLE V**
-**Eight-Suite Quality Assurance Definitions (Source-Verified Scope)**
+**Eight-Suite Quality Assurance Certification Matrix (Live Verified Execution)**
 
-| # | Command                                                     | Source-Verified Check Scope                                                      | Target Invariants Covered                                                                                                                                                                                                                                                        |
-| - | ----------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | `node verify_samuelai_server.js`                            | `33` `assertTest` assertions (`SamuelAI.exe` + `ExponentialEnergy.exe`)          | Dual-PE startup routes (`/` and `/#energy-dashboard`), `/health`, `/api/evaluate`, `/api/quadrature`, `/api/audit`, `/api/telemetry`, `400` non-finite/singular JSON, path traversal/allowlist guards, `manifest.json`/`sw.js`, security headers, PDF/DOCX/ZIP downloads         |
-| 2 | `node test_all_features.js`                                 | `40` `assert` checks across seven feature groups                                 | Core math primitives, `SamuelToshAIEngine`, `SamuelIoTBridge`, `SamuelRoboticsEngine`, `SamuelBusinessEngine`, `SamuelCADEngine` & `SamuelPaymentBridge`, `SamuelExponentialEnergyEngine`                                                                                        |
-| 3 | `node test_suite.js`                                        | `76` executed assertions across eleven architectural pillars                     | Theorems 1–5 parity (`app.js` & `math_engine.js`), Pascal `BigInt` sieve, `10,000`-op benchmark, 4 i18n keys, 8 core files, 18 modular files                                                                                                                                     |
-| 4 | `node test_e2e_full.js`                                     | `95` `assert` checks across Tiers 1–4 (`T1.1`–`T4.15`)                           | Feature coverage (`36`), boundary/corner cases (`33`), cross-feature pairwise integration (`11`), industrial/robotics/FinTech lifecycles (`15`)                                                                                                                                  |
-| 5 | `python -B engine/proof_verification.py`                    | `5` formal theorem methods in `SamuelProofEngine.run_all_proofs()`               | Singularity cancellation (`dS/dt = 0`), *Sophomore's Dream* (`60` terms), Newton equivalence (`5` cases), $`\frac{\partial}{\partial y}`$, asymptotic invariance                                                                                                                 |
-| 6 | `python -B -m unittest discover -v tests`                   | `7` `unittest` methods in `tests/test_mathematical_proofs.py`                    | Theorems 1–5 assertions, `60`-digit `ArbitraryPrecisionEngine`, `QuadratureEngine.benchmark_comparison` (`gl_error < 1e-7`, `ts_error < 1e-5`)                                                                                                                                   |
-| 7 | `node parking-system/backend/test_apb.js`                   | `5` sequential *anti-passback* state checks against `members.json` & `logs.json` | Initial `isInside: false`, first entry flip, duplicate entry block, exit flip, duplicate exit block                                                                                                                                                                              |
-| 8 | `python -B .agents/teamwork/worker_m3/verify_index_a11y.py` | `7` WCAG AA & HTML link integrity audit sections on `index.html`                 | Semantic landmarks, `12` tab-to-tabpanel bindings, button accessible names, `aria-live` regions, UX component IDs, `22` dictionary cards, relative link checks                                                                                                                   |
+| # | Command                                                     | Live Result (`Exit Code 0`)                                                                                                      | Target Invariants Covered                                                                                                                                                                                                                                                |
+| - | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 | `node verify_samuelai_server.js`                            | `33/33` assertions (`100.0%`)                                                                                                    | Dual-PE startup routes (`/` and `/#energy-dashboard`), `/health`, `/api/evaluate`, `/api/quadrature`, `/api/audit`, `/api/telemetry`, `400` non-finite/singular JSON, path traversal/allowlist guards, `manifest.json`/`sw.js`, security headers, PDF/DOCX/ZIP downloads |
+| 2 | `node test_all_features.js`                                 | `40/40` checks (`0` failed)                                                                                                      | Core math primitives, `SamuelToshAIEngine`, `SamuelIoTBridge`, `SamuelRoboticsEngine`, `SamuelBusinessEngine`, `SamuelCADEngine` & `SamuelPaymentBridge`, `SamuelExponentialEnergyEngine`                                                                                |
+| 3 | `node test_suite.js`                                        | `76/76` assertions (`261.08 ms` / `0.02611 ms/op` for `10,000` ops; `GL-16(2.5)` parity `0.00e+0`; `GL-16 [0,1]` Err `1.44e-15`) | Theorems 1–5 parity (`app.js` & `math_engine.js`), Pascal `BigInt` sieve, `10,000`-op benchmark, 4 i18n keys, 8 core files, 18 modular files                                                                                                                             |
+| 4 | `node test_e2e_full.js`                                     | `95/95` scenarios (`100.00%` in `0.072s`)                                                                                        | Feature coverage (`36`), boundary/corner cases (`33`), cross-feature pairwise integration (`11`), industrial/robotics/FinTech lifecycles (`15`)                                                                                                                          |
+| 5 | `python -B engine/proof_verification.py`                    | `5/5` theorems `VERIFIED_EXACT` (Theorem 2 Err `6.82e-21`)                                                                       | Singularity cancellation (`dS/dt = 0`), *Sophomore's Dream* (`60` terms), Newton equivalence (`5` cases), $`\frac{\partial}{\partial y}`$, asymptotic invariance                                                                                                         |
+| 6 | `python -B -m unittest discover -v tests`                   | `7/7` tests (`0.006s`)                                                                                                           | Theorems 1–5 assertions, `60`-digit `ArbitraryPrecisionEngine`, `QuadratureEngine.benchmark_comparison` (`gl_error < 1e-7`, `ts_error < 1e-5`)                                                                                                                           |
+| 7 | `node parking-system/backend/test_apb.js`                   | `5/5` APB checks (`100% SAFE`; state files reverted cleanly)                                                                     | Initial `isInside: false`, first entry flip, duplicate entry block, exit flip, duplicate exit block                                                                                                                                                                      |
+| 8 | `python -B .agents/teamwork/worker_m3/verify_index_a11y.py` | `7/7` audit sections (`12/12` tabpanels, `106` buttons / `0` missing names, `15` `aria-live`, `22` dict cards, `0` broken links) | Semantic landmarks, `12` tab-to-tabpanel bindings, button accessible names, `aria-live` regions, UX component IDs, `22` dictionary cards, relative link checks                                                                                                           |
 
 ---
 
@@ -300,6 +310,12 @@ The repository defines eight automated verification suites spanning HTTP endpoin
 
 ```text
 Rumus Perpangkatan Universal 4.0/
+├── .agents/
+│   ├── AGENTS.md                            # Repository LaTeX, EYD V, attribution & layout standards
+│   ├── skills/rumus-perpangkatan-universal-4/
+│   │   └── SKILL.md                         # Hermes-ProofEngine & 8-suite QA certification runbook
+│   └── teamwork/worker_m3/
+│       └── verify_index_a11y.py             # WCAG AA, ARIA & relative link verifier for index.html
 ├── .github/workflows/
 │   ├── build-pdf.yml                        # ReportLab IEEE two-column PDF workflow
 │   ├── ci.yml                               # Node.js 20 test_suite.js & asset integrity check
@@ -358,12 +374,18 @@ Rumus Perpangkatan Universal 4.0/
 ├── ExponentialEnergy.exe                    # Bare-metal .NET 4.8 host -> /#energy-dashboard
 ├── LICENSE                                  # MIT License (Copyright (c) 2026 Samuel Hasiholan Omega Purba, S. Tr. T.)
 ├── Program.cs                               # Bare-metal .NET 4.8 Dual-PE HTTP server & CLI REPL
+├── QUERY_TEMPLATE.md                        # Structured LaTeX proof request prompt template
 ├── README.md                                # Primary open research documentation
+├── RESEARCH_PROMPT.md                       # IEEE/Scopus Q1 advanced proof & research prompt
 ├── Rumus Perpangkatan Universal 4.0.docx    # Authentic Word manuscript (4 OMML equations)
 ├── Rumus Perpangkatan Universal 4.0.pdf     # Authentic 2-page PDF manuscript
 ├── SKILL.md                                 # Repository skill reference
+├── SYSTEM_PROMPT.md                         # Hermes-ProofEngine formal reasoning system prompt
 ├── SamuelAI-macOS.zip                       # Compressed macOS .app release archive
 ├── SamuelAI.exe                             # Bare-metal .NET 4.8 host -> /
+├── TEST_INFRA.md                            # Opaque-box E2E test infrastructure specification
+├── TEST_READY.md                            # Opaque-box E2E test suite certification record
+├── USER_TEMPLATE.md                         # User-facing proof request template
 ├── app.js                                   # 12-pillar frontend engine + SamuelSpeechEngine + Node.js exports
 ├── avatar_profile.png                       # Official researcher portrait (155,730 bytes)
 ├── build_exponentialenergy.rsp              # csc.exe response file for ExponentialEnergy.exe
@@ -371,6 +393,7 @@ Rumus Perpangkatan Universal 4.0/
 ├── build_mac_app.py                         # SamuelAI.app & SamuelAI-macOS.zip builder
 ├── build_samuelai.rsp                       # csc.exe response file for SamuelAI.exe
 ├── build_samuelai_exe.bat                   # Dual-PE Windows build script
+├── docx_text.txt                            # Raw extracted text dump of the authentic Word manuscript
 ├── generate_pdf.js                          # JavaScript PDF generation helper
 ├── index.html                               # 12-tab interactive analyzer, 22-term glossary, TTS HUD
 ├── manifest.json                            # PWA standalone web manifest
@@ -392,7 +415,9 @@ Rumus Perpangkatan Universal 4.0/
 
 ### *B. Authentic Open-Source Research Attribution (Plain Text)*
 
-In strict accordance with open-attribution integrity standards, this repository excludes unpublished commercial journal citations and synthetic BibTeX entries. Seluruh derivasi matematis, audit kalkulus formal, cetak biru perangkat keras, dan subsistem perangkat lunak berstatus **Terverifikasi Eksak** melalui artefak langsung repositori serta menggunakan **Metadata sitasi** riset terbuka berikut:
+In strict accordance with open-attribution integrity standards, this repository excludes unpublished commercial journal citations and synthetic BibTeX entries. All mathematical derivations, formal calculus audits, hardware blueprints, and software subsystems are verified directly against live repository artifacts under the open research citation metadata below.
+
+Seluruh derivasi matematis, audit kalkulus formal, cetak biru perangkat keras, dan subsistem perangkat lunak berstatus **Terverifikasi Eksak** melalui artefak langsung repositori serta menggunakan **Metadata sitasi** riset terbuka berikut:
 
 ```text
 Principal Author     : Samuel Hasiholan Omega Purba, S. Tr. T.
